@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOfDate": "2026-12-21",
-  "generatedAt": "2026-12-21T16:45:00+09:00",
+  "asOfDate": "2026-12-23",
+  "generatedAt": "2026-12-23T10:40:00+09:00",
   "items": [
     {
       "id": "exp-cloudreview-tofu",
@@ -54,38 +54,6 @@
       "listedAt": "2026-12-21",
       "checkedAt": "2026-12-21",
       "note": "디너의여왕 로그인 후 신청 · 타 플랫폼 동일 제품 중복 지원 불가"
-    },
-    {
-      "id": "exp-ourpharm-kids",
-      "title": "바로타민 kids 츄정 체험단 2기",
-      "provider": "아워팜 공식 인스타그램(@ourpharm_official)",
-      "category": "체험단",
-      "region": "전국",
-      "regionDetail": "온라인 배송형",
-      "summary": "바로타민 kids 츄정 60정 1개 (2만 원 상당) · 자부담 없음",
-      "highlights": [
-        "모집 15명 · 댓글 응모형 (신청자 수 비공개)",
-        "인스타그램 후기 1건 · 리뷰 2027.01.10까지",
-        "팔로우 + 게시물 댓글에 신청 이유 작성 (공유 시 확률 UP)"
-      ],
-      "channel": "인스타그램 후기",
-      "condition": "팔로우 + 댓글 응모",
-      "deadline": "2026-12-22",
-      "applyStart": "2026-12-15",
-      "announceDate": "2026-12-24",
-      "competition": { "capacity": 15, "applicants": null },
-      "url": "https://www.threads.com/@ourpharm_official",
-      "linkType": "origin",
-      "alsoSee": [
-        {
-          "name": "키즈캐스트 정리",
-          "url": "https://kidscast.kr/castings/%EC%95%84%EC%9B%8C%ED%8C%9C-%EB%B0%94%EB%A1%9C%ED%83%80%EB%AF%BC-kids-%EC%B8%84%EC%A0%95-%EC%B2%B4%ED%97%98%EB%8B%A8-2%EA%B8%B0"
-        }
-      ],
-      "sourceName": "아워팜 공식 인스타그램",
-      "listedAt": "2026-12-15",
-      "checkedAt": "2026-12-21",
-      "note": "응모는 인스타그램 @ourpharm_official 게시물 댓글로 진행"
     },
     {
       "id": "exp-collecta-2027",
@@ -211,7 +179,9 @@
       "title": "[인천 검단][릴스] 지니놀이터 4차",
       "provider": "디너의여왕",
       "category": "아이랑 나들이",
-      "tags": ["체험단"],
+      "tags": [
+        "체험단"
+      ],
       "region": "인천",
       "regionDetail": "검단구 불로동 308 (슬라임카페·공방)",
       "summary": "3만 원 상당 체험권 (2인 기준 1팀, 초과분 본인부담)",
@@ -242,7 +212,9 @@
       "title": "[경기 용인] 스튜디오 여행 사진관",
       "provider": "강남맛집",
       "category": "아이랑 나들이",
-      "tags": ["체험단"],
+      "tags": [
+        "체험단"
+      ],
       "region": "경기",
       "regionDetail": "용인시 기흥구 동백동",
       "summary": "스튜디오 촬영 체험권 (가족사진·프로필·증명사진 택1, 가족사진은 최대 4인)",
@@ -759,10 +731,7 @@
       "url": "https://www.sciencecenter.or.kr/kor/menu/sub.do?menuId=17_262",
       "linkType": "official",
       "alsoSee": [
-        {
-          "name": "온라인매표소 오픈 공지(2025.1.10.)",
-          "url": "https://www.sciencecenter.or.kr/kor/board/index.do?bid=notice&menuId=20_64_65&mode=view&wid=1081803"
-        }
+        { "name": "온라인매표소 오픈 공지(2025.1.10.)", "url": "https://www.sciencecenter.or.kr/kor/board/index.do?bid=notice&menuId=20_64_65&mode=view&wid=1081803" }
       ],
       "sourceName": "국립광주과학관 공식 누리집",
       "listedAt": "2026-12-21",
@@ -790,37 +759,9 @@
       "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000644&pblancNo=2026000644",
       "linkType": "origin",
       "alsoSee": [
-        {
-          "name": "LH 청약플러스 공고문",
-          "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?aisTpCd=05&ccrCnntSysDsCd=02&mi=1027&panId=0000061220&uppAisTpCd=05"
-        }
+        { "name": "LH 청약플러스 공고문", "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?aisTpCd=05&ccrCnntSysDsCd=02&mi=1027&panId=0000061220&uppAisTpCd=05" }
       ],
       "sourceName": "청약홈 공고 (주택관리번호 2026000644)",
-      "listedAt": "2026-12-11",
-      "checkedAt": "2026-12-21"
-    },
-    {
-      "id": "sub-siheung-eungye-epit",
-      "title": "시흥 은계 에피트 (조합원 취소분) 2회차",
-      "provider": "신극동아파트 가로주택정비사업조합 · HL디앤아이한라",
-      "category": "지원금·청약",
-      "region": "경기",
-      "regionDetail": "시흥시 은행동 289-31번지 일원",
-      "summary": "39·48·59B 각 1세대 총 3세대 · 3억 977만~4억 4,600만 원 · 2027년 1월 입주(준공 완료)",
-      "highlights": [
-        "1순위 12.21 · 2순위 12.22 접수 (09:00~17:30)",
-        "계약금 10% · 잔금 90%는 계약 후 30일 이내 납부",
-        "전매제한 1년 · 거주의무 없음 · 분양가상한제 미적용",
-        "당첨자 발표 12.29 · 계약 2027.01.09~01.11"
-      ],
-      "channel": "청약홈 (PC·모바일)",
-      "condition": "경기 시흥시 1년 이상 거주자 우선 · 수도권 거주 가능",
-      "deadline": "2026-12-22",
-      "deadlineNote": "2순위 접수 마감",
-      "announceDate": "2026-12-29",
-      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000635&pblancNo=2026000635",
-      "linkType": "origin",
-      "sourceName": "청약홈 공고 (주택관리번호 2026000635)",
       "listedAt": "2026-12-11",
       "checkedAt": "2026-12-21"
     },
@@ -947,6 +888,249 @@
       "sourceName": "한국도로공사 다자녀가구 할인 안내",
       "listedAt": "2026-12-03",
       "checkedAt": "2026-12-21"
+    },
+    {
+      "id": "sub-butimmok-loan-2027",
+      "title": "버팀목 전세대출 보증금 기준 완화 — 청년 만 39세·4억 원",
+      "provider": "국토교통부",
+      "category": "지원금·청약",
+      "region": "전국",
+      "summary": "청년 버팀목 만 19~34세→만 39세 이하·보증금 3억→4억 원 · 일반 버팀목 수도권 3억→4억·지방 2억→3억 원",
+      "highlights": [
+        "청년 보증부 월세대출도 만 39세 이하·보증금 6,500만→1억 원 (월세 70만 원 유지)",
+        "대출 한도·금리·소득 기준은 현행 유지 — 청년 최대 1억 5,000만 원·연 2.2~3.3%",
+        "2026.12.22 국무회의 '3대 민생 프로젝트' 확정 · 시행일은 고시 개정 후 공지",
+        "신혼·2자녀 이상 가구는 이미 수도권 4억·지방 3억 원 적용 중"
+      ],
+      "channel": "주택도시기금 (기금e든든·수탁은행)",
+      "condition": "무주택 세대주 · 부부합산 연소득 5,000만 원 이하 (청년 버팀목)",
+      "deadline": null,
+      "statusLabel": "2027년 시행 예정 (시행일 미공고)",
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794940",
+      "linkType": "origin",
+      "alsoSee": [
+        { "name": "정책브리핑 기사 (2026.12.22.)", "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978501" }
+      ],
+      "sourceName": "국토교통부 「3대 민생 프로젝트」 보도자료 (2026.12.22.)",
+      "listedAt": "2026-12-23",
+      "checkedAt": "2026-12-23",
+      "note": "2026.12.23. 현재 주택도시기금 상품안내에는 종전 기준(만 19~34세·보증금 3억 원 이하)이 표시되어 있습니다. 고시 개정·전산 반영 시점은 기금e든든과 수탁은행에서 확인하세요."
+    },
+    {
+      "id": "sub-jeonse-imdae-2027",
+      "title": "청년·신혼·다자녀 전세임대 지원한도 1,000만 원 상향",
+      "provider": "국토교통부 · LH 한국토지주택공사",
+      "category": "지원금·청약",
+      "region": "전국",
+      "summary": "수도권 기준 청년 1억 2,000→1억 3,000만 · 신혼·신생아Ⅰ 1억 4,500→1억 5,500만 · 다자녀 1억 5,500→1억 6,500만 원",
+      "highlights": [
+        "유형별 지원한도 각 1,000만 원 인상 · 최대 1억 6,500만 원 (다자녀)",
+        "2026.12.22 '3대 민생 프로젝트' 발표 · 2027년 적용",
+        "2026년 수도권 한도: 청년 1억 2,000만·신혼Ⅰ 1억 4,500만·다자녀 1억 5,500만 원",
+        "LH 전세임대는 입주자가 고른 전셋집을 LH가 계약해 다시 빌려주는 방식"
+      ],
+      "channel": "LH 청약플러스 · 전세임대포털",
+      "condition": "무주택 청년·신혼·신생아Ⅰ·다자녀 가구 (유형별 소득·자산 기준)",
+      "deadline": null,
+      "statusLabel": "2027년 시행 예정",
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794940",
+      "linkType": "origin",
+      "alsoSee": [
+        { "name": "LH 전세임대포털", "url": "https://jeonse.lh.or.kr/jw/main.do" }
+      ],
+      "sourceName": "국토교통부 「3대 민생 프로젝트」 보도자료 (2026.12.22.)",
+      "listedAt": "2026-12-23",
+      "checkedAt": "2026-12-23",
+      "note": "한도는 수도권 기준이며 광역시·기타 지역은 별도입니다. 2027년 모집 공고에서 최종 한도·소득·자산 기준을 확인하세요."
+    },
+    {
+      "id": "sub-housing-benefit-2027",
+      "title": "2027년 주거급여 — 181만 1,000가구, 선정기준 중위소득 50%까지 확대",
+      "provider": "국토교통부",
+      "category": "지원금·청약",
+      "region": "전국",
+      "summary": "2027년 181만 1,000가구 지원 · 기준임대료 월 1.2만~5만 원 인상 · 선정기준 중위소득 48%→50% 단계 확대",
+      "highlights": [
+        "2027년 선정기준(48%): 1인 131만 3,300원 · 4인 332만 6,345원 (2027.1.1. 시행)",
+        "2027년 기준임대료: 서울 1인 38만 1,000원·4인 59만 6,000원 / 경기·인천 1인 31만 3,000원",
+        "50% 상향 시점은 주거급여 소위원회·중앙생활보장위원회 논의로 결정",
+        "2028년부터 공용관리비 지원 추진 (주거급여법 개정)"
+      ],
+      "channel": "주소지 읍·면·동 행정복지센터 · 복지로",
+      "condition": "소득인정액이 기준 중위소득 48% 이하 (2027년 확정 기준)",
+      "deadline": null,
+      "statusLabel": "2027.1.1. 시행",
+      "url": "https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000284670",
+      "linkType": "official",
+      "alsoSee": [
+        { "name": "국토교통부 2027년 주거급여 안내 (2026.11.30.)", "url": "https://www.korea.kr/multi/visualNewsView.do?newsId=148976752" },
+        { "name": "3대 민생 프로젝트 보도자료 (2026.12.22.)", "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794940" }
+      ],
+      "sourceName": "국토교통부고시 제2026-455호 (2026.8.31.) · 2026.12.22. 「3대 민생 프로젝트」",
+      "listedAt": "2026-12-23",
+      "checkedAt": "2026-12-23",
+      "note": "기준임대료는 지급 상한이며 실제 지급액은 지역·가구원 수·실제 임차료·소득인정액에 따라 다릅니다."
+    },
+    {
+      "id": "sub-public-agency-relocation-2nd",
+      "title": "2차 공공기관 지방이전 174곳 확정 — 2027년 하반기 착수",
+      "provider": "국무총리실 · 국토교통부",
+      "category": "지원금·청약",
+      "region": "전국",
+      "summary": "수도권 340곳 중 174곳 이전 · 세종 27곳(한국은행·예금보험공사), 대전 19곳, 부산 14곳, 전북 15곳, 강원 18곳 · 종사자 3.5만 명",
+      "highlights": [
+        "2027년 하반기 착수 · 2027년 상반기까지 기관별 세부 이전계획 수립",
+        "한국은행은 세종, 농협중앙회는 전북, KOTRA는 부산 (한국은행은 시기·범위 추가 협의)",
+        "산업은행·수출입은행·기업은행·금융감독원은 서울 잔류",
+        "이사비 최대 350만 원 + 조기·원거리 이전수당 신설 (이주 지원 최대 2,510만 원)"
+      ],
+      "channel": "정부 합동브리핑 (국무총리 주재)",
+      "condition": "이전 대상 기관 종사자 및 지역 주민",
+      "deadline": null,
+      "statusLabel": "2027년 하반기 착수",
+      "url": "https://www.yna.co.kr/view/AKR20261223050600001",
+      "linkType": "origin",
+      "alsoSee": [
+        { "name": "기관별 배치 명단 (뉴시스)", "url": "https://www.fnnews.com/news/202612231014572570" }
+      ],
+      "sourceName": "국무총리 주재 합동브리핑 · 연합뉴스 (2026.12.23.)",
+      "listedAt": "2026-12-23",
+      "checkedAt": "2026-12-23",
+      "note": "한국은행·KIST 등은 이전 시기와 범위를 관계부처와 추가 협의해 결정합니다. 이전 기관 종사자와 가족 포함 약 7.5만 명의 인구 분산 효과가 예상됩니다."
+    },
+    {
+      "id": "sub-apt-godeok-elist",
+      "title": "힐스테이트 고덕엘리스트 공공분양 (평택 고덕 A31·A34·A35BL)",
+      "provider": "LH 한국토지주택공사 · 현대건설",
+      "category": "지원금·청약",
+      "region": "경기",
+      "regionDetail": "평택시 고덕동·고덕면 일원 (평택고덕국제화계획지구 A31·A34·A35BL)",
+      "summary": "3개 블록 2,122세대(특별 1,572·일반 550) · 전용 58·84㎡ · 3억 9,358만~5억 7,936만 원 (분양가상한제)",
+      "highlights": [
+        "특별공급 12.22 · 1순위 12.23 · 2순위 12.24 (청약홈 09:00~17:30)",
+        "A34BL(58㎡) 679세대 · A31BL(84㎡) 690세대 · A35BL(84㎡) 753세대",
+        "당첨자 발표 2027.1.4~1.6 · 서류 1.11~16 · 계약 2.15~18 · 입주 2029.7~2030.6",
+        "재당첨제한 10년 · 전매제한 3년 · 거주의무 A31·A35 3년, A34 없음 · 비규제지역"
+      ],
+      "channel": "청약홈 (인터넷)",
+      "condition": "경기도 평택시 1년 이상 거주자 우선 (기타경기 6개월·기타지역 순)",
+      "deadline": "2026-12-24",
+      "deadlineNote": "일반공급 2순위 접수 마감 (1순위 12.23)",
+      "announceDate": "2027-01-04",
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000640&pblancNo=2026000640",
+      "linkType": "origin",
+      "alsoSee": [
+        { "name": "힐스테이트 고덕엘리스트 홈페이지", "url": "https://hillstate.co.kr/s/gd" }
+      ],
+      "sourceName": "청약홈 공고 (주택관리번호 2026000640·2026000645·2026000646)",
+      "listedAt": "2026-12-23",
+      "checkedAt": "2026-12-23",
+      "note": "A34BL(58㎡)은 거주의무가 없고 일반공급에 소득·자산 기준이 적용됩니다. A34BL 58㎡ 3억 9,358만~4억 5,398만 원 · A31BL 84㎡ 5억 672만~5억 7,146만 원 · A35BL 84㎡ 5억 1,535만~5억 7,936만 원 · 발코니 확장비 별도."
+    },
+    {
+      "id": "sub-apt-geomdan-seohae",
+      "title": "검단 서해그랑블 라비에 (인천 검단구 620세대)",
+      "provider": "㈜더시온 · ㈜서해종합건설",
+      "category": "지원금·청약",
+      "region": "인천",
+      "regionDetail": "검단구 왕길동 산136번지 일원",
+      "summary": "전용 84㎡ A·B·C 620세대(일반 289·특별 331) · 5억 9,180만~5억 9,980만 원 · 2030년 10월 입주",
+      "highlights": [
+        "특별공급 12.28 · 1순위 12.29 · 2순위 12.30 (청약홈)",
+        "당첨자 발표 2027.1.7 · 서류 1.8~12 · 계약 1.18~20",
+        "특별공급: 신혼부부 92 · 다자녀 60 · 신생아 60 · 생애최초 42 · 기관추천 60세대",
+        "전용 84㎡ 3개 타입 · 분양 문의 1844-0620"
+      ],
+      "channel": "청약홈 (인터넷)",
+      "condition": "인천광역시 거주자 우선 (기타지역 접수 12.29~30 · 청약통장 요건은 공고문 확인)",
+      "deadline": "2026-12-30",
+      "deadlineNote": "일반공급 2순위 접수 마감 (1순위 12.29)",
+      "announceDate": "2027-01-07",
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000616&pblancNo=2026000616",
+      "linkType": "origin",
+      "sourceName": "청약홈 공고 (주택관리번호 2026000616)",
+      "listedAt": "2026-12-23",
+      "checkedAt": "2026-12-23",
+      "note": "84.4859A 최고 5억 9,980만·84.9966B 5억 9,180만·84.8261C 5억 9,940만 원(층·호별 차이 있음). 발코니 확장비 등은 별도입니다."
+    },
+    {
+      "id": "sub-apt-suwon-dangsu-b3",
+      "title": "수원당수지구 B-3블록 공공분양 (394세대)",
+      "provider": "LH 한국토지주택공사",
+      "category": "지원금·청약",
+      "region": "경기",
+      "regionDetail": "수원시 권선구 금곡동·당수동 일원 (수원당수 공공주택지구 B-3블록)",
+      "summary": "전용 59·74·84㎡ 394세대(일반 99·특별 295) · 5억 801만~7억 2,515만 원 · 2029년 7월 입주",
+      "highlights": [
+        "특별공급 12.28 · 일반 1순위 12.28~29 · 2순위 12.30 (청약홈·LH)",
+        "당첨자 발표 2027.1.14 · 서류 1.21~26 · 계약 2027.4.6~9",
+        "59㎡ 146·74㎡ 150·84㎡ 98세대 · 분양가상한제",
+        "정정공고 있음 · 분양 문의 031-297-5229"
+      ],
+      "channel": "청약홈 · LH 청약플러스 (인터넷)",
+      "condition": "경기도 수원시 거주자 우선 (청약홈·LH 공고문 확인)",
+      "deadline": "2026-12-30",
+      "deadlineNote": "일반공급 2순위 접수 마감 (1순위 12.28~29)",
+      "announceDate": "2027-01-14",
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000648&pblancNo=2026000648",
+      "linkType": "origin",
+      "alsoSee": [
+        { "name": "LH 청약플러스 정정 공고문", "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?aisTpCd=05&ccrCnntSysDsCd=02&mi=1027&panId=0000061239&uppAisTpCd=05" }
+      ],
+      "sourceName": "청약홈 공고 (주택관리번호 2026000648)",
+      "listedAt": "2026-12-23",
+      "checkedAt": "2026-12-23",
+      "note": "59㎡ 5억 801만·74㎡ 6억 1,976만·84㎡ 7억 2,515만 원(최고가 기준). 정정공고가 있으니 세부 분양가·일정은 LH 공고문 원문을 확인하세요."
+    },
+    {
+      "id": "sub-agrifood-voucher-2027",
+      "title": "2027년 농식품 바우처 신청 — 12.21~2027.12.10 (인천 검단구 신규 시행)",
+      "provider": "농림축산식품부",
+      "category": "지원금·청약",
+      "region": "전국",
+      "summary": "생계급여 수급 가구 중 임산부·영유아·아동·청년 포함 가구 · 1인 월 5만 원, 4인 월 12만 5,000원 (25% 인상)",
+      "highlights": [
+        "신청 2026.12.21~2027.12.10 · 사용 2027.1.1~12.31",
+        "국산 신선 농산물에 수산물 추가 · 10인 이상 월 23만 3,000원",
+        "2027년 미시행: 인천 미추홀·남동·서해구, 경기 안양·부천·안산·하남시",
+        "검단구·부평구·계양구는 2026년 미시행 지역에서 빠져 2027년 신청 가능"
+      ],
+      "channel": "농식품바우처 누리집 · 행정복지센터 · ARS 1551-0857",
+      "condition": "생계급여 수급 가구 · 임산부, 2009년 이후 출생 아동, 1993년 이후 출생 청년 포함 가구",
+      "deadline": "2027-12-10",
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794677",
+      "linkType": "origin",
+      "sourceName": "농림축산식품부 보도자료 (2026.12.21.)",
+      "listedAt": "2026-12-23",
+      "checkedAt": "2026-12-23",
+      "note": "2026년 이용 가구는 12월 22일 기준 자격을 충족하면 별도 신청 없이 자동 처리(12.23~29) 후 2027년 1월 1일 충전됩니다."
+    },
+    {
+      "id": "sub-youth-first-job-2027",
+      "title": "2027년 청년 첫취업지원제도 신설 — 구직촉진수당 월 65만 원",
+      "provider": "고용노동부",
+      "category": "지원금·청약",
+      "region": "전국",
+      "summary": "15~34세 청년 · 구직촉진수당 월 65만 원×최대 6개월(최대 390만 원) · 참여수당 최대 25만 원",
+      "highlights": [
+        "2027년 1월부터 국민취업지원제도 구직촉진수당 월 60만→65만 원",
+        "취업 경험 요건 완화 · 지원 목표 16만 명 (예산 3,793억 원)",
+        "진로상담·일경험·직업훈련·이력서 컨설팅·모의면접 연계",
+        "세부 신청 일정·소득 기준은 2027년 사업 공고에서 확인"
+      ],
+      "channel": "고용24 · 거주지 고용센터",
+      "condition": "취업 경험이 없는 15~34세 청년 등 (세부 기준 공고 예정)",
+      "deadline": null,
+      "statusLabel": "2027년 1월 시행",
+      "url": "https://moel.go.kr/news/enews/report/enewsView.do?news_seq=20433",
+      "linkType": "origin",
+      "alsoSee": [
+        { "name": "고용노동부 카드뉴스 (2026.12.15.)", "url": "https://moel.go.kr/news/cardinfo/view.do?bbs_seq=20261200685" }
+      ],
+      "sourceName": "고용노동부 보도자료 (2026.12.17.)",
+      "listedAt": "2026-12-23",
+      "checkedAt": "2026-12-23",
+      "note": "기존 참여자도 2027년 1월부터 남은 지급기간 동안 인상된 금액이 적용됩니다."
     },
     {
       "id": "deal-mayton-autopro-m",
