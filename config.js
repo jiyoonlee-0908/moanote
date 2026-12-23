@@ -13,7 +13,7 @@ window.MOA_CONFIG = {
   "siteNameEn": "MoaNote",
   "tagline": "전국 체험단·예약 오픈·지원금·청약·핫딜·아이랑 나들이 모음",
   "description": "전국에서 지금 신청할 수 있는 체험단, 박물관·과학관 예약 오픈 일정, 지원금·청약, 핫딜, 아이랑 나들이 공고를 지역별로 모아 핵심만 요약한 안내 사이트입니다.",
-  "baseUrl": "https://moanote.pages.dev",
+  "baseUrl": "https://moanote.dayinj.workers.dev",
   "asOfDate": "2026-12-21",
   "contactEmail": "2gyooon@gmail.com",
   "contactGuide": "공고 제보, 오류 수정 요청, 제휴·광고 문의를 받습니다. 제보하실 때는 공고 링크·지역·마감일·핵심 혜택을 함께 적어 주시면 빠르게 반영할 수 있어요.",
