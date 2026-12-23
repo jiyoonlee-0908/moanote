@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "asOfDate": "2026-12-23",
- "generatedAt": "2026-12-23T12:23:33+09:00",
+ "asOfDate": "2026-12-24",
+ "generatedAt": "2026-12-24T07:30:00+09:00",
  "items": [
   {
    "id": "exp-cloudreview-tofu",
@@ -66,38 +66,6 @@
    "imageCredit": "디너의여왕"
   },
   {
-   "id": "exp-collecta-2027",
-   "title": "컬렉타 동물·공룡 피규어 2027 서포터즈 (1차)",
-   "provider": "컬렉타 코리아",
-   "category": "체험단",
-   "region": "전국",
-   "regionDetail": "온라인 배송형",
-   "summary": "스탠다드 피규어 5종 · 미니피규어+플레이세트 · 상상도감 야생동물 세트 체험",
-   "highlights": [
-    "활동 기간 2027년 1~3월 · 인원 미공개",
-    "인스타그램·블로그·맘카페 후기",
-    "동물·곤충·공룡을 좋아하는 아이를 둔 육아맘·대디 대상",
-    "팔로우 + 프로필 링크 지원서 + 게시물 '참여 완료' 댓글"
-   ],
-   "channel": "인스타·블로그·맘카페",
-   "condition": "팔로우 + 지원서 + 댓글",
-   "deadline": "2026-12-23",
-   "competition": null,
-   "url": "https://litt.ly/collecta",
-   "linkType": "origin",
-   "alsoSee": [
-    {
-     "name": "공짜왕 정리",
-     "url": "https://0jja.com/gongzza/19749"
-    }
-   ],
-   "sourceName": "컬렉타 코리아 인스타그램(@collecta_korea)",
-   "listedAt": "2026-12-15",
-   "checkedAt": "2026-12-21",
-   "image": "https://cdn.litt.ly/images/ycXvSy23QdoPwuyrMA5ISxmxg9AvvHSp",
-   "imageCredit": "컬렉타 코리아"
-  },
-  {
    "id": "exp-reviewnote-castella",
    "title": "진심카스테라 검단점",
    "provider": "리뷰노트",
@@ -151,35 +119,6 @@
    "checkedAt": "2026-12-23",
    "image": "https://firebasestorage.googleapis.com/v0/b/reviewnote-e92d9.appspot.com/o/campaigns%2F9a69b611-805a-4146-82a0-364fae7919dd?alt=media",
    "imageCredit": "리뷰노트"
-  },
-  {
-   "id": "exp-revu-kidsten",
-   "title": "키즈텐 어린이 철분제 포도맛 30포",
-   "provider": "레뷰(revu.net)",
-   "category": "체험단",
-   "region": "전국",
-   "regionDetail": "온라인 배송형",
-   "summary": "키즈텐 어린이 철분제 포도맛 1박스 (30포)",
-   "highlights": [
-    "모집 10명 · 신청 14명 (1.4:1)",
-    "블로그 후기",
-    "레뷰 로그인 후 신청"
-   ],
-   "channel": "블로그·배송형",
-   "deadline": "2026-12-23",
-   "applyStart": "2026-12-21",
-   "competition": {
-    "capacity": 10,
-    "applicants": 14
-   },
-   "url": "https://www.revu.net/campaign/1456600",
-   "linkType": "origin",
-   "sourceName": "레뷰 캠페인",
-   "listedAt": "2026-12-21",
-   "checkedAt": "2026-12-23",
-   "note": "레뷰 로그인 후 신청 (로그인하면 해당 공고로 이동)",
-   "image": "https://files.weble.net/campaign/data/1456600/thumb200.jpg",
-   "imageCredit": "레뷰"
   },
   {
    "id": "exp-revu-brownbear",
@@ -428,36 +367,6 @@
    "imageCredit": "올리브영"
   },
   {
-   "id": "exp-powderroom-hanyul",
-   "title": "한율 쑥떡팩폼 인스타그램 릴스 체험단 80명",
-   "provider": "파우더룸 × 올리브영 쇼핑 큐레이터",
-   "category": "체험단",
-   "region": "전국",
-   "regionDetail": "온라인 배송형",
-   "summary": "한율 어린쑥 클렌징 흡착 팩폼 + 올리브영 쇼핑 큐레이터 제품 링크 발급(수익 창출 가능)",
-   "highlights": [
-    "모집 80명 (신청자 수 비공개)",
-    "인스타그램 릴스 + 스토리 + 하이라이트",
-    "발표 12.28 · 미션 12.29~2027.01.04"
-   ],
-   "channel": "릴스·스토리·하이라이트",
-   "condition": "인스타 계정이 있는 파우더룸 앱 회원만 응모",
-   "deadline": "2026-12-23",
-   "applyStart": "2026-12-17",
-   "announceDate": "2026-12-28",
-   "competition": {
-    "capacity": 80,
-    "applicants": null
-   },
-   "url": "https://www.powderroom.co.kr/event/87912363",
-   "linkType": "origin",
-   "sourceName": "파우더룸 이벤트",
-   "listedAt": "2026-12-17",
-   "checkedAt": "2026-12-21",
-   "image": "https://image-prd.powderroom.co.kr/event/20261210/a06ef751-b2cc-42da-901d-ae31b87aa104.jpg?quality=100&type=w&w=1200&anilimit=100",
-   "imageCredit": "파우더룸"
-  },
-  {
    "id": "exp-cloudreview-gopchang-kim",
    "title": "곱창김 SET 체험단",
    "provider": "클라우드리뷰",
@@ -484,34 +393,6 @@
    "checkedAt": "2026-12-21",
    "note": "가이드에 '구매평 무통장' 문구가 있어 자부담 여부를 확인한 뒤 신청하세요.",
    "image": "https://api.cloudreview.co.kr/campaign/70659/main_image/4d4343edb9aa5028749898144340df7a.jpg",
-   "imageCredit": "클라우드리뷰"
-  },
-  {
-   "id": "exp-cloudreview-galbisal",
-   "title": "1++ 갈비살 200g 체험단",
-   "provider": "클라우드리뷰",
-   "category": "체험단",
-   "region": "전국",
-   "regionDetail": "온라인 배송형",
-   "summary": "1++ 갈비살 200g 1팩 (33,900원 상당)",
-   "highlights": [
-    "모집 5명 · 신청 0명 (0:1)",
-    "모집 기간 2026.12.21~12.23"
-   ],
-   "channel": "블로그·배송형",
-   "condition": "구매평 무통장 방식",
-   "deadline": "2026-12-23",
-   "applyStart": "2026-12-21",
-   "competition": {
-    "capacity": 5,
-    "applicants": 0
-   },
-   "url": "https://www.cloudreview.co.kr/campaign/detail/264492",
-   "linkType": "origin",
-   "sourceName": "클라우드리뷰 캠페인",
-   "listedAt": "2026-12-21",
-   "checkedAt": "2026-12-21",
-   "image": "https://api.cloudreview.co.kr/campaign/59763/main_image/5f0ccb72e7858246c80937ee0f14c2a9.jpg",
    "imageCredit": "클라우드리뷰"
   },
   {
@@ -592,58 +473,6 @@
    "checkedAt": "2026-12-23",
    "image": "https://d17jwiodubhsh2.cloudfront.net/UPLOAD/CAMPAIGN_THUMB/20261217_093144_PI3bezp_188507.jpg",
    "imageCredit": "포포몬"
-  },
-  {
-   "id": "exp-gangnam-hojungri",
-   "title": "[인천 검단] 카페, 호정리",
-   "provider": "강남맛집",
-   "category": "체험단",
-   "region": "인천",
-   "regionDetail": "검단구",
-   "summary": "음료 2잔 (2인)",
-   "highlights": [
-    "모집 3명 · 신청 10명 (3.3:1)",
-    "방문형 · 인천 검단구 카페"
-   ],
-   "channel": "방문형",
-   "deadline": "2026-12-23",
-   "competition": {
-    "capacity": 3,
-    "applicants": 10
-   },
-   "url": "https://xn--939au0g4vj8sq.net/cp/?id=2391173",
-   "linkType": "origin",
-   "sourceName": "강남맛집 캠페인",
-   "listedAt": "2026-12-21",
-   "checkedAt": "2026-12-23",
-   "image": "https://gangnam-review.net/data/file/cmp/2026/12/16/thumb-cmp_2391173-deaeefb233846a09d09f0a791936445f3bf72dd7_760x.png",
-   "imageCredit": "강남맛집"
-  },
-  {
-   "id": "exp-gangnam-yangpyeong",
-   "title": "[인천 검단] 경기양평해장국",
-   "provider": "강남맛집",
-   "category": "체험단",
-   "region": "인천",
-   "regionDetail": "검단구",
-   "summary": "4만 원 상당",
-   "highlights": [
-    "모집 10명 · 신청 29명 (2.9:1)",
-    "방문형 · 인천 검단구"
-   ],
-   "channel": "방문형",
-   "deadline": "2026-12-23",
-   "competition": {
-    "capacity": 10,
-    "applicants": 29
-   },
-   "url": "https://xn--939au0g4vj8sq.net/cp/?id=2391899",
-   "linkType": "origin",
-   "sourceName": "강남맛집 캠페인",
-   "listedAt": "2026-12-21",
-   "checkedAt": "2026-12-23",
-   "image": "https://gangnam-review.net/data/file/cmp/2026/12/16/thumb-cmp_2391899-5550b85160b1d600fb94b5db70e918095f046584_760x.jpg",
-   "imageCredit": "강남맛집"
   },
   {
    "id": "exp-reviewplace-babyfood",
@@ -6771,6 +6600,357 @@
    "note": "문의 0507-1312-9577 · 행사 일정·프로그램은 날씨와 현장 상황에 따라 변경될 수 있습니다",
    "image": "https://tong.visitkorea.or.kr/cms/resource/75/4288675_image2_1.jpg",
    "imageCredit": "한국관광공사"
+  },
+  {
+   "id": "sub-armusee-jai-lotto",
+   "title": "아르뮤제자이 무순위 (안산 성포동 156세대)",
+   "provider": "우리자산신탁 · 지에스건설",
+   "category": "지원금·청약",
+   "region": "경기",
+   "regionDetail": "안산시 상록구 성포동 586번지 일원",
+   "summary": "전용 84㎡A 156세대 · 10억 3,400만~11억 500만 원 · 2031년 3월 입주 예정",
+   "highlights": [
+    "무순위 접수 12.28 09:00~17:30 · 발표 2027.1.4 · 서류·계약 1.5",
+    "전국 무주택세대구성원 · 청약통장 불필요 · 1인 1건 · 외국인 불가",
+    "재당첨 제한 없음 · 전매 6개월 · 거주의무 없음",
+    "계약금 5% · 중도금 60%(6회) · 잔금 35% · 발코니 확장 무상"
+   ],
+   "channel": "청약홈 (인터넷·모바일)",
+   "condition": "공고일(2026.12.21) 현재 전국 거주 무주택세대구성원 (청약통장 불필요)",
+   "deadline": "2026-12-28",
+   "deadlineNote": "무순위 접수 마감 (당일 17:30까지)",
+   "announceDate": "2027-01-04",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910326&pblancNo=2026910326",
+   "linkType": "origin",
+   "sourceName": "청약홈 공고 (주택관리번호 2026910326)",
+   "listedAt": "2026-12-24",
+   "checkedAt": "2026-12-24",
+   "note": "분양가는 층별 차등(3층 10억 3,400만~40~49층 11억 500만 원). 당첨자는 한국부동산원 무작위 추첨으로 정하며 예비입주자는 따로 선정하지 않습니다. 현장 접수는 없습니다."
+  },
+  {
+   "id": "sub-harrington-mullae-lotto",
+   "title": "해링턴 플레이스 문래 무순위 (영등포 128세대)",
+   "provider": "우리자산신탁 · 효성중공업",
+   "category": "지원금·청약",
+   "region": "서울",
+   "regionDetail": "영등포구 문래동3가 27-1번지 일원",
+   "summary": "전용 84㎡ A·B·C 128세대(84A 56·84B 33·84C 39) · 16억 5,100만~18억 2,700만 원 · 2030년 3월 입주 예정",
+   "highlights": [
+    "무순위 접수 12.28 09:00~17:30 · 발표 2027.1.4 · 서류·계약 1.9",
+    "수도권 거주 무주택세대구성원 · 청약통장 불필요 · 무작위 추첨 100%",
+    "재당첨 10년 · 전매 3년(최초 당첨자발표일 2026.12.2부터) · 거주의무 없음",
+    "계약금 10% · 중도금 60%(6회) · 잔금 30% · 발코니 확장 2,500만 원 별도"
+   ],
+   "channel": "청약홈 (인터넷·모바일)",
+   "condition": "공고일(2026.12.23) 현재 수도권 거주 무주택세대구성원 (청약통장 불필요)",
+   "deadline": "2026-12-28",
+   "deadlineNote": "무순위 접수 마감 (당일 17:30까지)",
+   "announceDate": "2027-01-04",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910327&pblancNo=2026910327",
+   "linkType": "origin",
+   "sourceName": "청약홈 공고 (주택관리번호 2026910327)",
+   "listedAt": "2026-12-24",
+   "checkedAt": "2026-12-24",
+   "note": "투기과열지구 민간택지 공고로 당첨자와 세대원은 5년간 이 지역 1순위 청약이 제한됩니다. 예비입주자는 공급세대수의 900%까지 추첨합니다."
+  },
+  {
+   "id": "sub-pyeongtaek-jijae-supply",
+   "title": "평택지제역자이 재공급 (다자녀 1세대)",
+   "provider": "교보자산신탁 · 지에스건설",
+   "category": "지원금·청약",
+   "region": "경기",
+   "regionDetail": "평택시 지제동삭3로 11 (영신지구 A3BL)",
+   "summary": "전용 84㎡B 1세대(다자녀 특별공급) · 4억 8,680만 원 · 2027년 3월 입주 예정",
+   "highlights": [
+    "재공급 접수 12.28 09:00~17:30 · 발표 2027.1.4 · 서류 1.7 · 계약 1.12",
+    "평택시 거주 무주택세대구성원 중 만 19세 미만 자녀 2명 이상 다자녀가구",
+    "청약통장 불필요 · 재당첨 제한 없음 · 전매 제한 없음",
+    "부정청약 등으로 계약이 취소된 1세대를 다시 공급"
+   ],
+   "channel": "청약홈 (인터넷·모바일)",
+   "condition": "공고일 현재 평택시 거주 무주택세대구성원 가운데 다자녀가구(만 19세 미만 자녀 2명 이상)",
+   "deadline": "2026-12-28",
+   "deadlineNote": "재공급 접수 마감 (당일 17:30까지)",
+   "announceDate": "2027-01-04",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026930052&pblancNo=2026930052",
+   "linkType": "origin",
+   "sourceName": "청약홈 공고 (주택관리번호 2026930052)",
+   "listedAt": "2026-12-24",
+   "checkedAt": "2026-12-24",
+   "note": "재공급은 부정한 방법으로 당첨·계약된 집을 다시 공급하는 공고로, 무순위와 같이 청약통장과 가점 없이 추첨으로 뽑습니다."
+  },
+  {
+   "id": "sub-jwell-ellum-yangju-2",
+   "title": "지웰 엘리움 양주 덕계역(2회차) (전용 49㎡ 240세대)",
+   "provider": "신영피에프브이제3호 · 대방산업개발",
+   "category": "지원금·청약",
+   "region": "경기",
+   "regionDetail": "양주시 덕계동 152번지 일원 (양주 덕계공업지구 복합용지2BL)",
+   "summary": "전용 49㎡ 240세대(특별공급 132·일반 108) · 최고 3억 5,100만 원 · 2029년 4월 입주 예정",
+   "highlights": [
+    "특별공급 12.28 · 1순위 12.29 · 2순위 12.30 (청약홈 09:00~17:30)",
+    "당첨자 발표 2027.1.6 · 서류 1.15~16 · 계약 1.18~20",
+    "양주시 거주자 우선 · 수도권 거주 만 19세 이상 신청 가능",
+    "재당첨 제한 없음 · 전매 6개월 · 거주의무 없음 · 비규제지역"
+   ],
+   "channel": "청약홈 (인터넷)",
+   "condition": "공고일(2026.12.18) 현재 양주시 거주자 우선, 수도권(서울·인천·경기) 거주 만 19세 이상",
+   "deadline": "2026-12-30",
+   "deadlineNote": "일반공급 2순위 접수 마감 (특별공급 12.28 · 1순위 12.29)",
+   "announceDate": "2027-01-06",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000642&pblancNo=2026000642",
+   "linkType": "origin",
+   "sourceName": "청약홈 공고 (주택관리번호 2026000642)",
+   "listedAt": "2026-12-24",
+   "checkedAt": "2026-12-24",
+   "note": "특별공급은 132세대(다자녀 24·신혼부부 36·생애최초 17·노부모부양 7·신생아 24·기관추천 24). 전용 60㎡ 이하라 일반공급은 1순위 물량의 40%를 가점으로, 60%를 추첨으로 뽑습니다. 1회차 1,355세대와 함께 총 1,595세대 단지입니다."
+  },
+  {
+   "id": "sub-yeongjong-aether-jai",
+   "title": "영종에테르자이르네 (인천 영종구 438세대)",
+   "provider": "신영부동산신탁 · 자이에스앤디",
+   "category": "지원금·청약",
+   "region": "인천",
+   "regionDetail": "영종구 운남동 1695-1번지 (영종하늘도시 A18BL)",
+   "summary": "전용 84·107㎡ 438세대(특별공급 280·일반 158) · 5억 8,670만~7억 8,078만 원 · 2029년 9월 입주 예정",
+   "highlights": [
+    "특별공급 12.28 · 1순위 12.29 · 2순위 12.30 (청약홈 09:00~17:30)",
+    "당첨자 발표 2027.1.7 · 서류 1.9~13 · 계약 1.18~20",
+    "인천 거주자 우선(같은 순위에서 물량 절반) · 서울·경기 거주도 신청 가능",
+    "재당첨 10년 · 전매 3년 · 분양가상한제 적용"
+   ],
+   "channel": "청약홈 (인터넷)",
+   "condition": "공고일(2026.12.18) 현재 인천·서울·경기 거주 만 19세 이상 (1순위 청약통장 12개월 이상)",
+   "deadline": "2026-12-30",
+   "deadlineNote": "일반공급 2순위 접수 마감 (특별공급 12.28 · 1순위 12.29)",
+   "announceDate": "2027-01-07",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000628&pblancNo=2026000628",
+   "linkType": "origin",
+   "sourceName": "청약홈 공고 (주택관리번호 2026000628)",
+   "listedAt": "2026-12-24",
+   "checkedAt": "2026-12-24",
+   "note": "전용 84㎡ A~D와 107㎡A로 구성. 특별공급은 신혼부부 53·생애최초 60·다자녀 42·신생아 35·노부모부양 13·기관추천 등 280세대입니다."
+  },
+  {
+   "id": "sub-jangan-solensia",
+   "title": "장안 솔렌시아 아파트 (서울 동대문구 39세대)",
+   "provider": "아모로워터 · 솔렌시아종합건설",
+   "category": "지원금·청약",
+   "region": "서울",
+   "regionDetail": "동대문구 장안동 330-6, 10번지",
+   "summary": "전용 54~59㎡ 39세대(특별공급 21·일반 18) · 7억 8,700만~8억 7,200만 원 · 2027년 1월 입주 예정",
+   "highlights": [
+    "특별공급 12.31 · 1순위 2027.1.4 · 2순위 1.6 (청약홈 09:00~17:30)",
+    "당첨자 발표 2027.1.12 · 서류 1.14~18 · 계약 1.24~26",
+    "서울 2년 이상 거주자 우선 · 서울·인천·경기 거주 만 19세 이상 신청 가능",
+    "투기과열지구·조정대상지역 · 전매 3년 · 분양가상한제 미적용"
+   ],
+   "channel": "청약홈 (인터넷)",
+   "condition": "공고일(2026.12.21) 현재 서울 2년 이상 거주자 우선, 서울·인천·경기 거주 만 19세 이상 (1순위 청약통장 24개월)",
+   "deadline": "2027-01-06",
+   "deadlineNote": "일반공급 2순위 접수 마감 (특별공급 12.31 · 1순위 1.4)",
+   "announceDate": "2027-01-12",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000613&pblancNo=2026000613",
+   "linkType": "origin",
+   "sourceName": "청약홈 공고 (주택관리번호 2026000613)",
+   "listedAt": "2026-12-24",
+   "checkedAt": "2026-12-24",
+   "note": "1순위는 세대주만 신청할 수 있고, 2주택 이상인 세대나 5년 안에 당첨된 사람이 있는 세대는 1순위 신청이 제한됩니다. 재당첨 제한 기간은 공고문에서 확인하세요."
+  },
+  {
+   "id": "sub-yeongdeungpo-jai-cancel",
+   "title": "영등포자이 디그니티 조합원 취소분 (서울 영등포 4세대)",
+   "provider": "양평제12구역 도시환경정비사업조합 · 지에스건설",
+   "category": "지원금·청약",
+   "region": "서울",
+   "regionDetail": "영등포구 양평동1가 265-1 일원",
+   "summary": "전용 59·84㎡ 4세대 · 18억 3,400만~23억 9,400만 원 · 2027년 1월 입주 예정",
+   "highlights": [
+    "1순위 2027.1.4 · 2순위 1.6 (청약홈 09:00~17:30)",
+    "당첨자 발표 2027.1.12 · 서류 1.18~19 · 계약 1.25~27",
+    "서울 2년 이상 거주자 우선 · 수도권 거주 만 19세 이상 신청 가능",
+    "재당첨 10년 · 전매 3년 · 실거주 의무 미적용"
+   ],
+   "channel": "청약홈 (인터넷)",
+   "condition": "공고일(2026.12.23) 현재 서울 2년 이상 거주자 우선, 서울·수도권 거주 만 19세 이상 (1순위 청약통장 24개월)",
+   "deadline": "2027-01-06",
+   "deadlineNote": "일반공급 2순위 접수 마감 (1순위 1.4)",
+   "announceDate": "2027-01-12",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000651&pblancNo=2026000651",
+   "linkType": "origin",
+   "sourceName": "청약홈 공고 (주택관리번호 2026000651)",
+   "listedAt": "2026-12-24",
+   "checkedAt": "2026-12-24",
+   "note": "조합원 자격을 잃은 4세대를 일반공급으로 다시 푸는 공고예요. 투기과열지구·청약과열지역 공고로 1순위는 세대주만 신청할 수 있습니다."
+  },
+  {
+   "id": "exp-reviewnote-catpoon-arra",
+   "title": "[인천 검단] 캣툰 검단아라점",
+   "provider": "리뷰노트",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "검단구 원당동 (바리미로5번길 8)",
+   "summary": "50,000P · 2시간 이용권 2명 + 라면 또는 볶음밥 & 감자튀김",
+   "highlights": [
+    "모집 2명 · 신청 16명 (8:1)",
+    "인스타그램 릴스 후기 · 방문형",
+    "신청 2027.01.02까지 · 인천 검단구 원당동"
+   ],
+   "channel": "인스타·방문형",
+   "condition": "리뷰노트 로그인 후 신청 · 인스타그램 릴스",
+   "deadline": "2027-01-02",
+   "competition": {
+    "capacity": 2,
+    "applicants": 16
+   },
+   "url": "https://www.reviewnote.co.kr/campaigns/1617436",
+   "linkType": "origin",
+   "sourceName": "리뷰노트 캠페인",
+   "listedAt": "2026-12-24",
+   "checkedAt": "2026-12-24",
+   "image": "https://firebasestorage.googleapis.com/v0/b/reviewnote-e92d9.appspot.com/o/campaigns%2Fe018c280-a126-46c6-88ec-35a5ee05ce79?alt=media",
+   "imageCredit": "리뷰노트"
+  },
+  {
+   "id": "exp-dinnerqueen-jinny",
+   "title": "[인천 검단] 지니놀이터 (릴스 체험단)",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "검단구 불로동 308 (슬라임카페)",
+   "summary": "3만 원 상당 체험권 (2인 기준 1팀)",
+   "highlights": [
+    "모집 2명 · 신청 10명 (5:1)",
+    "인스타그램 릴스 30~50초 · 자막 또는 나레이션 필수",
+    "신청 12.18~12.28 · 발표 12.29 · 후기 12.30~2027.01.13",
+    "월요일 휴무 · 2~3일 전 예약 필수"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "추가금액 본인 부담 · 2인 기준 1팀 · 리뷰노트 아님(디너의여왕 신청)",
+   "deadline": "2026-12-28",
+   "applyStart": "2026-12-18",
+   "announceDate": "2026-12-29",
+   "competition": {
+    "capacity": 2,
+    "applicants": 10
+   },
+   "url": "https://dinnerqueen.net/taste/1708100",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-24",
+   "checkedAt": "2026-12-24"
+  },
+  {
+   "id": "exp-reviewnote-deywells",
+   "title": "[재택] 데이웰즈 베지터블 토마토스프 4종",
+   "provider": "리뷰노트",
+   "category": "체험단",
+   "region": "전국",
+   "regionDetail": "온라인 배송형",
+   "summary": "50,000P · 청키 베지터블 토마토스프 4종(오리지널·그린·레드·퍼플)",
+   "highlights": [
+    "모집 3명 · 신청 38명 (12.7:1)",
+    "숏폼 영상 후기 · 배송형",
+    "신청 2027.01.02까지"
+   ],
+   "channel": "숏폼·배송형",
+   "condition": "리뷰노트 로그인 후 신청 · 숏폼 영상 후기",
+   "deadline": "2027-01-02",
+   "competition": {
+    "capacity": 3,
+    "applicants": 38
+   },
+   "url": "https://www.reviewnote.co.kr/campaigns/1614877",
+   "linkType": "origin",
+   "sourceName": "리뷰노트 캠페인",
+   "listedAt": "2026-12-24",
+   "checkedAt": "2026-12-24",
+   "image": "https://firebasestorage.googleapis.com/v0/b/reviewnote-e92d9.appspot.com/o/campaigns%2F23c374b3-393b-4ea0-8c29-3d5a95126e68?alt=media",
+   "imageCredit": "리뷰노트"
+  },
+  {
+   "id": "exp-reviewnote-hanpan",
+   "title": "[인천 연수] 한판집",
+   "provider": "리뷰노트",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "연수구",
+   "summary": "100,000P · 소한판 + 한우육회 (107,000원)",
+   "highlights": [
+    "모집 1명 · 신청 56명 (56:1)",
+    "인스타그램 릴스 후기 · 방문형",
+    "신청 2027.01.02까지 · 인천 연수구"
+   ],
+   "channel": "인스타·방문형",
+   "condition": "리뷰노트 로그인 후 신청 · 인스타그램 릴스",
+   "deadline": "2027-01-02",
+   "competition": {
+    "capacity": 1,
+    "applicants": 56
+   },
+   "url": "https://www.reviewnote.co.kr/campaigns/1614118",
+   "linkType": "origin",
+   "sourceName": "리뷰노트 캠페인",
+   "listedAt": "2026-12-24",
+   "checkedAt": "2026-12-24",
+   "image": "https://firebasestorage.googleapis.com/v0/b/reviewnote-e92d9.appspot.com/o/campaigns%2F7d133be7-f9ad-43c8-b802-de19f3fabcc7?alt=media",
+   "imageCredit": "리뷰노트"
+  },
+  {
+   "id": "exp-reviewnote-tomoroo",
+   "title": "[인천 연수] 송도 토모루베이커리",
+   "provider": "리뷰노트",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "연수구 송도",
+   "summary": "50,000P · 25,000원 자유식사권",
+   "highlights": [
+    "모집 1명 · 신청 28명 (28:1)",
+    "인스타그램 릴스 후기 · 방문형",
+    "신청 2027.01.02까지 · 인천 연수구"
+   ],
+   "channel": "인스타·방문형",
+   "condition": "리뷰노트 로그인 후 신청 · 인스타그램 릴스",
+   "deadline": "2027-01-02",
+   "competition": {
+    "capacity": 1,
+    "applicants": 28
+   },
+   "url": "https://www.reviewnote.co.kr/campaigns/1615308",
+   "linkType": "origin",
+   "sourceName": "리뷰노트 캠페인",
+   "listedAt": "2026-12-24",
+   "checkedAt": "2026-12-24",
+   "image": "https://firebasestorage.googleapis.com/v0/b/reviewnote-e92d9.appspot.com/o/campaigns%2F539ad459-7eff-42fa-8edc-c1f67576b9cf?alt=media",
+   "imageCredit": "리뷰노트"
+  },
+  {
+   "id": "exp-reviewnote-naju-ribs",
+   "title": "[재택] 나주면옥 황칠 왕갈비 2kg",
+   "provider": "리뷰노트",
+   "category": "체험단",
+   "region": "전국",
+   "regionDetail": "온라인 배송형",
+   "summary": "50,000P · 황칠 왕갈비 2kg 1팩 (39,000원 상당, 무료배송)",
+   "highlights": [
+    "모집 7명 · 신청 127명 (18.1:1)",
+    "인스타그램 릴스 후기 · 배송형",
+    "신청 2027.01.02까지"
+   ],
+   "channel": "인스타·배송형",
+   "condition": "리뷰노트 로그인 후 신청 · 인스타그램 릴스",
+   "deadline": "2027-01-02",
+   "competition": {
+    "capacity": 7,
+    "applicants": 127
+   },
+   "url": "https://www.reviewnote.co.kr/campaigns/1615396",
+   "linkType": "origin",
+   "sourceName": "리뷰노트 캠페인",
+   "listedAt": "2026-12-24",
+   "checkedAt": "2026-12-24",
+   "image": "https://firebasestorage.googleapis.com/v0/b/reviewnote-e92d9.appspot.com/o/campaigns%2F87044227-7a24-407a-94b4-83729fd12297?alt=media",
+   "imageCredit": "리뷰노트"
   }
  ]
 }
