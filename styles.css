@@ -1517,3 +1517,125 @@ html[data-theme="dark"] .hub-short-emoji { background: rgba(0, 0, 0, 0.18); }
   .site-header .hub-nav { gap: 3px; }
   .site-header .hub-nav a { padding: 0 9px; font-size: 12px; }
 }
+
+/* =====================================================================
+   마감 임박 강조 · 카드 커버(실사 사진 / 카테고리 커버) · 찜(♡) 버튼
+   ===================================================================== */
+
+/* --- D-Day: 0~3일 마감 임박(빨간 주황) / 4~7일(호박색) --- */
+.dday.urgent { background: #D1492C; border-color: #D1492C; color: #FFFFFF; }
+.dday.soon { background: #FFF4DC; border-color: #EFCF8E; color: #8A5A06; }
+:root[data-theme="dark"] .dday.soon { background: #3A2E16; border-color: #6B5626; color: #F0C878; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .dday.soon { background: #3A2E16; border-color: #6B5626; color: #F0C878; }
+}
+.deadline-callout.urgent { border-left-color: #D1492C; }
+.deadline-callout.soon { border-left-color: #D99B26; }
+
+/* --- 카드 커버: 모든 카드에 같은 16:9 비율 커버 → 카드 높이 줄맞춤 --- */
+.card-cover {
+  position: relative; width: auto; aspect-ratio: 16 / 9; overflow: hidden;
+  background: var(--surface-2); isolation: isolate;
+}
+.card > .card-cover { margin: -15px -15px 4px; border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0; }
+.hub-card > .card-cover { margin: -14px -14px 5px; border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0; }
+.hub-card.hub-inst > .card-cover { display: none; }
+.cover-photo { position: absolute; inset: 0; display: block; }
+.cover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.cover-credit {
+  position: absolute; right: 8px; bottom: 8px; z-index: 2;
+  padding: 2px 7px; border-radius: 999px; background: rgba(15, 21, 18, 0.62); color: #FFFFFF;
+  font-size: 10px; font-weight: 600; line-height: 1.5; letter-spacing: 0;
+}
+
+/* --- 카테고리 커버: 채소 팔레트 파스텔 + 미니멀 라인 아이콘 --- */
+.cover-fallback {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px;
+  color: var(--cv-ink, var(--ink-2));
+  background: linear-gradient(160deg, var(--cv-bg, var(--surface-2)) 0%, var(--cv-bg2, var(--cv-bg, var(--surface-2))) 100%);
+  overflow: hidden;
+}
+.cover-fallback::before {
+  content: ""; position: absolute; right: -14%; top: -44%; width: 58%; aspect-ratio: 1; border-radius: 50%;
+  border: 18px solid var(--cv-accent, var(--primary)); opacity: 0.13;
+}
+.cover-fallback::after {
+  content: ""; position: absolute; left: -9%; bottom: -36%; width: 38%; aspect-ratio: 1; border-radius: 50%;
+  background: var(--cv-accent, var(--primary)); opacity: 0.07;
+}
+.cover-fallback svg { position: relative; width: 34px; height: 34px; color: var(--cv-accent, var(--primary)); }
+.cover-kind { position: relative; font-size: 11.5px; font-weight: 800; letter-spacing: 0.02em; opacity: 0.88; }
+.cover-cat-exp { --cv-bg: #FDF0E7; --cv-bg2: #F9DDC9; --cv-ink: #9A4A1C; --cv-accent: #E07A3F; }
+.cover-cat-book { --cv-bg: #F3EFF6; --cv-bg2: #E4DAEC; --cv-ink: #4A3A55; --cv-accent: #6D597A; }
+.cover-cat-sub { --cv-bg: #E9F3EE; --cv-bg2: #CFE6D9; --cv-ink: #1F4B37; --cv-accent: #2D6A4F; }
+.cover-cat-deal { --cv-bg: #FCECEC; --cv-bg2: #F6D5D5; --cv-ink: #9B2C2C; --cv-accent: #D64545; }
+.cover-cat-kids { --cv-bg: #FDF6E3; --cv-bg2: #F4E2B0; --cv-ink: #855B0E; --cv-accent: #D99B26; }
+.cover-cat-housing { --cv-bg: #F2F6FA; --cv-bg2: #D8E4F1; --cv-ink: #1E3A5F; --cv-accent: #2C5282; }
+:root[data-theme="dark"] .cover-cat-exp { --cv-bg: #33261D; --cv-bg2: #3D2D21; --cv-ink: #F2B68C; --cv-accent: #E58B54; }
+:root[data-theme="dark"] .cover-cat-book { --cv-bg: #2B2431; --cv-bg2: #352C3C; --cv-ink: #D9C7E3; --cv-accent: #B49BC4; }
+:root[data-theme="dark"] .cover-cat-sub { --cv-bg: #1B3227; --cv-bg2: #213C2F; --cv-ink: #A6E3C3; --cv-accent: #7CC7A0; }
+:root[data-theme="dark"] .cover-cat-deal { --cv-bg: #382020; --cv-bg2: #422626; --cv-ink: #F3B0B0; --cv-accent: #E88C8C; }
+:root[data-theme="dark"] .cover-cat-kids { --cv-bg: #332B18; --cv-bg2: #3E341D; --cv-ink: #EBCB8B; --cv-accent: #E0B25A; }
+:root[data-theme="dark"] .cover-cat-housing { --cv-bg: #1A2635; --cv-bg2: #203042; --cv-ink: #C6DCF2; --cv-accent: #8FB4DE; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .cover-cat-exp { --cv-bg: #33261D; --cv-bg2: #3D2D21; --cv-ink: #F2B68C; --cv-accent: #E58B54; }
+  :root:not([data-theme="light"]) .cover-cat-book { --cv-bg: #2B2431; --cv-bg2: #352C3C; --cv-ink: #D9C7E3; --cv-accent: #B49BC4; }
+  :root:not([data-theme="light"]) .cover-cat-sub { --cv-bg: #1B3227; --cv-bg2: #213C2F; --cv-ink: #A6E3C3; --cv-accent: #7CC7A0; }
+  :root:not([data-theme="light"]) .cover-cat-deal { --cv-bg: #382020; --cv-bg2: #422626; --cv-ink: #F3B0B0; --cv-accent: #E88C8C; }
+  :root:not([data-theme="light"]) .cover-cat-kids { --cv-bg: #332B18; --cv-bg2: #3E341D; --cv-ink: #EBCB8B; --cv-accent: #E0B25A; }
+  :root:not([data-theme="light"]) .cover-cat-housing { --cv-bg: #1A2635; --cv-bg2: #203042; --cv-ink: #C6DCF2; --cv-accent: #8FB4DE; }
+}
+
+/* --- 찜(♡) 버튼: 커버 오른쪽 위, 로그인 없이 브라우저에 저장 --- */
+.save-btn {
+  position: absolute; top: 8px; right: 8px; z-index: 3;
+  width: 32px; height: 32px; padding: 0; display: grid; place-items: center;
+  border-radius: 50%; border: 1px solid rgba(15, 21, 18, 0.10);
+  background: rgba(255, 255, 255, 0.94); color: #56665C;
+  box-shadow: 0 1px 4px rgba(15, 21, 18, 0.14); cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.save-btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; pointer-events: none; }
+.save-btn:hover { color: #C2410C; border-color: #F1C6B1; }
+.save-btn:active { transform: scale(0.93); }
+.save-btn[aria-pressed="true"] { background: #D1492C; border-color: #D1492C; color: #FFFFFF; }
+.save-btn[aria-pressed="true"] svg { fill: currentColor; }
+.save-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.hub-card.hub-inst { position: relative; }
+.hub-inst > .save-btn { top: 12px; right: 12px; width: 34px; height: 34px; }
+
+/* --- 홈: 찜한 공고 필터 토글 --- */
+.saved-row { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; margin-top: 10px; }
+.saved-toggle {
+  display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+  font-size: 12.5px; font-weight: 700; cursor: pointer;
+  transition: border-color 0.12s ease, background-color 0.12s ease, color 0.12s ease;
+}
+.saved-toggle svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.saved-toggle .n {
+  display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px;
+  border-radius: 999px; background: var(--surface-2); color: var(--muted);
+  font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums;
+}
+.saved-toggle:hover { border-color: var(--primary-line-strong); color: var(--ink); }
+.saved-toggle[aria-pressed="true"] { background: var(--cat-deal-bg); border-color: var(--cat-deal); color: var(--cat-deal-fg); }
+.saved-toggle[aria-pressed="true"] svg { fill: currentColor; }
+.saved-toggle[aria-pressed="true"] .n { background: var(--cat-deal); color: #FFFFFF; }
+.saved-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.saved-hint { font-size: 11.5px; color: var(--muted); }
+@media (max-width: 420px) {
+  .card > .card-cover { margin: -15px -15px 3px; }
+  .saved-hint { font-size: 11px; }
+}
+
+/* --- dark(시스템 설정)에서도 홈 카드 내부 색을 다크 톤으로 맞춤 (수동 다크 토글과 동일 값) --- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .card:has(.badge-cat.cat-exp)  { background: #261C17; border-color: #4D3122; }
+  :root:not([data-theme="light"]) .card:has(.badge-cat.cat-book) { background: #211C26; border-color: #433750; }
+  :root:not([data-theme="light"]) .card:has(.badge-cat.cat-sub)  { background: #16231D; border-color: #2A4A3B; }
+  :root:not([data-theme="light"]) .card:has(.badge-cat.cat-deal) { background: #281919; border-color: #542B2B; }
+  :root:not([data-theme="light"]) .card:has(.badge-cat.cat-kids) { background: #242014; border-color: #4E4222; }
+  :root:not([data-theme="light"]) .card:has(.badge-cat.cat-housing) { background: #17222F; border-color: #2E4258; }
+}

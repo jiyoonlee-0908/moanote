@@ -80,14 +80,16 @@ def deadline_label(s: str) -> str:
 
 
 def dday_info(item: dict, as_of: date, urgent_days: int) -> dict:
+    """실제 마감일(deadline)이 있는 항목만 D-day 계산.
+    0~3일 남음 = '마감 임박' 빨간 강조, 4~7일 남음 = 따뜻한 호박색 D-N."""
     if item.get("deadline"):
         d = (parse_ymd(item["deadline"]) - as_of).days
         if d < 0:
             return {"cls": "ended", "label": "마감", "ended": True}
         if d == 0:
-            return {"cls": "urgent", "label": "D-DAY"}
-        if d <= 2:
-            return {"cls": "urgent", "label": f"D-{d}"}
+            return {"cls": "urgent", "label": "마감 임박 · D-DAY"}
+        if d <= 3:
+            return {"cls": "urgent", "label": f"마감 임박 · D-{d}"}
         if d <= urgent_days:
             return {"cls": "soon", "label": f"D-{d}"}
         return {"cls": "normal", "label": f"D-{d}"}
@@ -303,7 +305,63 @@ def noscript_list_html(items: list, as_of: date, urgent_days: int) -> str:
     return "\n".join(rows)
 
 
-# ----------------------------------------------------------------------------- HTML pieces
+# ----------------------------------------------------------------------------- card covers & 찜(저장)
+# 카드마다 같은 비율(16:9)의 커버를 둬서 카드 높이가 줄맞춰 지도록 한다.
+# 아이랑 나들이(축제·관광지·캠핑)는 공공데이터 공식 사진(firstimage / firstImageUrl, https 확인)이 있으면
+# 실사 사진을, 없거나 사진을 못 불러오면 카테고리 커버를 보여 준다.
+# 체험단·예약 오픈·지원금·청약·핫딜은 채소 팔레트 카테고리 커버(저작권·핫링크 안전).
+COVER_SPECS = {
+    "체험단": ("cat-exp", "체험단",
+               '<path d="m12 4.9 2.1 4.3 4.7.7-3.4 3.3.8 4.6-4.2-2.1-4.2 2.1.8-4.6-3.4-3.3 4.7-.7L12 4.9Z"/>'),
+    "예약 오픈": ("cat-book", "예약 오픈",
+                 '<rect x="4" y="6.6" width="16" height="13.4" rx="2.2"/><path d="M4 10.6h16M8.2 3.8v4M15.8 3.8v4"/><path d="M8.6 14.6h3.2"/>'),
+    "지원금": ("cat-sub", "지원금",
+              '<circle cx="12" cy="12" r="8"/><path d="m8.3 8.8 3.7 6.6 3.7-6.6M8 11.9h8M8 14.5h8"/>'),
+    "청약": ("cat-housing", "청약",
+            '<path d="M3.8 11.4 12 4.8l8.2 6.6v7.3a1.1 1.1 0 0 1-1.1 1.1H4.9a1.1 1.1 0 0 1-1.1-1.1v-7.3Z"/><path d="M9.4 19.8v-5.3h5.2v5.3"/>'),
+    "핫딜": ("cat-deal", "핫딜",
+            '<path d="M12.6 4H20v7.4l-8 8a1.4 1.4 0 0 1-2 0l-5.4-5.4a1.4 1.4 0 0 1 0-2l8-8Z"/><circle cx="15.8" cy="8.2" r="1.2"/>'),
+    "아이랑 나들이": ("cat-kids", "아이랑 나들이",
+                   '<path d="M12 20.5v-5.4"/><path d="M12 3.9 6.6 11h3.2L6 15.2h12L14.2 11h3.2L12 3.9Z"/>'),
+}
+SAVE_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2 4.9 13.1a4.7 4.7 0 0 1 '
+             '6.6-6.7l.5.5.5-.5a4.7 4.7 0 0 1 6.6 6.7L12 20.2Z"/></svg>')
+
+
+def save_btn_html(item: dict) -> str:
+    """카드마다 하나씩 붙는 찜(♡) 버튼. 로그인 없이 브라우저 localStorage(moanote_saved_ids)에 저장된다."""
+    title = esc(item.get("title") or "")
+    return (
+        f'<button type="button" class="save-btn" data-save-id="{esc(item["id"])}" data-save-title="{title}" aria-pressed="false" '
+        f'aria-label="찜하기: {title}" title="찜하기">{SAVE_ICON}</button>'
+    )
+
+
+def cover_fallback_html(cls: str, label: str, icon: str) -> str:
+    return (
+        f'<span class="cover-fallback cover-{cls}" aria-hidden="true">'
+        f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{icon}</svg>'
+        f'<span class="cover-kind">{esc(label)}</span>'
+        '</span>'
+    )
+
+
+def cover_html(item: dict, cat_key: str | None = None, label: str | None = None) -> str:
+    key = cat_key or tab_of(item)
+    cls, default_label, icon = COVER_SPECS.get(key, COVER_SPECS["체험단"])
+    fb = cover_fallback_html(cls, label or default_label, icon)
+    photo = ""
+    if item.get("image"):
+        credit = item.get("imageCredit") or "한국관광공사"
+        photo = (
+            '<span class="cover-photo">'
+            f'<img class="cover-img" src="{esc(item["image"])}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.remove()">'
+            f'<span class="cover-credit">사진: {esc(credit)}</span>'
+            '</span>'
+        )
+    return f'<div class="card-cover" data-cover>{fb}{photo}{save_btn_html(item)}</div>'
+
+
 def card_html(item: dict, as_of: date, urgent_days: int) -> str:
     d = dday_info(item, as_of, urgent_days)
     tags = "".join(
@@ -365,7 +423,8 @@ def card_html(item: dict, as_of: date, urgent_days: int) -> str:
     rel = "noopener noreferrer nofollow" + (" sponsored" if item.get("linkType") == "affiliate" else "")
     affiliate_cls = " affiliate" if item.get("linkType") == "affiliate" else ""
     parts = [
-        f'<article class="card{" is-ended" if d.get("ended") else ""}" id="item-{esc(item["id"])}" data-id="{esc(item["id"])}">',
+        f'<article class="card{" is-ended" if d.get("ended") else ""}" id="item-{esc(item["id"])}" data-id="{esc(item["id"])}" data-save-id="{esc(item["id"])}">',
+        cover_html(item),
         '<div class="card-badges">'
         f'<span class="badge badge-region">{esc(item["region"])}</span>'
         f'<span class="badge badge-cat {tab_class(item)}">{esc(tab_of(item))}</span>'
@@ -691,6 +750,11 @@ def hub_tools_html(page: str, total: int, unit: str, placeholder: str,
         f'    <div class="hub-tools-group"><span class="filter-label">{esc(type_label)}</span>\n'
         f'      <div class="hub-filter hub-chip-row" role="group" aria-label="{esc(type_label)}으로 보기">'
         + "".join(type_btns) + '</div>\n'
+        '    </div>\n'
+        '    <div class="hub-tools-group"><span class="filter-label">찜</span>\n'
+        '      <div class="hub-filter hub-chip-row" role="group" aria-label="찜한 항목만 보기">'
+        '<button type="button" class="fchip" data-hub-saved aria-pressed="false">♡ 찜한 것만 '
+        '<span class="n" data-hub-saved-count>0</span></button></div>\n'
         '    </div>\n'
         '    <div class="hub-tools-active" data-hub-active hidden></div>\n'
         '  </div>\n'
@@ -1043,7 +1107,8 @@ def museum_detail_html(items: list) -> str:
             if i.get("open_rule_detail") else ""
         )
         parts = [
-            f'      <article class="hub-card hub-inst" id="inst-{esc(i["id"])}">',
+            f'      <article class="hub-card hub-inst" id="inst-{esc(i["id"])}" data-save-id="{esc(i["id"])}">',
+            f'        {save_btn_html(i)}',
             '        <div class="hub-inst-aside">',
             f'          <span class="hub-inst-num" aria-hidden="true">{idx:02d}</span>',
             '          <div class="hub-card-top">'
@@ -1315,7 +1380,8 @@ def kids_card_html(item: dict, as_of: date, urgent_days: int, heading: str = "h3
     if item.get("deadline"):
         d = dday_info(item, as_of, urgent_days)
         dday = f'<span class="dday {d["cls"]}">{esc(d["label"])}</span>'
-    parts = [f'<article class="hub-card" id="item-{esc(item["id"])}" data-kind="{kind}">']
+    parts = [f'<article class="hub-card" id="item-{esc(item["id"])}" data-kind="{kind}" data-save-id="{esc(item["id"])}">']
+    parts.append(cover_html(item, "체험단" if kind == "exp" else "아이랑 나들이", klabel))
     parts.append(
         f'<div class="hub-card-top"><span class="badge badge-region">{esc(item["region"])}</span>'
         f'<span class="badge badge-kind {kcls}">{esc(klabel)}</span>{sub_badge}{dday}</div>'
@@ -1617,7 +1683,8 @@ def benefit_card_html(item: dict, as_of: date, urgent_days: int) -> str:
     if item.get("deadline"):
         d = dday_info(item, as_of, urgent_days)
         dday = f'<span class="dday {d["cls"]}">{esc(d["label"])}</span>'
-    parts = [f'<article class="hub-card" id="item-{esc(item["id"])}" data-kind="{kind_key}">']
+    parts = [f'<article class="hub-card" id="item-{esc(item["id"])}" data-kind="{kind_key}" data-save-id="{esc(item["id"])}">']
+    parts.append(cover_html(item, "청약" if kcls == "k-house" else "지원금", klabel))
     parts.append(
         f'<div class="hub-card-top"><span class="badge badge-region">{esc(item["region"])}</span>'
         f'<span class="badge badge-kind {kcls}">{esc(klabel)}</span>{dday}</div>'
@@ -1947,7 +2014,8 @@ def housing_card_html(item: dict, as_of: date, urgent_days: int) -> str:
     loc = item.get("region") or ""
     if item.get("regionDetail"):
         loc = f'{loc} · {item["regionDetail"]}'
-    parts = [f'<article class="hub-card hub-house" id="item-{esc(item["id"])}" data-region="{esc(item["region"])}">']
+    parts = [f'<article class="hub-card hub-house" id="item-{esc(item["id"])}" data-region="{esc(item["region"])}" data-save-id="{esc(item["id"])}">']
+    parts.append(cover_html(item, "청약", "청약"))
     parts.append(
         f'<div class="hub-card-top"><span class="badge badge-region">{esc(item["region"])}</span>'
         f'<span class="badge badge-kind k-house">청약 공고</span></div>'

@@ -27,6 +27,7 @@
     includeNational: true,
     sort: CFG.defaultSort || "deadline",
     q: "",
+    savedOnly: false,
     view: "card",
     visible: 24,
     filterKey: ""
@@ -66,15 +67,54 @@
     return mm + "." + dd + "(" + WEEKDAYS[d.getDay()] + ")";
   }
   function ddayInfo(item) {
+    /* 실제 마감일(deadline)이 있는 항목만 D-day 계산.
+       0~3일 남음 = '마감 임박' 강조, 4~7일 남음 = 호박색 D-N */
     if (item.deadline) {
       var d = daysUntil(item.deadline);
       if (d < 0) return { cls: "ended", label: "마감", ended: true };
-      if (d === 0) return { cls: "urgent", label: "D-DAY" };
-      if (d <= 2) return { cls: "urgent", label: "D-" + d };
+      if (d === 0) return { cls: "urgent", label: "마감 임박 · D-DAY" };
+      if (d <= 3) return { cls: "urgent", label: "마감 임박 · D-" + d };
       if (d <= (CFG.urgentDays || 7)) return { cls: "soon", label: "D-" + d };
       return { cls: "normal", label: "D-" + d };
     }
     return { cls: "none", label: item.statusLabel || "상시" };
+  }
+
+  /* ---------- 찜(저장) — 로그인 없이 localStorage(moanote_saved_ids) ---------- */
+  var SAVED_KEY = "moanote_saved_ids";
+  var savedIds = {};
+  function loadSaved() {
+    savedIds = {};
+    try {
+      var raw = localStorage.getItem(SAVED_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      if (Array.isArray(arr)) arr.forEach(function (id) { if (typeof id === "string" && id) savedIds[id] = true; });
+    } catch (e) { savedIds = {}; }
+  }
+  function persistSaved() {
+    try { localStorage.setItem(SAVED_KEY, JSON.stringify(Object.keys(savedIds))); } catch (e) {}
+  }
+  function isSaved(id) { return !!savedIds[id]; }
+  function savedCount() {
+    var n = 0;
+    for (var i = 0; i < ITEMS.length; i++) if (savedIds[ITEMS[i].id]) n++;
+    return n;
+  }
+  function syncSaveButtons() {
+    $$(".save-btn").forEach(function (b) {
+      var id = b.getAttribute("data-save-id");
+      var on = isSaved(id);
+      var title = b.getAttribute("data-save-title") || "";
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.setAttribute("title", on ? "찜 해제" : "찜하기");
+      if (title) b.setAttribute("aria-label", (on ? "찜 해제: " : "찜하기: ") + title);
+    });
+  }
+  function renderSavedToggle() {
+    var btn = $("#saved-toggle");
+    var cnt = $("#saved-count");
+    if (cnt) cnt.textContent = String(savedCount());
+    if (btn) btn.setAttribute("aria-pressed", state.savedOnly ? "true" : "false");
   }
   function publicSource(name) {
     return String(name == null ? "" : name).replace(/\s*\([A-Za-z0-9]+\)\s*$/, "").trim();
@@ -248,7 +288,11 @@
   function filteredItems() {
     var q = state.q.trim().toLowerCase();
     var list = ITEMS.filter(function (item) {
-      if (!matchesCategory(item, state.category)) return false;
+      if (state.savedOnly) {
+        /* 찜한 공고만: '전체' 탭에서는 허브(지원금·청약·나들이)에서 찜한 항목까지 모두 보여 준다 */
+        if (!savedIds[item.id]) return false;
+        if (state.category !== "전체" && !matchesCategory(item, state.category)) return false;
+      } else if (!matchesCategory(item, state.category)) return false;
       if (state.region !== "전국") {
         var inRegion = item.region === state.region;
         var national = state.includeNational && item.region === "전국";
@@ -319,6 +363,7 @@
     var el = $("#active-filters");
     if (!el) return;
     var pills = [];
+    if (state.savedOnly) pills.push('<span class="pill">♡ 찜한 공고만</span>');
     if (state.category !== "전체") pills.push('<span class="pill">분류 · ' + esc(state.category) + "</span>");
     if (state.region !== "전국") pills.push('<span class="pill">지역 · ' + esc(state.region) + (state.includeNational ? " + 전국" : "") + "</span>");
     if (state.q.trim()) pills.push('<span class="pill">검색 · "' + esc(state.q.trim()) + '"</span>');
@@ -370,6 +415,34 @@
       "</dl>";
   }
 
+  var COVER_SPECS = {
+    "체험단": ["cat-exp", "체험단", '<path d="m12 4.9 2.1 4.3 4.7.7-3.4 3.3.8 4.6-4.2-2.1-4.2 2.1.8-4.6-3.4-3.3 4.7-.7L12 4.9Z"/>'],
+    "예약 오픈": ["cat-book", "예약 오픈", '<rect x="4" y="6.6" width="16" height="13.4" rx="2.2"/><path d="M4 10.6h16M8.2 3.8v4M15.8 3.8v4"/><path d="M8.6 14.6h3.2"/>'],
+    "지원금": ["cat-sub", "지원금", '<circle cx="12" cy="12" r="8"/><path d="m8.3 8.8 3.7 6.6 3.7-6.6M8 11.9h8M8 14.5h8"/>'],
+    "청약": ["cat-housing", "청약", '<path d="M3.8 11.4 12 4.8l8.2 6.6v7.3a1.1 1.1 0 0 1-1.1 1.1H4.9a1.1 1.1 0 0 1-1.1-1.1v-7.3Z"/><path d="M9.4 19.8v-5.3h5.2v5.3"/>'],
+    "핫딜": ["cat-deal", "핫딜", '<path d="M12.6 4H20v7.4l-8 8a1.4 1.4 0 0 1-2 0l-5.4-5.4a1.4 1.4 0 0 1 0-2l8-8Z"/><circle cx="15.8" cy="8.2" r="1.2"/>'],
+    "아이랑 나들이": ["cat-kids", "아이랑 나들이", '<path d="M12 20.5v-5.4"/><path d="M12 3.9 6.6 11h3.2L6 15.2h12L14.2 11h3.2L12 3.9Z"/>']
+  };
+  function saveBtnHtml(item) {
+    var on = isSaved(item.id);
+    var t = esc(item.title);
+    return '<button type="button" class="save-btn" data-save-id="' + esc(item.id) + '" data-save-title="' + t + '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + (on ? "찜 해제: " : "찜하기: ") + t + '" title="' + (on ? "찜 해제" : "찜하기") + '">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2 4.9 13.1a4.7 4.7 0 0 1 6.6-6.7l.5.5.5-.5a4.7 4.7 0 0 1 6.6 6.7L12 20.2Z"/></svg></button>';
+  }
+  function coverHtml(item) {
+    var cat = displayCategory(item);
+    var spec = COVER_SPECS[cat] || COVER_SPECS["체험단"];
+    var fb = '<span class="cover-fallback cover-' + spec[0] + '" aria-hidden="true">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + spec[2] + '</svg>' +
+      '<span class="cover-kind">' + esc(spec[1]) + '</span></span>';
+    var photo = "";
+    if (item.image) {
+      photo = '<span class="cover-photo"><img class="cover-img" src="' + esc(item.image) + '" alt="" loading="lazy" decoding="async" onerror="this.parentNode.remove()">' +
+        '<span class="cover-credit">사진: ' + esc(item.imageCredit || "한국관광공사") + '</span></span>';
+    }
+    return '<div class="card-cover" data-cover>' + fb + photo + saveBtnHtml(item) + '</div>';
+  }
+
   function cardHtml(item) {
     var d = ddayInfo(item);
     var extraTags = (item.tags || []).filter(function (t) { return t !== item.category; })
@@ -380,7 +453,8 @@
         }).join(" · ") + "</p>"
       : "";
     var rel = "noopener noreferrer nofollow" + (item.linkType === "affiliate" ? " sponsored" : "");
-    return '<article class="card' + (d.ended ? " is-ended" : "") + '" id="item-' + esc(item.id) + '" data-id="' + esc(item.id) + '">' +
+    return '<article class="card' + (d.ended ? " is-ended" : "") + '" id="item-' + esc(item.id) + '" data-id="' + esc(item.id) + '" data-save-id="' + esc(item.id) + '">' +
+      coverHtml(item) +
       '<div class="card-badges">' +
         '<span class="badge badge-region">' + esc(item.region) + "</span>" +
         '<span class="badge badge-cat ' + catClass(displayCategory(item)) + '">' + esc(displayCategory(item)) + "</span>" +
@@ -448,7 +522,7 @@
     var adMid = $("#ad-mid");
 
     /* pagination: 필터·검색·정렬·보기가 바뀌면 첫 24개부터 다시 */
-    var filterKey = [state.category, state.region, state.includeNational, state.sort, state.q.trim(), state.view].join("|");
+    var filterKey = [state.category, state.region, state.includeNational, state.sort, state.q.trim(), state.view, state.savedOnly ? "1" : "0"].join("|");
     if (filterKey !== state.filterKey) { state.filterKey = filterKey; state.visible = PAGE_SIZE; }
     /* deep-link(?item= / #item-) 대상이 첫 페이지 밖이면 그 카드까지 펼침 */
     var wantedId = null;
@@ -467,9 +541,11 @@
     renderCategoryTabs();
     renderRegionChips();
     renderActiveFilters();
+    renderSavedToggle();
 
     /* summary text */
     var desc = [];
+    if (state.savedOnly) desc.push("찜한 공고만");
     if (state.category !== "전체") desc.push(state.category);
     if (state.region !== "전국") desc.push(state.region + (state.includeNational ? " + 전국" : ""));
     if (state.q.trim()) desc.push('"' + state.q.trim() + '"');
@@ -532,13 +608,20 @@
         });
       }
     } else if (emptyEl) {
-      var isRegionOnly = state.region !== "전국" && !state.includeNational && state.category === "전체" && !state.q.trim();
-      emptyEl.innerHTML =
-        '<div class="emoji" aria-hidden="true">🗒️</div>' +
-        "<h3>" + (isRegionOnly ? esc(state.region) + " 지역 전용 공고는 아직 없어요" : "조건에 맞는 공고가 없어요") + "</h3>" +
-        "<p>" + (isRegionOnly
+      var noSaved = state.savedOnly && savedCount() === 0;
+      var isRegionOnly = !state.savedOnly && state.region !== "전국" && !state.includeNational && state.category === "전체" && !state.q.trim();
+      var emptyTitle = noSaved ? "아직 찜한 공고가 없어요"
+        : (isRegionOnly ? esc(state.region) + " 지역 전용 공고는 아직 없어요" : "조건에 맞는 공고가 없어요");
+      var emptyText = noSaved
+        ? "카드의 ♡를 누르면 마음에 드는 공고가 여기에 모여요. 로그인 없이 이 브라우저에 저장되고, 나중에 다시 들어와도 그대로 남아 있어요."
+        : (isRegionOnly
           ? "지역 공고는 자동 수집으로 확장할 수 있게 준비하고 있어요. 지금은 전국 공고를 함께 보거나 전체 목록을 볼 수 있어요."
-          : "검색어를 줄이거나 다른 지역·카테고리를 선택해 보세요. 새 공고는 계속 추가됩니다.") + "</p>" +
+          : (state.savedOnly ? "찜한 공고 중 이 조건에 맞는 항목이 없어요. 조건을 풀거나 다른 공고를 찜해 보세요."
+            : "검색어를 줄이거나 다른 지역·카테고리를 선택해 보세요. 새 공고는 계속 추가됩니다."));
+      emptyEl.innerHTML =
+        '<div class="emoji" aria-hidden="true">' + (noSaved ? "♡" : "🗒️") + "</div>" +
+        "<h3>" + emptyTitle + "</h3>" +
+        "<p>" + emptyText + "</p>" +
         '<div class="empty-actions">' +
           '<button type="button" class="btn primary" data-action="reset">전체 공고 보기</button>' +
           (state.region !== "전국" && !state.includeNational ? '<button type="button" class="btn" data-action="include-national">전국 공고 포함해서 보기</button>' : "") +
@@ -591,6 +674,7 @@
       if (!state.includeNational) p.set("national", "0");
       if (state.sort !== (CFG.defaultSort || "deadline")) p.set("sort", state.sort);
       if (state.q.trim()) p.set("q", state.q.trim());
+      if (state.savedOnly) p.set("saved", "1");
       if (state.view !== "card") p.set("view", state.view);
       var qs = p.toString();
       var next = location.pathname + (qs ? "?" + qs : "") + location.hash;
@@ -606,6 +690,7 @@
     state.includeNational = true;
     state.sort = CFG.defaultSort || "deadline";
     state.q = "";
+    state.savedOnly = false;
     state.visible = PAGE_SIZE;
     state.filterKey = "";
     var inp = $("#search-input"); if (inp) inp.value = "";
@@ -717,6 +802,29 @@
       render();
       var mb = $("#load-more-btn");
       if (mb && mb.offsetParent !== null) mb.focus({ preventScroll: true });
+    });
+
+    /* 찜한 공고 토글 */
+    var savedToggle = $("#saved-toggle");
+    if (savedToggle) savedToggle.addEventListener("click", function () {
+      state.savedOnly = !state.savedOnly;
+      syncAndRender();
+      var lt = $("#list-top");
+      if (state.savedOnly && lt) lt.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    /* 카드의 ♡(찜) — 로그인 없이 localStorage(moanote_saved_ids)에 저장 */
+    document.addEventListener("click", function (ev) {
+      var sb = ev.target.closest ? ev.target.closest(".save-btn") : null;
+      if (!sb) return;
+      ev.preventDefault();
+      var sid = sb.getAttribute("data-save-id");
+      if (!sid) return;
+      if (savedIds[sid]) delete savedIds[sid]; else savedIds[sid] = true;
+      persistSaved();
+      syncSaveButtons();
+      renderSavedToggle();
+      if (state.savedOnly) render();
     });
 
     /* header "전체 공고" links etc. */
@@ -866,6 +974,7 @@
       if (sort === "latest" || sort === "deadline") state.sort = sort;
       var q = sp.get("q");
       if (q) state.q = q;
+      if (sp.get("saved") === "1") state.savedOnly = true;
       if (sp.get("view") === "table") state.view = "table";
     } catch (e) {}
   }
@@ -883,6 +992,7 @@
 
   function boot(data) {
     if (!data || !Array.isArray(data.items)) { renderStaticFallback(); return; }
+    loadSaved();
     ITEMS = data.items;
     META = { asOfDate: data.asOfDate || CFG.asOfDate || "" };
     loaded = true;
@@ -897,6 +1007,7 @@
   }
 
   function start() {
+    loadSaved();
     initTheme();
     initModal();
     initAds();

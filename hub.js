@@ -11,6 +11,50 @@
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
 
+  /* ---------- 찜(저장) — app.js 와 같은 localStorage 키(moanote_saved_ids) ---------- */
+  var SAVED_KEY = "moanote_saved_ids";
+  var savedMap = null;
+  function loadSaved() {
+    var out = {};
+    try {
+      var arr = JSON.parse(localStorage.getItem(SAVED_KEY) || "[]");
+      if (Array.isArray(arr)) arr.forEach(function (id) { if (typeof id === "string" && id) out[id] = true; });
+    } catch (e) { out = {}; }
+    return out;
+  }
+  function getSaved() {
+    if (!savedMap) savedMap = loadSaved();
+    return savedMap;
+  }
+  function persistSaved() {
+    try { localStorage.setItem(SAVED_KEY, JSON.stringify(Object.keys(getSaved()))); } catch (e) {}
+  }
+  function initSave() {
+    savedMap = loadSaved();
+    function updateButtons() {
+      $$(".save-btn").forEach(function (b) {
+        var id = b.getAttribute("data-save-id");
+        var on = !!savedMap[id];
+        var title = b.getAttribute("data-save-title") || "";
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.setAttribute("title", on ? "찜 해제" : "찜하기");
+        if (title) b.setAttribute("aria-label", (on ? "찜 해제: " : "찜하기: ") + title);
+      });
+    }
+    document.addEventListener("click", function (ev) {
+      var sb = ev.target.closest ? ev.target.closest(".save-btn") : null;
+      if (!sb) return;
+      ev.preventDefault();
+      var id = sb.getAttribute("data-save-id");
+      if (!id) return;
+      if (savedMap[id]) delete savedMap[id]; else savedMap[id] = true;
+      persistSaved();
+      updateButtons();
+      try { document.dispatchEvent(new CustomEvent("moa:saved-change")); } catch (e) {}
+    });
+    updateButtons();
+  }
+
   /* ---------- theme (app.js 와 동일한 저장 키) ---------- */
   function initTheme() {
     var KEY = "moa-theme";
@@ -118,10 +162,12 @@
     var emptyBox = $("#hub-empty");
     var regionBtns = $$("[data-region-filter]", tools);
     var typeBtns = $$("[data-type-filter]", tools);
+    var savedBtn = $("[data-hub-saved]", tools);
+    var savedCountEl = $("[data-hub-saved-count]", tools);
     var sections = $$(".hub-region[data-region]");
     var festival = $("#winter-festivals");
     var festCount = $("[data-fest-count]");
-    var state = { region: "all", type: "all", q: "" };
+    var state = { region: "all", type: "all", q: "", savedOnly: false };
     var header = $(".site-header");
 
     function normText(s) { return String(s || "").toLowerCase().replace(/\s+/g, " "); }
@@ -182,7 +228,8 @@
     function apply() {
       var q = state.q.trim().toLowerCase();
       var toks = q ? q.split(/\s+/).filter(Boolean) : [];
-      var isActive = state.region !== "all" || state.type !== "all" || toks.length > 0;
+      var isActive = state.region !== "all" || state.type !== "all" || state.savedOnly || toks.length > 0;
+      var savedNow = getSaved();
 
       function hit(text) {
         for (var i = 0; i < toks.length; i++) if (text.indexOf(toks[i]) === -1) return false;
@@ -195,12 +242,16 @@
       typeBtns.forEach(function (b) {
         b.setAttribute("aria-pressed", b.getAttribute("data-type-filter") === state.type ? "true" : "false");
       });
+      if (savedBtn) savedBtn.setAttribute("aria-pressed", state.savedOnly ? "true" : "false");
 
       var visible = 0;
       var perSection = {};
+      var savedOnPage = 0;
       cards.forEach(function (c) {
+        if (savedNow[c.el.getAttribute("data-save-id")]) savedOnPage += 1;
         var ok = (state.region === "all" || c.region === state.region) &&
           (state.type === "all" || c.kind === state.type) &&
+          (!state.savedOnly || !!savedNow[c.el.getAttribute("data-save-id")]) &&
           hit(c.text);
         c.el.hidden = !ok;
         if (ok) {
@@ -208,6 +259,7 @@
           perSection[c.region] = (perSection[c.region] || 0) + 1;
         }
       });
+      if (savedCountEl) savedCountEl.textContent = String(savedOnPage);
       secInfo.forEach(function (s) {
         var n = perSection[s.region] || 0;
         s.el.hidden = n === 0;
@@ -218,7 +270,7 @@
       });
 
       if (festival) {
-        var allowFest = state.type === "all" || state.type === "fest";
+        var allowFest = !state.savedOnly && (state.type === "all" || state.type === "fest");
         var festShown = 0;
         festRows.forEach(function (r) {
           var ok = allowFest && (state.region === "all" || r.region === state.region) && hit(r.text);
@@ -246,6 +298,7 @@
           activeEl.innerHTML = "";
         } else {
           var pills = [];
+          if (state.savedOnly) pills.push('<span class="pill">♡ 찜한 것만</span>');
           if (state.region !== "all") pills.push('<span class="pill">지역 · ' + labelOf(regionBtns, "data-region-filter", state.region) + "</span>");
           if (state.type !== "all") pills.push('<span class="pill">유형 · ' + labelOf(typeBtns, "data-type-filter", state.type) + "</span>");
           if (toks.length) pills.push('<span class="pill">검색 · "' + state.q.trim().replace(/</g, "&lt;") + '"</span>');
@@ -256,7 +309,7 @@
       }
 
       if (badge) {
-        var nActive = (state.region !== "all" ? 1 : 0) + (state.type !== "all" ? 1 : 0) + (toks.length ? 1 : 0);
+        var nActive = (state.region !== "all" ? 1 : 0) + (state.type !== "all" ? 1 : 0) + (state.savedOnly ? 1 : 0) + (toks.length ? 1 : 0);
         badge.hidden = nActive === 0;
         badge.textContent = String(nActive);
       }
@@ -268,9 +321,18 @@
       state.region = "all";
       state.type = "all";
       state.q = "";
+      state.savedOnly = false;
       if (input) input.value = "";
       apply();
     }
+
+    if (savedBtn) savedBtn.addEventListener("click", function () {
+      state.savedOnly = !state.savedOnly;
+      apply();
+    });
+    document.addEventListener("moa:saved-change", function () {
+      if (state.savedOnly || savedCountEl) apply();
+    });
 
     regionBtns.forEach(function (b) {
       b.addEventListener("click", function () {
@@ -345,6 +407,7 @@
   function start() {
     initTheme();
     initModal();
+    initSave();
     initStickyMetrics();
     initHubTools();
   }
