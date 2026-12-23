@@ -1,0 +1,9 @@
+# 모아노트 robots.txt — 검색 엔진과 AI 크롤러를 모두 허용합니다.
+User-agent: *
+Allow: /
+
+# 검색·AI 봇 주요 목록 (위 User-agent: * 와 동일하게 허용)
+# Googlebot, Bingbot, Yeti, NaverBot, Daumoa, GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, anthropic-ai, PerplexityBot, Perplexity-User, Google-Extended, Applebot, Applebot-Extended, CCBot, cohere-ai, Kagibot, meta-externalagent
+
+Sitemap: https://moanote.pages.dev/sitemap.xml
+# LLM용 요약: https://moanote.pages.dev/llms.txt
