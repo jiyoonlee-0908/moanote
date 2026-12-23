@@ -13,9 +13,21 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://moanote.dayinj.workers.dev/terms.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://moanote.dayinj.workers.dev/privacy.html</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://moanote.dayinj.workers.dev/safety.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
   </url>
 </urlset>

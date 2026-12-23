@@ -646,6 +646,44 @@ dl, dd { margin: 0; }
 .prose a { font-weight: 600; }
 .back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; text-decoration: none; color: var(--mint-700); margin-top: 6px; }
 :root[data-theme="dark"] .prose a { color: #7dd3fc; }
+:root[data-theme="dark"] .prose code { color: #e9f1f8; }
+.prose .meta-box strong { color: var(--ink); }
+.prose code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88em; padding: 2px 6px; border-radius: 6px; background: var(--surface-3); color: var(--ink); }
+.prose .note-box {
+  display: grid; gap: 8px; padding: 16px 18px; border-radius: var(--radius-md);
+  background: var(--mint-soft); border: 1px solid var(--mint-line); color: var(--ink-2); font-size: 14px;
+}
+.prose .note-box > strong { font-size: 15.5px; font-weight: 800; color: var(--ink); }
+.prose .note-box p { margin: 0; }
+.prose .note-box.warn { background: var(--amber-soft); border-color: color-mix(in srgb, var(--amber) 30%, transparent); }
+.prose .note-box .box-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+.prose .btn-inline {
+  display: inline-flex; align-items: center; gap: 4px; padding: 7px 12px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--line); font-size: 13px; font-weight: 700;
+  text-decoration: none; color: var(--mint-700);
+}
+.prose .btn-inline:hover { border-color: var(--mint); }
+.prose .check-list { gap: 10px; }
+.prose .check-list li {
+  padding: 12px 14px 12px 42px; border-radius: var(--radius-md);
+  background: var(--surface-2); border: 1px solid var(--line-2);
+}
+.prose .check-list li::before {
+  content: "!"; display: grid; place-items: center; left: 13px; top: 13px;
+  width: 20px; height: 20px; border-radius: 50%; background: var(--coral); color: #fff;
+  font-size: 12px; font-weight: 800; line-height: 1;
+}
+
+/* footer safety banner (all pages) */
+.footer-safety {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px;
+  margin: 0 0 6px; padding: 12px 15px; border-radius: var(--radius-md);
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+  color: #c9d8e8; font-size: 13px; line-height: 1.62;
+}
+.footer-safety strong { color: #ffd68a; font-weight: 800; white-space: nowrap; }
+.footer-safety a { color: #7fe3d2; font-weight: 700; text-decoration: none; }
+.footer-safety a:hover { text-decoration: underline; }
 
 /* ---------- 11. Motion & print ---------- */
 @media (prefers-reduced-motion: reduce) {

@@ -8,7 +8,7 @@
 - 총 공고: 47건 (마감 임박 19건 = 7일 내 마감)
 - 언어: 한국어 (ko-KR)
 - 홈: https://moanote.dayinj.workers.dev/
-- 소개: https://moanote.dayinj.workers.dev/about.html · 개인정보처리방침: https://moanote.dayinj.workers.dev/privacy.html · 사이트맵: https://moanote.dayinj.workers.dev/sitemap.xml
+- 소개: https://moanote.dayinj.workers.dev/about.html · 이용약관: https://moanote.dayinj.workers.dev/terms.html · 개인정보처리방침: https://moanote.dayinj.workers.dev/privacy.html · 체험단 사칭 피싱 주의: https://moanote.dayinj.workers.dev/safety.html · 사이트맵: https://moanote.dayinj.workers.dev/sitemap.xml
 - 기계 판독용 데이터: https://moanote.dayinj.workers.dev/data/items.json (전체 항목 JSON)
 - 문의·제보: 2gyooon@gmail.com
 - 정렬: 마감임박순(deadline) / 최신순(listedAt) · 지역 필터: 전국 + 17개 시·도
@@ -180,14 +180,23 @@
 
 ## 사이트 구조
 - 홈(필터·검색·카드/표 보기): https://moanote.dayinj.workers.dev/ — 쿼리 예: https://moanote.dayinj.workers.dev/?region=인천&cat=예약 오픈 (URL 인코딩 필요)
-- 소개·운영 원칙: https://moanote.dayinj.workers.dev/about.html
+- 소개·운영 원칙(수집 원칙·출처 공개): https://moanote.dayinj.workers.dev/about.html
+- 이용약관(서비스 범위·금지 행위·광고·제휴 표시 원칙): https://moanote.dayinj.workers.dev/terms.html
 - 개인정보처리방침: https://moanote.dayinj.workers.dev/privacy.html
+- 체험단 사칭 피싱 주의 안내(의심 신호·직접 확인 방법·공식 신고 번호): https://moanote.dayinj.workers.dev/safety.html
 - 구조화 데이터: 홈페이지 <script type="application/ld+json"> 에 WebSite(search Action) + ItemList + FAQPage
 - robots.txt 는 검색·AI 크롤러를 모두 허용하며 sitemap.xml 경로를 안내합니다.
+
+## 체험단 사칭 피싱 주의 (안전 요약)
+- 모아노트는 체험단 선정 안내 문자·메시지·전화를 보내지 않고, 배송비·보증금·수수료 입금이나 카드·신분증·인증번호를 요구하지 않습니다. 모아노트 이름으로 그런 연락이 오면 사칭입니다.
+- 의심 신호: 신청하지 않은 체험단의 당첨 문자, 선입금 요구, 카드·신분증·인증번호 요구, 개인 메신저·유사 도메인, '오늘만 가능' 같은 압박.
+- 확인 방법: 문자 속 링크를 누르지 말고, 신청한 원문 플랫폼(포포몬·리뷰노트·레뷰·캐시노트·강남맛집·후기업·리뷰플레이스·올리브영 등)에 직접 로그인해 신청 내역·당첨 발표를 확인합니다.
+- 공식 신고·상담: 경찰청 사이버범죄 신고 182 (ecrm.police.go.kr) · KISA 인터넷 침해사고 신고·상담 118 (kisa.or.kr) · 입금 피해 시 112 또는 거래 은행에 지급정지 요청 · 보이스피싱·금융사기 신고 1332 (fss.or.kr).
 
 ## 인용·링크 안내
 - 내용을 인용할 때는 사이트 이름(모아노트)과 기준일(2026-12-23)을 함께 밝혀 주세요.
 - 신청·예약·구매는 각 항목의 원문/공식 페이지에서 진행됩니다. 마감일·경쟁률·가격·예약 규칙은 변동될 수 있습니다.
+- 모아노트는 중간 모음 사이트(enjoeat, dagguu 등)가 아니라 체험단 플랫폼의 원본 공고 페이지와 공식 공공기관·공공데이터포털 발표만 연결합니다.
 - 핫딜 카테고리의 일부 링크는 쿠팡 파트너스 활동 링크이며, 구매 시 일정액의 수수료가 발생할 수 있습니다.
 
 ## 면책

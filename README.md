@@ -17,7 +17,7 @@ python3 -m http.server 8000   # http://localhost:8000
 ```bash
 # 1) data/items.json 에 공고 추가/수정
 # 2) config.js 에서 asOfDate·siteName·contactEmail·baseUrl 수정
-python3 tools/build.py        # index/about/privacy/items.js/llms.txt/robots.txt/sitemap.xml 재생성
+python3 tools/build.py        # index/about/privacy/terms/safety/items.js/llms.txt/robots.txt/sitemap.xml 재생성
 python3 tools/build.py --base https://내실제주소
 ```
 
@@ -28,9 +28,10 @@ python3 tools/build.py --base https://내실제주소
 | 파일 | 역할 |
 | --- | --- |
 | `index.html` | 홈 (검색·17개 시도 필터·카테고리 탭·마감임박순/최신순·카드/표 보기·FAQ·JSON-LD) |
-| `about.html` / `privacy.html` | 소개·운영 원칙 / 개인정보처리방침 (AdSense 필수 페이지) |
+| `about.html` / `privacy.html` | 소개·운영 원칙(수집 원칙·출처 공개) / 개인정보처리방침 (AdSense 필수 페이지) |
+| `terms.html` / `safety.html` | 이용약관(광고·제휴 표시 원칙 포함) / 체험단 사칭 피싱 주의 안내(신고 번호) |
 | `styles.css` / `app.js` / `config.js` | 디자인 / 동작 로직 / 설정 |
 | `data/items.json` | 공고 데이터 (원본) |
 | `llms.txt` | AI 크롤러용 요약 + 예약 오픈 캘린더 구조화 표 |
 | `robots.txt` / `sitemap.xml` | 검색·AI 봇 허용 + 사이트맵 |
-| `tools/build.py` | 정적 HTML·구조화 데이터·llms.txt 빌드 스크립트 |
+| `tools/build.py` | 정적 HTML(소개·약관·안전·개인정보 포함)·구조화 데이터·llms.txt 빌드 스크립트 |

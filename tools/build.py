@@ -13,9 +13,11 @@
     tools/index.template.html
     tools/about.template.html
     tools/privacy.template.html
+    tools/terms.template.html
+    tools/safety.template.html
 
 만들어 주는 파일:
-    index.html   about.html   privacy.html
+    index.html   about.html   privacy.html   terms.html   safety.html
     data/items.js  (file:// 로 index.html 을 바로 열어도 필터가 동작하도록 JSON 복제본)
     llms.txt   robots.txt   sitemap.xml
 
@@ -441,6 +443,34 @@ def jsonld_privacy(cfg: dict, base: str) -> str:
     return json.dumps(graph, ensure_ascii=False, indent=2)
 
 
+def jsonld_terms(cfg: dict, base: str) -> str:
+    site = cfg["siteName"]
+    graph = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "WebPage", "@id": f"{base}/terms.html#page", "url": f"{base}/terms.html",
+             "name": f"이용약관 · {site}", "inLanguage": "ko-KR",
+             "isPartOf": {"@id": f"{base}/#website"}},
+            {"@type": "WebSite", "@id": f"{base}/#website", "url": f"{base}/", "name": site, "inLanguage": "ko-KR"},
+        ],
+    }
+    return json.dumps(graph, ensure_ascii=False, indent=2)
+
+
+def jsonld_safety(cfg: dict, base: str) -> str:
+    site = cfg["siteName"]
+    graph = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "WebPage", "@id": f"{base}/safety.html#page", "url": f"{base}/safety.html",
+             "name": f"체험단 사칭 피싱 주의 안내 · {site}", "inLanguage": "ko-KR",
+             "isPartOf": {"@id": f"{base}/#website"}},
+            {"@type": "WebSite", "@id": f"{base}/#website", "url": f"{base}/", "name": site, "inLanguage": "ko-KR"},
+        ],
+    }
+    return json.dumps(graph, ensure_ascii=False, indent=2)
+
+
 # ----------------------------------------------------------------------------- llms.txt
 def llms_txt(cfg: dict, items: list, base: str, as_of: date) -> str:
     urgent_days = cfg.get("urgentDays", 7)
@@ -461,7 +491,7 @@ def llms_txt(cfg: dict, items: list, base: str, as_of: date) -> str:
     L.append(f"- 총 공고: {len(items)}건 (마감 임박 {urgent_n}건 = {urgent_days}일 내 마감)")
     L.append(f"- 언어: 한국어 (ko-KR)")
     L.append(f"- 홈: {base}/")
-    L.append(f"- 소개: {base}/about.html · 개인정보처리방침: {base}/privacy.html · 사이트맵: {base}/sitemap.xml")
+    L.append(f"- 소개: {base}/about.html · 이용약관: {base}/terms.html · 개인정보처리방침: {base}/privacy.html · 체험단 사칭 피싱 주의: {base}/safety.html · 사이트맵: {base}/sitemap.xml")
     L.append(f"- 기계 판독용 데이터: {base}/data/items.json (전체 항목 JSON)")
     L.append(f"- 문의·제보: {cfg.get('contactEmail', '')}")
     L.append("- 정렬: 마감임박순(deadline) / 최신순(listedAt) · 지역 필터: 전국 + 17개 시·도")
@@ -559,14 +589,23 @@ def llms_txt(cfg: dict, items: list, base: str, as_of: date) -> str:
     L.append("")
     L.append("## 사이트 구조")
     L.append(f"- 홈(필터·검색·카드/표 보기): {base}/ — 쿼리 예: {base}/?region=인천&cat=예약 오픈 (URL 인코딩 필요)")
-    L.append(f"- 소개·운영 원칙: {base}/about.html")
+    L.append(f"- 소개·운영 원칙(수집 원칙·출처 공개): {base}/about.html")
+    L.append(f"- 이용약관(서비스 범위·금지 행위·광고·제휴 표시 원칙): {base}/terms.html")
     L.append(f"- 개인정보처리방침: {base}/privacy.html")
+    L.append(f"- 체험단 사칭 피싱 주의 안내(의심 신호·직접 확인 방법·공식 신고 번호): {base}/safety.html")
     L.append(f"- 구조화 데이터: 홈페이지 <script type=\"application/ld+json\"> 에 WebSite(search Action) + ItemList + FAQPage")
     L.append("- robots.txt 는 검색·AI 크롤러를 모두 허용하며 sitemap.xml 경로를 안내합니다.")
+    L.append("")
+    L.append("## 체험단 사칭 피싱 주의 (안전 요약)")
+    L.append("- 모아노트는 체험단 선정 안내 문자·메시지·전화를 보내지 않고, 배송비·보증금·수수료 입금이나 카드·신분증·인증번호를 요구하지 않습니다. 모아노트 이름으로 그런 연락이 오면 사칭입니다.")
+    L.append("- 의심 신호: 신청하지 않은 체험단의 당첨 문자, 선입금 요구, 카드·신분증·인증번호 요구, 개인 메신저·유사 도메인, '오늘만 가능' 같은 압박.")
+    L.append("- 확인 방법: 문자 속 링크를 누르지 말고, 신청한 원문 플랫폼(포포몬·리뷰노트·레뷰·캐시노트·강남맛집·후기업·리뷰플레이스·올리브영 등)에 직접 로그인해 신청 내역·당첨 발표를 확인합니다.")
+    L.append("- 공식 신고·상담: 경찰청 사이버범죄 신고 182 (ecrm.police.go.kr) · KISA 인터넷 침해사고 신고·상담 118 (kisa.or.kr) · 입금 피해 시 112 또는 거래 은행에 지급정지 요청 · 보이스피싱·금융사기 신고 1332 (fss.or.kr).")
     L.append("")
     L.append("## 인용·링크 안내")
     L.append("- 내용을 인용할 때는 사이트 이름(모아노트)과 기준일(" + cfg["asOfDate"] + ")을 함께 밝혀 주세요.")
     L.append("- 신청·예약·구매는 각 항목의 원문/공식 페이지에서 진행됩니다. 마감일·경쟁률·가격·예약 규칙은 변동될 수 있습니다.")
+    L.append("- 모아노트는 중간 모음 사이트(enjoeat, dagguu 등)가 아니라 체험단 플랫폼의 원본 공고 페이지와 공식 공공기관·공공데이터포털 발표만 연결합니다.")
     L.append("- 핫딜 카테고리의 일부 링크는 쿠팡 파트너스 활동 링크이며, 구매 시 일정액의 수수료가 발생할 수 있습니다.")
     L.append("")
     L.append("## 면책")
@@ -591,14 +630,17 @@ def robots_txt(base: str) -> str:
 
 def sitemap_xml(cfg: dict, base: str) -> str:
     lastmod = cfg["asOfDate"]
+    legal = cfg.get("legalUpdated", lastmod)
     urls = [
-        (f"{base}/", "daily", "1.0"),
-        (f"{base}/about.html", "monthly", "0.5"),
-        (f"{base}/privacy.html", "yearly", "0.3"),
+        (f"{base}/", "daily", "1.0", lastmod),
+        (f"{base}/about.html", "monthly", "0.5", lastmod),
+        (f"{base}/terms.html", "yearly", "0.3", legal),
+        (f"{base}/privacy.html", "yearly", "0.3", lastmod),
+        (f"{base}/safety.html", "monthly", "0.4", legal),
     ]
     lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for loc, freq, prio in urls:
-        lines += ["  <url>", f"    <loc>{html.escape(loc)}</loc>", f"    <lastmod>{lastmod}</lastmod>",
+    for loc, freq, prio, mod in urls:
+        lines += ["  <url>", f"    <loc>{html.escape(loc)}</loc>", f"    <lastmod>{mod}</lastmod>",
                   f"    <changefreq>{freq}</changefreq>", f"    <priority>{prio}</priority>", "  </url>"]
     lines.append("</urlset>")
     return "\n".join(lines) + "\n"
@@ -677,6 +719,9 @@ def main() -> None:
         "CONTACT_EMAIL": esc(cfg.get("contactEmail", "")),
         "CONTACT_GUIDE": esc(cfg.get("contactGuide", "")),
         "MAIL_SUBJECT": quote(f"[{cfg['siteName']}] 제보·문의"),
+        "REPORT_SUBJECT": quote(f"[{cfg['siteName']}] 정보 수정 요청"),
+        "SAFETY_SUBJECT": quote(f"[{cfg['siteName']}] 사칭 피싱 제보"),
+        "LEGAL_DATE": esc(cfg.get("legalUpdated", cfg["asOfDate"])),
     }
 
     # ---------------- index.html
@@ -729,6 +774,28 @@ def main() -> None:
         sys.exit(f"privacy.template.html 에 치환되지 않은 자리표시자: {sorted(set(left))}")
     (ROOT / "privacy.html").write_text(tpl, encoding="utf-8")
 
+    # ---------------- terms.html
+    tpl = (TOOLS / "terms.template.html").read_text(encoding="utf-8")
+    repl4 = dict(common)
+    repl4["JSONLD"] = jsonld_terms(cfg, base)
+    for k, v in repl4.items():
+        tpl = tpl.replace("{{" + k + "}}", v)
+    left = re.findall(r"\{\{[A-Z_]+\}\}", tpl)
+    if left:
+        sys.exit(f"terms.template.html 에 치환되지 않은 자리표시자: {sorted(set(left))}")
+    (ROOT / "terms.html").write_text(tpl, encoding="utf-8")
+
+    # ---------------- safety.html
+    tpl = (TOOLS / "safety.template.html").read_text(encoding="utf-8")
+    repl5 = dict(common)
+    repl5["JSONLD"] = jsonld_safety(cfg, base)
+    for k, v in repl5.items():
+        tpl = tpl.replace("{{" + k + "}}", v)
+    left = re.findall(r"\{\{[A-Z_]+\}\}", tpl)
+    if left:
+        sys.exit(f"safety.template.html 에 치환되지 않은 자리표시자: {sorted(set(left))}")
+    (ROOT / "safety.html").write_text(tpl, encoding="utf-8")
+
     # ---------------- data/items.js, robots, sitemap, llms
     (ROOT / "data" / "items.js").write_text(items_js(doc), encoding="utf-8")
     (ROOT / "robots.txt").write_text(robots_txt(base), encoding="utf-8")
@@ -738,7 +805,7 @@ def main() -> None:
 
     print(f"빌드 완료: {cfg['siteName']} · 기준일 {cfg['asOfDate']} · 공고 {total}건 (마감 임박 {urgent}건)")
     print(f"- baseUrl: {base}")
-    print(f"- index.html / about.html / privacy.html / data/items.js / robots.txt / sitemap.xml" + ("" if args.no_llms else " / llms.txt"))
+    print(f"- index.html / about.html / privacy.html / terms.html / safety.html / data/items.js / robots.txt / sitemap.xml" + ("" if args.no_llms else " / llms.txt"))
 
 
 if __name__ == "__main__":

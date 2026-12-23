@@ -28,7 +28,7 @@
 | `contactEmail` | `2gyooon@gmail.com` | 공개용 문의 메일. 개인 Gmail을 그대로 써도 되지만, **전용 메일(예: `moanote.help@gmail.com`)을 새로 만들어 쓰는 걸 권장**해요 (스팸 방지) |
 | `siteName` | `모아노트` | 나중에 이름을 바꾸고 싶을 때 여기만 바꾸면 돼요 |
 
-바꾼 뒤 이 폴더에서 아래를 실행하면 `index.html`·`about.html`·`privacy.html`·`llms.txt`·`robots.txt`·`sitemap.xml`이 한 번에 새 값으로 다시 만들어져요.
+바꾼 뒤 이 폴더에서 아래를 실행하면 `index.html`·`about.html`·`privacy.html`·`terms.html`·`safety.html`·`llms.txt`·`robots.txt`·`sitemap.xml`이 한 번에 새 값으로 다시 만들어져요.
 
 ```bash
 python3 tools/build.py
@@ -44,7 +44,7 @@ python3 tools/build.py --base https://내주소
 1. https://dash.cloudflare.com 에 로그인 → 왼쪽 **Compute (Workers)** → **Workers & Pages** → **Create** → **Pages** 탭 → **Upload assets**
 2. 프로젝트 이름 입력 (예: `moanote`) → **Create project**
 3. `moa-site` 폴더를 끌어다 놓기 (폴더째! zip 말고 폴더 안의 파일들이 루트에 오게)
-   - `index.html`, `about.html`, `privacy.html`, `styles.css`, `app.js`, `config.js`, `favicon.svg`, `robots.txt`, `sitemap.xml`, `llms.txt`, `data/`, `assets/`, `tools/` 가 모두 들어가야 해요.
+   - `index.html`, `about.html`, `privacy.html`, `terms.html`, `safety.html`, `styles.css`, `app.js`, `config.js`, `favicon.svg`, `robots.txt`, `sitemap.xml`, `llms.txt`, `data/`, `assets/`, `tools/` 가 모두 들어가야 해요.
 4. **Deploy site** → 잠시 뒤 `https://moanote.pages.dev` 같은 주소가 나옵니다.
 5. 주소가 나오면 `config.js`의 `baseUrl`을 그 주소로 바꾸고 `python3 tools/build.py` 실행 → 다시 3번처럼 업로드(새 배포).
 
