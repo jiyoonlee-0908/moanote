@@ -966,3 +966,23 @@ dl, dd { margin: 0; }
   body { background: #fff; }
   .card { break-inside: avoid; }
 }
+
+
+/* Category-tinted card interiors */
+.card:has(.badge-cat.cat-exp)  { background: #FFF6F0; border-color: #F2D2BC; }
+.card:has(.badge-cat.cat-book) { background: #F8F4FB; border-color: #DCCEE8; }
+.card:has(.badge-cat.cat-sub)  { background: #F2F8F4; border-color: #C7E0D1; }
+.card:has(.badge-cat.cat-deal) { background: #FFF3F3; border-color: #F2C9C9; }
+.card:has(.badge-cat.cat-kids) { background: #FFFBF0; border-color: #EEDCA9; }
+
+.card:has(.badge-cat.cat-exp):hover  { border-color: #E07A3F; }
+.card:has(.badge-cat.cat-book):hover { border-color: #6D597A; }
+.card:has(.badge-cat.cat-sub):hover  { border-color: #2D6A4F; }
+.card:has(.badge-cat.cat-deal):hover { border-color: #D64545; }
+.card:has(.badge-cat.cat-kids):hover { border-color: #D99B26; }
+
+html[data-theme="dark"] .card:has(.badge-cat.cat-exp)  { background: #261C17; border-color: #4D3122; }
+html[data-theme="dark"] .card:has(.badge-cat.cat-book) { background: #211C26; border-color: #433750; }
+html[data-theme="dark"] .card:has(.badge-cat.cat-sub)  { background: #16231D; border-color: #2A4A3B; }
+html[data-theme="dark"] .card:has(.badge-cat.cat-deal) { background: #281919; border-color: #542B2B; }
+html[data-theme="dark"] .card:has(.badge-cat.cat-kids) { background: #242014; border-color: #4E4222; }
