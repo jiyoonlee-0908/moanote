@@ -46,6 +46,7 @@ CAT_CLASS = {
     "아이랑 나들이": "cat-kids",
 }
 WEEKDAYS = ["월", "화", "수", "목", "금", "토", "일"]
+STATIC_CARD_LIMIT = 24  # 첫 화면에 정적으로 넣는 카드 수 (app.js "더 보기"와 동일)
 
 
 # ----------------------------------------------------------------------------- utils
@@ -239,6 +240,20 @@ def _neg_date(s: str | None):
         return 0
     d = parse_ymd(s)
     return -(d.toordinal())
+
+
+def noscript_list_html(items: list, as_of: date, urgent_days: int) -> str:
+    """JS를 켜지 않은 경우를 위한 전체 공고 목록 (<noscript> 안에 들어감)."""
+    rows = []
+    for it in sort_for_static(items, as_of):
+        d = dday_info(it, as_of, urgent_days)
+        status = f"{it['deadline']} ({d['label']})" if it.get("deadline") else (it.get("statusLabel") or "상시")
+        rows.append(
+            f'        <li><span class="ns-meta">[{esc(it["region"])}·{esc(it["category"])}]</span> '
+            f'<a href="{esc(it["url"])}" target="_blank" rel="noopener noreferrer nofollow">{esc(it["title"])}</a> '
+            f'<span class="ns-meta">— {esc(it["provider"])} · {esc(status)}</span></li>'
+        )
+    return "\n".join(rows)
 
 
 # ----------------------------------------------------------------------------- HTML pieces
@@ -514,7 +529,7 @@ def jsonld_index(cfg: dict, items: list, base: str, as_of: date) -> str:
         ],
     }
     graph = {"@context": "https://schema.org", "@graph": [org, website, item_list, faq]}
-    return json.dumps(graph, ensure_ascii=False, indent=2)
+    return json.dumps(graph, ensure_ascii=False, separators=(",", ":"))
 
 
 def jsonld_about(cfg: dict, base: str, total: int) -> str:
@@ -754,7 +769,7 @@ def sitemap_xml(cfg: dict, base: str) -> str:
 def items_js(items_doc: dict) -> str:
     return (
         "/* build.py 가 data/items.json 으로부터 자동 생성한 파일입니다. 직접 수정하지 마세요. */\n"
-        "window.MOA_ITEMS = " + json.dumps(items_doc, ensure_ascii=False, indent=2) + ";\n"
+        "window.MOA_ITEMS = " + json.dumps(items_doc, ensure_ascii=False, separators=(",", ":")) + ";\n"
     )
 
 
@@ -831,7 +846,9 @@ def main() -> None:
 
     # ---------------- index.html
     tpl = (TOOLS / "index.template.html").read_text(encoding="utf-8")
-    static_cards = "\n".join(card_html(it, as_of, urgent_days) for it in sort_for_static(items, as_of))
+    ordered = sort_for_static(items, as_of)
+    # 첫 화면은 24개 카드만 정적으로 렌더링 (나머지는 app.js 가 "더 보기"로 펼침 · <noscript> 전체 목록 · JSON-LD 전체 유지)
+    static_cards = "\n".join(card_html(it, as_of, urgent_days) for it in ordered[:STATIC_CARD_LIMIT])
     meta_desc = (
         f"{cfg['asOfDate']} 기준 전국에서 신청할 수 있는 체험단·박물관·과학관 예약 오픈 규칙·지원금·청약·핫딜·아이랑 나들이 "
         f"공고 {total}건을 지역별로 모았습니다. 핵심 혜택 요약과 원문 링크만 담았어요."
@@ -847,6 +864,7 @@ def main() -> None:
         "CATEGORY_TABS": category_tabs_html(cfg, items),
         "REGION_CHIPS": region_chips_html(cfg, items),
         "STATIC_CARDS": static_cards,
+        "NOSCRIPT_LIST": noscript_list_html(items, as_of, urgent_days),
         "CATEGORY_GUIDE_CARDS": category_guide_html(cfg, items),
         "FAQ_HTML": faq_html(cfg, items),
     })

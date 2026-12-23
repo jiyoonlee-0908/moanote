@@ -27,8 +27,13 @@
     includeNational: true,
     sort: CFG.defaultSort || "deadline",
     q: "",
-    view: "card"
+    view: "card",
+    visible: 24,
+    filterKey: ""
   };
+
+  var PAGE_SIZE = 24;
+  state.visible = PAGE_SIZE;
 
   var ITEMS = [];
   var META = { asOfDate: CFG.asOfDate || "" };
@@ -409,6 +414,21 @@
     var summaryEl = $("#result-summary");
     var adMid = $("#ad-mid");
 
+    /* pagination: 필터·검색·정렬·보기가 바뀌면 첫 24개부터 다시 */
+    var filterKey = [state.category, state.region, state.includeNational, state.sort, state.q.trim(), state.view].join("|");
+    if (filterKey !== state.filterKey) { state.filterKey = filterKey; state.visible = PAGE_SIZE; }
+    /* deep-link(?item= / #item-) 대상이 첫 페이지 밖이면 그 카드까지 펼침 */
+    var wantedId = null;
+    if (location.hash.indexOf("#item-") === 0) wantedId = location.hash.slice(6);
+    try { var sp0 = new URLSearchParams(location.search); if (sp0.get("item")) wantedId = sp0.get("item"); } catch (e) {}
+    if (wantedId) {
+      for (var wi = 0; wi < items.length; wi++) {
+        if (items[wi].id === wantedId && wi >= state.visible) { state.visible = wi + 1; break; }
+      }
+    }
+    var shown = items.slice(0, state.visible);
+    var hasMore = items.length > shown.length;
+
     var natBox = $("#include-national");
     if (natBox) natBox.checked = state.includeNational;
     renderCategoryTabs();
@@ -453,7 +473,7 @@
 
     if (hasItems) {
       if (state.view === "card") {
-        listEl.innerHTML = items.map(cardHtml).join("");
+        listEl.innerHTML = shown.map(cardHtml).join("");
         if (adMid) {
           var cards = $$(".card", listEl);
           if (cards.length > 8) cards[7].after(adMid);
@@ -462,7 +482,7 @@
         /* deep-link highlight when ?item= or #item-... */
         highlightFromHash();
       } else {
-        tableEl.innerHTML = tableHtml(items);
+        tableEl.innerHTML = tableHtml(shown);
         if (adMid && tableEl.parentNode) tableEl.after(adMid);
         $$("[data-jump]", tableEl).forEach(function (a) {
           a.addEventListener("click", function (ev) {
@@ -491,6 +511,15 @@
           (state.region !== "전국" && !state.includeNational ? '<button type="button" class="btn" data-action="include-national">전국 공고 포함해서 보기</button>' : "") +
           (state.q.trim() ? '<button type="button" class="btn" data-action="clear-q">검색어 지우기</button>' : "") +
         "</div>";
+    }
+
+    /* 더 보기 (24개씩) */
+    var moreEl = $("#load-more");
+    var moreMeta = $("#load-more-meta");
+    var showMore = hasItems && hasMore;
+    if (moreEl) moreEl.hidden = !showMore;
+    if (showMore && moreMeta) {
+      moreMeta.textContent = "전체 " + items.length + "건 중 " + shown.length + "건 표시 중";
     }
 
     /* empty state buttons */
@@ -543,6 +572,8 @@
     state.includeNational = true;
     state.sort = CFG.defaultSort || "deadline";
     state.q = "";
+    state.visible = PAGE_SIZE;
+    state.filterKey = "";
     var inp = $("#search-input"); if (inp) inp.value = "";
     var sel = $("#sort-select"); if (sel) sel.value = state.sort;
     syncAndRender();
@@ -644,6 +675,15 @@
     /* reset */
     var resetBtn = $("#reset-filters");
     if (resetBtn) resetBtn.addEventListener("click", resetAll);
+
+    /* load more (24개씩) */
+    var moreBtn = $("#load-more-btn");
+    if (moreBtn) moreBtn.addEventListener("click", function () {
+      state.visible += PAGE_SIZE;
+      render();
+      var mb = $("#load-more-btn");
+      if (mb && mb.offsetParent !== null) mb.focus({ preventScroll: true });
+    });
 
     /* header "전체 공고" links etc. */
     document.addEventListener("click", function (ev) {

@@ -579,6 +579,18 @@ dl, dd { margin: 0; }
 .btn.primary { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-fg); }
 .btn.primary:hover { background: var(--btn-bg-hover); color: var(--btn-fg); }
 
+/* Load more (24개씩 펼쳐 보기) */
+.load-more {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  margin: 18px 0 4px; text-align: center;
+}
+.load-more[hidden] { display: none; }
+.load-more .btn { min-width: 200px; height: 42px; font-size: 13.5px; }
+.load-more .t-meta { font-size: 12px; }
+.noscript-list { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 4px; font-size: 12.5px; line-height: 1.5; }
+.noscript-list a { color: var(--ink); font-weight: 600; }
+.noscript-list .ns-meta { color: var(--muted); font-weight: 500; }
+
 /* ---------- 7. Guide & FAQ ---------- */
 .section-heading { font-size: 19px; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 12px; color: var(--ink); }
 .info-section { padding: 28px 0 10px; display: grid; gap: 24px; }

@@ -141,7 +141,7 @@
       <h2 id="list-title">공고 목록</h2>
       <p class="result-summary" id="result-summary" aria-live="polite">조건에 맞는 공고 <strong>{{TOTAL}}</strong>건 · 전체 <span class="t-meta">(데이터 기준일 {{AS_OF_DATE}})</span></p>
     </div>
-    <p class="legend">D-day는 오늘 날짜 기준으로 자동 계산돼요 · 카드를 누르면 원문이 새 창에서 열립니다.</p>
+    <p class="legend">D-day는 오늘 날짜 기준으로 자동 계산돼요 · 카드를 누르면 원문이 새 창에서 열립니다 · 목록은 24개씩 나눠 보여드려요.</p>
   </div>
 
   <div class="notice" id="region-note" hidden></div>
@@ -158,9 +158,19 @@
 
   <div id="table-view" class="table-wrap" hidden></div>
   <div id="empty-state" class="empty" hidden></div>
+  <div id="load-more" class="load-more" hidden>
+    <button type="button" class="btn primary" id="load-more-btn" aria-controls="item-list">더 보기 (24개씩)</button>
+    <span class="t-meta" id="load-more-meta"></span>
+  </div>
 
   <noscript>
     <p class="legend" style="margin-top:14px">JavaScript를 꺼 둔 상태에서도 위 기본 목록은 그대로 보입니다. 검색·지역 필터·정렬·표 보기는 JavaScript를 켜면 사용할 수 있어요.</p>
+    <details class="noscript-all">
+      <summary>전체 {{TOTAL}}건 목록 펼쳐 보기 (JavaScript 없이도 모든 공고 표시)</summary>
+      <ul class="noscript-list">
+{{NOSCRIPT_LIST}}
+      </ul>
+    </details>
   </noscript>
 </section>
 
