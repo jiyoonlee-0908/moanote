@@ -1,7 +1,8 @@
 /* =====================================================================
    모아노트 (MoaNote) — hub.js
    전국 정리 페이지(허브) 공용 스크립트: 다크 모드 토글 · 제보·문의 모달 ·
-   아이랑 나들이 유형 필터. app.js 와 같은 "moa-theme" 저장값을 씁니다.
+   고정(sticky) 검색·지역·유형 필터 바. app.js 와 같은 "moa-theme" 저장값을 씁니다.
+   필터는 점진적 향상: JS가 없으면 서버에 그려진 전체 목록과 <noscript> 지역 링크를 그대로 씁니다.
    외부 라이브러리 없음.
    ===================================================================== */
 (function () {
@@ -89,41 +90,263 @@
     });
   }
 
-  /* ---------- 아이랑 나들이 유형 필터 (점진적 향상: JS가 없으면 전체 목록 그대로) ---------- */
-  function initKidsFilter() {
-    var bar = $("#kids-filter");
-    if (!bar) return;
-    var btns = $$("[data-kids-filter]", bar);
+  /* ---------- 고정(sticky) 위치 계산: 머리글 높이 → --sticky-top ---------- */
+  function initStickyMetrics() {
+    var header = $(".site-header");
+    function update() {
+      var hh = header ? header.offsetHeight : 56;
+      document.documentElement.style.setProperty("--sticky-top", hh + "px");
+    }
+    update();
+    window.addEventListener("resize", update);
+    if (window.ResizeObserver && header) {
+      try { new ResizeObserver(update).observe(header); } catch (e) {}
+    }
+  }
+
+  /* ---------- 허브 검색·지역·유형 필터 (아이랑 나들이 · 지원금) ---------- */
+  function initHubTools() {
+    var tools = $("[data-hub-tools]");
+    if (!tools) return;
+    var unit = tools.getAttribute("data-unit") || "건";
+    var input = $("[data-hub-search]", tools);
+    var clearBtn = $("[data-hub-clear]", tools);
+    var countEl = $("[data-hub-count]", tools);
+    var toggle = $("[data-hub-toggle]", tools);
+    var badge = $("[data-hub-badge]", tools);
+    var activeEl = $("[data-hub-active]", tools);
+    var emptyBox = $("#hub-empty");
+    var regionBtns = $$("[data-region-filter]", tools);
+    var typeBtns = $$("[data-type-filter]", tools);
     var sections = $$(".hub-region[data-region]");
     var festival = $("#winter-festivals");
-    var regionsHead = $("#regions");
-    function apply(kind) {
-      btns.forEach(function (b) {
-        b.setAttribute("aria-pressed", b.getAttribute("data-kids-filter") === kind ? "true" : "false");
-      });
-      sections.forEach(function (sec) {
-        var cards = $$(".hub-card[data-kind]", sec);
-        var shown = 0;
-        cards.forEach(function (c) {
-          var match = kind === "all" || c.getAttribute("data-kind") === kind;
-          c.hidden = !match;
-          if (match) shown += 1;
-        });
-        sec.hidden = shown === 0;
-      });
-      if (festival) festival.hidden = !(kind === "all" || kind === "fest");
-      if (regionsHead) regionsHead.hidden = false;
-    }
-    btns.forEach(function (b) {
-      b.addEventListener("click", function () { apply(b.getAttribute("data-kids-filter") || "all"); });
+    var festCount = $("[data-fest-count]");
+    var state = { region: "all", type: "all", q: "" };
+    var header = $(".site-header");
+
+    function normText(s) { return String(s || "").toLowerCase().replace(/\s+/g, " "); }
+
+    var cards = $$(".hub-card").map(function (c) {
+      var sec = c.closest ? c.closest(".hub-region[data-region]") : null;
+      return {
+        el: c,
+        region: sec ? sec.getAttribute("data-region") : (c.getAttribute("data-region") || ""),
+        kind: c.getAttribute("data-kind") || "",
+        text: normText(c.textContent)
+      };
     });
-    apply("all");
+
+    var secInfo = sections.map(function (sec) {
+      var span = $(".hub-region-head .hub-count", sec);
+      return { el: sec, region: sec.getAttribute("data-region"), span: span, orig: span ? span.innerHTML : "" };
+    });
+
+    var festRows = [];
+    var festCap = festival ? $("caption", festival) : null;
+    var festCapOrig = festCap ? festCap.innerHTML : "";
+    var festCapAsOf = "";
+    if (festCap) {
+      var cm = festCap.textContent.match(/\(([\d-]{10}) 기준/);
+      festCapAsOf = cm ? cm[1] : "";
+    }
+    if (festival) {
+      festRows = $$("tbody tr", festival).map(function (tr) {
+        var rc = $('td[data-label="지역"]', tr);
+        return { el: tr, region: rc ? rc.textContent.trim() : "", text: normText(tr.textContent) };
+      });
+    }
+    var festOrig = festCount ? festCount.innerHTML : "";
+    var festTail = "";
+    if (festCount) {
+      var bits = festCount.textContent.split("·");
+      festTail = bits.length > 1 ? " · " + bits.slice(1).join("·").trim() : "";
+    }
+
+    function labelOf(btns, attr, val) {
+      for (var i = 0; i < btns.length; i++) {
+        if (btns[i].getAttribute(attr) === val) {
+          var clone = btns[i].cloneNode(true);
+          $$("small, .n", clone).forEach(function (n) { n.remove(); });
+          return clone.textContent.trim();
+        }
+      }
+      return val;
+    }
+
+    function refreshVars() {
+      var hh = header ? header.offsetHeight : 56;
+      document.documentElement.style.setProperty("--sticky-top", hh + "px");
+      document.documentElement.style.setProperty("--hub-tools-h", tools.offsetHeight + "px");
+    }
+
+    function apply() {
+      var q = state.q.trim().toLowerCase();
+      var toks = q ? q.split(/\s+/).filter(Boolean) : [];
+      var isActive = state.region !== "all" || state.type !== "all" || toks.length > 0;
+
+      function hit(text) {
+        for (var i = 0; i < toks.length; i++) if (text.indexOf(toks[i]) === -1) return false;
+        return true;
+      }
+
+      regionBtns.forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-region-filter") === state.region ? "true" : "false");
+      });
+      typeBtns.forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-type-filter") === state.type ? "true" : "false");
+      });
+
+      var visible = 0;
+      var perSection = {};
+      cards.forEach(function (c) {
+        var ok = (state.region === "all" || c.region === state.region) &&
+          (state.type === "all" || c.kind === state.type) &&
+          hit(c.text);
+        c.el.hidden = !ok;
+        if (ok) {
+          visible += 1;
+          perSection[c.region] = (perSection[c.region] || 0) + 1;
+        }
+      });
+      secInfo.forEach(function (s) {
+        var n = perSection[s.region] || 0;
+        s.el.hidden = n === 0;
+        if (s.span) {
+          if (!isActive) s.span.innerHTML = s.orig;
+          else if (n > 0) s.span.innerHTML = "<b>" + n + "</b>" + unit + " 표시";
+        }
+      });
+
+      if (festival) {
+        var allowFest = state.type === "all" || state.type === "fest";
+        var festShown = 0;
+        festRows.forEach(function (r) {
+          var ok = allowFest && (state.region === "all" || r.region === state.region) && hit(r.text);
+          r.el.hidden = !ok;
+          if (ok) festShown += 1;
+        });
+        festival.hidden = !allowFest || festShown === 0;
+        if (festCap) {
+          if (!isActive) festCap.innerHTML = festCapOrig;
+          else if (allowFest) festCap.textContent = "조건에 맞는 겨울 축제·행사 " + festShown + "곳" + (festCapAsOf ? " (" + festCapAsOf + " 기준 · 한국관광공사 공식 정보)" : "");
+        }
+        if (festCount) {
+          if (!isActive) festCount.innerHTML = festOrig;
+          else festCount.innerHTML = "조건에 맞는 <b>" + festShown + "</b>곳" + festTail;
+        }
+      }
+
+      if (countEl) countEl.textContent = String(visible);
+      if (emptyBox) emptyBox.hidden = visible !== 0;
+
+      /* 활성 조건 요약 */
+      if (activeEl) {
+        if (!isActive) {
+          activeEl.hidden = true;
+          activeEl.innerHTML = "";
+        } else {
+          var pills = [];
+          if (state.region !== "all") pills.push('<span class="pill">지역 · ' + labelOf(regionBtns, "data-region-filter", state.region) + "</span>");
+          if (state.type !== "all") pills.push('<span class="pill">유형 · ' + labelOf(typeBtns, "data-type-filter", state.type) + "</span>");
+          if (toks.length) pills.push('<span class="pill">검색 · "' + state.q.trim().replace(/</g, "&lt;") + '"</span>');
+          activeEl.innerHTML = '<span class="filter-label">표시 조건</span>' + pills.join("") +
+            '<button type="button" class="link-btn" data-hub-reset>조건 초기화</button>';
+          activeEl.hidden = false;
+        }
+      }
+
+      if (badge) {
+        var nActive = (state.region !== "all" ? 1 : 0) + (state.type !== "all" ? 1 : 0) + (toks.length ? 1 : 0);
+        badge.hidden = nActive === 0;
+        badge.textContent = String(nActive);
+      }
+      if (clearBtn) clearBtn.hidden = !(input && input.value);
+      refreshVars();
+    }
+
+    function reset() {
+      state.region = "all";
+      state.type = "all";
+      state.q = "";
+      if (input) input.value = "";
+      apply();
+    }
+
+    regionBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.region = b.getAttribute("data-region-filter") || "all";
+        apply();
+      });
+    });
+    typeBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.type = b.getAttribute("data-type-filter") || "all";
+        apply();
+      });
+    });
+
+    if (input) {
+      var timer = null;
+      input.addEventListener("input", function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () { state.q = input.value || ""; apply(); }, 120);
+      });
+      input.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape" && input.value) {
+          input.value = "";
+          state.q = "";
+          apply();
+        }
+      });
+    }
+    if (clearBtn) clearBtn.addEventListener("click", function () {
+      if (input) { input.value = ""; input.focus(); }
+      state.q = "";
+      apply();
+    });
+
+    tools.addEventListener("click", function (ev) {
+      var rb = ev.target.closest ? ev.target.closest("[data-hub-reset]") : null;
+      if (rb) reset();
+    });
+    if (emptyBox) emptyBox.addEventListener("click", function (ev) {
+      if (ev.target.closest && ev.target.closest("[data-hub-reset]")) reset();
+    });
+
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        var open = !tools.classList.contains("is-open");
+        tools.classList.toggle("is-open", open);
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        toggle.setAttribute("aria-label", open ? "지역·유형 필터 닫기" : "지역·유형 필터 열기");
+        refreshVars();
+      });
+    }
+
+    /* 스크롤 시 sticky 그림자 */
+    var ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        ticking = false;
+        var hh = header ? header.offsetHeight : 56;
+        var top = tools.getBoundingClientRect().top;
+        tools.classList.toggle("is-stuck", top <= hh + 1);
+      });
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", refreshVars);
+
+    apply();
+    onScroll();
   }
 
   function start() {
     initTheme();
     initModal();
-    initKidsFilter();
+    initStickyMetrics();
+    initHubTools();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);

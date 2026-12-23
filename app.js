@@ -225,12 +225,17 @@
     return list;
   }
   function matchesCategory(item, cat) {
-    if (cat === "전체") return !isCheongyak(item);   /* 전체에서는 청약을 숨긴다 */
+    /* 홈 '오늘의 공고' 탭은 체험단 · 예약 오픈 · 핫딜 세 가지.
+       지원금 · 청약 · 아이랑 나들이는 각각 전용 정리 페이지에서 보여준다. */
+    if (cat === "전체") return HOME_TABS.indexOf(displayCategory(item)) !== -1;
+    if (HOME_TABS.indexOf(cat) !== -1) return displayCategory(item) === cat;
     if (cat === "청약") return isCheongyak(item);
     if (cat === "지원금") return (item.category === "지원금·청약" || item.category === "지원금") && !isCheongyak(item);
     if (cat === "지원금·청약") return item.category === "지원금·청약";
     return categoriesOf(item).indexOf(cat) !== -1;
   }
+  var HOME_TABS = ["체험단", "예약 오픈", "핫딜"];
+  function isHomeItem(item) { return HOME_TABS.indexOf(displayCategory(item)) !== -1; }
   function haystack(item) {
     return [
       item.title, item.provider, item.summary, (item.highlights || []).join(" "),
@@ -295,8 +300,12 @@
   function renderRegionChips() {
     var wrap = $("#region-chips");
     if (!wrap) return;
-    var pool = ITEMS.filter(function (i) { return state.category === "청약" ? isCheongyak(i) : !isCheongyak(i); });
-    wrap.innerHTML = CFG.regions.map(function (r) {
+    var pool = ITEMS.filter(isHomeItem);
+    var regions = CFG.regions.filter(function (r) {
+      if (r === "전국") return true;
+      return pool.some(function (i) { return i.region === r; });
+    });
+    wrap.innerHTML = regions.map(function (r) {
       var n = r === "전국" ? pool.length : pool.filter(function (i) { return i.region === r; }).length;
       var active = state.region === r;
       return '<button type="button" class="chip" data-region="' + esc(r) + '" aria-pressed="' + (active ? "true" : "false") + '">' +
@@ -534,7 +543,8 @@
           '<button type="button" class="btn primary" data-action="reset">전체 공고 보기</button>' +
           (state.region !== "전국" && !state.includeNational ? '<button type="button" class="btn" data-action="include-national">전국 공고 포함해서 보기</button>' : "") +
           (state.q.trim() ? '<button type="button" class="btn" data-action="clear-q">검색어 지우기</button>' : "") +
-        "</div>";
+        "</div>" +
+        '<p class="empty-hubs">지원금·청약·아이랑 나들이는 <a href="nationwide-benefits.html">지원금</a> · <a href="housing-subscriptions.html">청약</a> · <a href="kids-weekend.html">아이랑 나들이</a> 전용 페이지에서 찾아보세요.</p>';
     }
 
     /* 더 보기 (24개씩) */
@@ -848,6 +858,7 @@
       var cat = sp.get("cat");
       if (cat === "지원금·청약") cat = "지원금";  /* 예전 링크 호환 */
       if (cat && CFG.categories.some(function (c) { return c.id === cat; })) state.category = cat;
+      else if (cat === "지원금" || cat === "청약" || cat === "아이랑 나들이") state.category = "전체";  /* 전용 페이지로 옮긴 분류 */
       var region = sp.get("region");
       if (region && CFG.regions.indexOf(region) !== -1) state.region = region;
       if (sp.get("national") === "0") state.includeNational = false;

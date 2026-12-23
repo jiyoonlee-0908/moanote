@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
-<noscript><style>.hub-filter { display: none !important; }</style></noscript>
+<script>document.documentElement.className += ' js';</script>
 <script type="application/ld+json">
 {{JSONLD}}
 </script>
@@ -39,7 +39,7 @@
 <body>
 {{HUB_HEADER}}
 
-<main id="main">
+<main id="main" class="hub-main {{HUB_CLASS}}">
   <section class="hub-hero {{HERO_CLASS}}">
     <div class="container">
       <p class="hero-eyebrow"><span class="dot" aria-hidden="true"></span>{{EYEBROW}}</p>
@@ -55,21 +55,21 @@
 
   <div class="container hub-body">
 
-    <div class="hub-jump">
-      <span class="filter-label">지역 바로가기</span>
-      <div class="jump-chips">
+    {{HUB_TOOLS}}
+
+    <noscript>
+      <div class="hub-jump">
+        <span class="filter-label">지역 바로가기</span>
+        <div class="jump-chips">
 {{REGION_CHIPS}}
+        </div>
       </div>
-      <span class="filter-label">유형으로 보기</span>
-      <div class="hub-filter" role="group" aria-label="유형으로 보기" id="kids-filter">
-{{KIDS_FILTER}}
-      </div>
-    </div>
+    </noscript>
 
     <section class="hub-section" id="winter-festivals" aria-labelledby="festival-title">
       <div class="hub-section-head">
         <h2 id="festival-title">겨울 축제·행사 일정</h2>
-        <span class="hub-count">진행 중·개막 예정 {{FESTIVAL_COUNT}}곳 · {{AS_OF_DATE}} 기준</span>
+        <span class="hub-count" data-fest-count="{{FESTIVAL_COUNT}}">진행 중·개막 예정 <b data-fest-n>{{FESTIVAL_COUNT}}</b>곳 · {{AS_OF_DATE}} 기준</span>
       </div>
 {{FESTIVAL_TABLE}}
     </section>

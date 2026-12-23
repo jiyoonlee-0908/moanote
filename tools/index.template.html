@@ -84,19 +84,16 @@
   <div class="container masthead-inner">
     <div class="masthead-lead">
       <h1 id="hero-title">오늘의 공고 <span class="masthead-count">{{HOME_TOTAL}}</span></h1>
-      <p class="masthead-sub">체험단 · 예약 오픈 · 지원금 · 청약 · 핫딜 · 아이랑 나들이</p>
+      <p class="masthead-sub">체험단 · 예약 오픈 · 핫딜</p>
     </div>
     <p class="masthead-date"><span class="dot" aria-hidden="true"></span>{{AS_OF_DATE}} 기준 · 마감 임박 {{URGENT}}건 ({{URGENT_DAYS}}일 내)</p>
   </div>
 </section>
 
-<!-- ============ 전국 정리 페이지 바로가기 (4-필) ============ -->
-<nav class="hub-strip container" aria-label="전국 정리 페이지">
-  <a class="hub-pill" href="museum-booking.html"><span class="hub-pill-dot" aria-hidden="true"></span>박물관 예약 시간표<span class="hub-pill-arrow" aria-hidden="true">→</span></a>
-  <a class="hub-pill" href="kids-weekend.html"><span class="hub-pill-dot" aria-hidden="true"></span>전국 아이랑 나들이<span class="hub-pill-arrow" aria-hidden="true">→</span></a>
-  <a class="hub-pill" href="nationwide-benefits.html"><span class="hub-pill-dot" aria-hidden="true"></span>지원금<span class="hub-pill-arrow" aria-hidden="true">→</span></a>
-  <a class="hub-pill" href="housing-subscriptions.html"><span class="hub-pill-dot" aria-hidden="true"></span>청약<span class="hub-pill-arrow" aria-hidden="true">→</span></a>
-</nav>
+<!-- ============ 전용 정리 페이지 바로가기 (4색 버튼) ============ -->
+<section class="hub-shortcuts-wrap container" aria-label="전용 정리 페이지 바로가기">
+{{HUB_SHORTCUTS}}
+</section>
 
 <!-- ============ 검색 · 필터 ============ -->
 <section class="panel container" aria-label="검색과 필터">
@@ -184,7 +181,7 @@
     <p class="legend" style="margin-top:14px">JavaScript를 꺼 둔 상태에서도 위 기본 목록은 그대로 보입니다. 검색·지역 필터·정렬·표 보기는 JavaScript를 켜면 사용할 수 있어요.</p>
     <details class="noscript-all">
       <summary>전체 {{HOME_TOTAL}}건 목록 펼쳐 보기 (JavaScript 없이도 모든 공고 표시)</summary>
-      <p class="legend">청약 공고 {{CHEONGYAK_TOTAL}}건은 <a href="housing-subscriptions.html">전국 청약·분양 공고 모음</a>에서 볼 수 있어요.</p>
+      <p class="legend">지원금 {{BENEFIT_TOTAL}}건은 <a href="nationwide-benefits.html">지원금·정책·대출 정리 페이지</a>, 청약 {{CHEONGYAK_TOTAL}}건은 <a href="housing-subscriptions.html">청약·분양 공고 정리 페이지</a>, 아이랑 나들이 {{KIDS_TOTAL}}곳은 <a href="kids-weekend.html">전국 아이랑 나들이</a>, 박물관·과학관 예약 {{MUSEUM_TOTAL}}곳은 <a href="museum-booking.html">박물관 예약 시간표</a>에서 볼 수 있어요.</p>
       <ul class="noscript-list">
 {{NOSCRIPT_LIST}}
       </ul>

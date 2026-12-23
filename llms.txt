@@ -1,11 +1,12 @@
 # 모아노트 (MoaNote)
 
-> 전국 체험단·예약 오픈·지원금·청약·핫딜·아이랑 나들이 공고를 지역별로 모아 핵심만 요약한 한국어 공고 모음 사이트입니다. 모든 항목에 공개 원문 URL이 있으며, 데이터 기준일은 2026-12-23(KST)입니다.
+> 전국 체험단·예약 오픈·핫딜 공고와 지원금·청약·아이랑 나들이·박물관 예약 전용 정리 페이지를 제공하는 한국어 공고 모음 사이트입니다. 모든 항목에 공개 원문 URL이 있으며, 데이터 기준일은 2026-12-23(KST)입니다.
 
 ## 기본 정보
 - 사이트 이름: 모아노트 (MoaNote)
 - 기준일: 2026-12-23 (KST) · 마감 D-day는 오늘 날짜 기준 자동 계산
-- 총 공고: 254건 (홈 '전체' 목록 249건 + 청약 5건 — 홈 '전체'에서는 청약을 숨기고 '청약' 탭을 눌렀을 때만 보여줍니다 · 마감 임박 21건 = 7일 내 마감)
+- 총 공고: 254건 — 홈 '오늘의 공고' 30건(체험단·예약 오픈·핫딜) + 전용 정리 페이지: 지원금 116건 · 청약 5건 · 아이랑 나들이 103곳 · 박물관·과학관 예약 5곳 · 마감 임박 13건(7일 내 마감)
+- 홈에는 체험단·예약 오픈·핫딜만 싣고, 지원금·청약·아이랑 나들이·박물관 예약은 홈 상단 4색 바로가기 버튼과 머리글 메뉴에서 각 전용 페이지로 바로 들어갑니다.
 - 언어: 한국어 (ko-KR)
 - 홈: https://moanote.site/
 - 소개: https://moanote.site/about.html · 이용약관: https://moanote.site/terms.html · 개인정보처리방침: https://moanote.site/privacy.html · 체험단 사칭 피싱 주의: https://moanote.site/safety.html · 사이트맵: https://moanote.site/sitemap.xml
@@ -13,15 +14,14 @@
 - 문의·제보: 2gyooon@gmail.com
 - 정렬: 마감임박순(deadline) / 최신순(listedAt) · 지역 필터: 전국 + 17개 시·도
 
-## 카테고리 (category)
+## 홈 '오늘의 공고' 탭 (category)
 | 탭 이름 | 설명 | 건수 |
 | --- | --- | --- |
 | 체험단 | 제품·서비스를 받고 후기를 남기는 체험단 모집 공고 | 22 |
 | 예약 오픈 | 박물관·과학관·체험관 사전예약 오픈 규칙 | 5 |
-| 지원금 | 정부·지자체 지원금과 정책·대출·감면 혜택 | 116 |
-| 청약 | 청약홈에 올라온 아파트 청약·분양 공고 | 5 |
 | 핫딜 | 쿠팡 등에서 가격이 내려간 생활 꿀템 | 3 |
-| 아이랑 나들이 | 아이와 함께 갈 수 있는 체험·나들이 공고 | 103 |
+
+> 지원금(116) · 청약(5) · 아이랑 나들이(103) · 박물관·과학관 예약(5)은 홈 탭이 아니라 아래 '질문별 정리 페이지'에서 지역별로 제공합니다.
 
 ## 지역 코드 (region)
 전국(27), 서울(15), 부산(13), 대구(13), 인천(15), 광주(13), 대전(13), 울산(13), 세종(13), 경기(15), 강원(13), 충북(13), 충남(13), 전북(13), 전남(13), 경북(13), 경남(13), 제주(13)
@@ -398,11 +398,12 @@
 - 이용약관(서비스 범위·금지 행위·광고·제휴 표시 원칙): https://moanote.site/terms.html
 - 개인정보처리방침: https://moanote.site/privacy.html
 - 체험단 사칭 피싱 주의 안내(의심 신호·직접 확인 방법·공식 신고 번호): https://moanote.site/safety.html
-- 구조화 데이터: 홈페이지 <script type="application/ld+json"> 에 WebSite(search Action) + ItemList + FAQPage. 전국 허브 3종에도 각각 WebPage + BreadcrumbList + FAQPage + ItemList
+- 구조화 데이터: 홈페이지 <script type="application/ld+json"> 에 WebSite(search Action) + ItemList + FAQPage. 전국 허브 4종에도 각각 WebPage + BreadcrumbList + FAQPage + ItemList
 - [전국 허브] 박물관·과학관 예약 오픈 시간 총정리: https://moanote.site/museum-booking
 - [전국 허브] 전국 아이랑 가볼 만한 축제·관광지·캠핑장: https://moanote.site/kids-weekend
 - [전국 허브] 전국 17개 시·도 지원금·정책·대출: https://moanote.site/nationwide-benefits
 - [전국 허브] 전국 청약·분양 공고 모음: https://moanote.site/housing-subscriptions
+- 홈 상단에는 위 4개 전용 페이지로 바로 가는 색깔 바로가기 버튼이 있습니다.
 - robots.txt 는 검색·AI 크롤러를 모두 허용하며 sitemap.xml 경로를 안내합니다.
 
 ## 체험단 사칭 피싱 주의 (안전 요약)

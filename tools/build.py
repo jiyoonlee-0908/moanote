@@ -232,6 +232,15 @@ def tab_class(item: dict) -> str:
     return CAT_CLASS.get(tab_of(item)) or CAT_CLASS.get(item.get("category", ""), "")
 
 
+# 홈 '오늘의 공고'에 싣는 탭은 체험단 · 예약 오픈 · 핫딜 세 가지.
+# 지원금 · 청약 · 아이랑 나들이는 각각 전용 정리 페이지(허브)에서 지역별로 보여준다.
+HOME_TABS = ("체험단", "예약 오픈", "핫딜")
+
+
+def is_home_item(item: dict) -> bool:
+    return tab_of(item) in HOME_TABS
+
+
 def categories_of(item: dict) -> list:
     out = [tab_of(item)]
     for t in item.get("tags", []) or []:
@@ -242,8 +251,10 @@ def categories_of(item: dict) -> list:
 
 def matches_category(item: dict, cat: str) -> bool:
     if cat == "전체":
-        # 전체에서는 청약을 숨긴다. 청약은 '청약' 탭을 눌렀을 때만 보인다.
-        return not is_cheongyak(item)
+        return is_home_item(item)
+    if cat in HOME_TABS:
+        # 태그가 아니라 대표 분류가 같은 항목만 (아이랑 나들이의 '체험단' 태그 항목은 /kids-weekend 에서)
+        return tab_of(item) == cat
     if cat == "청약":
         return is_cheongyak(item)
     if cat == "지원금":
@@ -404,9 +415,11 @@ def category_tabs_html(cfg: dict, items: list) -> str:
 
 def region_chips_html(cfg: dict, items: list) -> str:
     out = []
-    pool = [i for i in items if not is_cheongyak(i)]
+    pool = [i for i in items if is_home_item(i)]
     for r in cfg["regions"]:
         n = len(pool) if r == "전국" else sum(1 for i in pool if i["region"] == r)
+        if n == 0:
+            continue  # 홈 목록에 항목이 있는 지역만 보여준다
         active = r == "전국"
         zero = " zero" if n == 0 else ""
         out.append(
@@ -438,8 +451,28 @@ def category_guide_html(cfg: dict, items: list) -> str:
             f'<span class="info-kicker">{kickers.get(cid, "NOTE")}</span>'
             f'<h3>{esc(c["label"])}</h3>'
             f'<p>{esc(desc.get(cid, ""))}</p>'
-            f'<span class="count-line">현재 {n}건</span>'
+            f'<span class="count-line">지금 {n}건</span>'
             "</article>"
+        )
+    # 지원금 · 청약 · 아이랑 나들이 · 박물관 예약은 전용 정리 페이지로 안내
+    hub_cards = [
+        ("museum-booking.html", "BOOKING", "hub-book", "박물관 예약 시간표",
+         desc.get("예약 오픈", "박물관·과학관 예약 오픈 시간과 권장 연령·요금"), len(museum_items(items)), "곳"),
+        ("kids-weekend.html", "KIDS", "hub-kids", "전국 아이랑 나들이",
+         desc.get("아이랑 나들이", "아이와 함께 갈 수 있는 축제·관광지·캠핑장"), len(kids_items(items)), "곳"),
+        ("nationwide-benefits.html", "BENEFIT", "hub-sub", "지원금",
+         desc.get("지원금", "정부·지자체 지원금과 정책·대출·감면 혜택"), len(benefit_items(items)), "건"),
+        ("housing-subscriptions.html", "HOUSING", "hub-housing", "청약",
+         desc.get("청약", "청약홈에 올라온 아파트 청약·분양 공고"), len(housing_items(items)), "건"),
+    ]
+    for href, kicker, cls, label, d, n, unit in hub_cards:
+        out.append(
+            f'      <a class="info-card info-card-hub {cls}" href="{href}">'
+            f'<span class="info-kicker">{kicker}</span>'
+            f'<h3>{esc(label)} <span class="info-arrow" aria-hidden="true">→</span></h3>'
+            f'<p>{esc(d)}</p>'
+            f'<span class="count-line">전국 {n}{unit} · 전용 페이지</span>'
+            "</a>"
         )
     return "\n".join(out)
 
@@ -465,10 +498,12 @@ def faq_list(cfg: dict, items: list) -> list[tuple[str, str]]:
             "핫딜 카테고리의 일부 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다. 구매 가격에는 영향이 없으며, 가격은 수시로 변동됩니다.",
         ),
         (
-            "청약 공고는 어디서 보나요?",
-            f"아파트 청약·분양 공고 {sum(1 for i in items if is_cheongyak(i))}건은 홈의 '청약' 탭을 눌렀을 때만 보여요. "
-            "'전체' 목록에는 지원금·체험단·핫딜처럼 다른 공고와 섞이지 않도록 청약을 빼 두었어요. "
-            "'청약' 정리 페이지에서도 접수 일정과 분양가를 한눈에 볼 수 있어요.",
+            "지원금·청약·아이랑 나들이는 어디서 보나요?",
+            f"홈의 '오늘의 공고'에는 체험단·예약 오픈·핫딜만 모아 보여드려요. "
+            f"지원금·정책·대출 {len(benefit_items(items))}건은 '지원금' 정리 페이지, "
+            f"청약·분양 공고 {len(housing_items(items))}건은 '청약' 정리 페이지, "
+            f"아이랑 나들이 {len([i for i in items if i['category'] == '아이랑 나들이'])}곳은 '전국 아이랑 나들이' 페이지에서 지역별로 볼 수 있어요. "
+            "홈 위쪽의 바로가기 버튼이나 머리글 메뉴에서 바로 들어갈 수 있어요.",
         ),
         (
             "공고 제보나 오류 수정은 어떻게 하나요?",
@@ -487,6 +522,35 @@ def faq_html(cfg: dict, items: list) -> str:
     return "\n".join(out)
 
 
+def hub_shortcuts_html(cfg: dict, items: list) -> str:
+    """홈 '오늘의 공고' 바로 아래 4버튼 색깔 바로가기 (모바일 2×2 · 데스크톱 4열)."""
+    cards = [
+        ("hub-book", "museum-booking.html", "🍆", "박물관 예약 시간표", len(museum_items(items)), "곳", "예약 오픈 시간"),
+        ("hub-kids", "kids-weekend.html", "🌽", "전국 아이랑 나들이", len(kids_items(items)), "곳", "축제·관광지·캠핑장"),
+        ("hub-sub", "nationwide-benefits.html", "🥬", "지원금", len(benefit_items(items)), "건", "정책·대출·지역 혜택"),
+        ("hub-housing", "housing-subscriptions.html", "🏠", "청약", len(housing_items(items)), "건", "청약·분양 공고"),
+    ]
+    rows = []
+    for cls, href, emoji, label, n, unit, sub in cards:
+        rows.append(
+            f'    <a class="hub-short {cls}" href="{href}">'
+            f'<span class="hub-short-emoji" aria-hidden="true">{emoji}</span>'
+            f'<span class="hub-short-body">'
+            f'<span class="hub-short-title">{esc(label)}</span>'
+            f'<span class="hub-short-meta"><b>{n}{unit}</b> · {esc(sub)}</span>'
+            f'</span>'
+            f'<span class="hub-short-arrow" aria-hidden="true">→</span>'
+            f'</a>'
+        )
+    return (
+        '<div class="hub-shortcuts-head">'
+        '<span class="hub-shortcuts-label">전용 정리 페이지</span>'
+        '<span class="hub-shortcuts-sub">지역별로 한눈에 · 매일 아침 업데이트</span>'
+        '</div>\n'
+        '<div class="hub-shortcuts">\n' + "\n".join(rows) + "\n    </div>"
+    )
+
+
 # ----------------------------------------------------------------------------- hub pages (전국 정리 페이지)
 # 질문별로 결론+표를 한 장에 정리한 전국 단위 허브 페이지 4종.
 #   museum-booking.html        — 박물관·과학관 예약 오픈 시간 총정리
@@ -500,29 +564,37 @@ HUB_PAGES = [
         "slug": "museum-booking",
         "file": "museum-booking.html",
         "nav": "박물관 예약 시간표",
+        "short": "박물관 예약",
         "pill": "박물관 예약 시간표",
         "template": "museum-booking.template.html",
+        "hub_class": "hub-book",
     },
     {
         "slug": "kids-weekend",
         "file": "kids-weekend.html",
         "nav": "전국 아이랑 나들이",
+        "short": "아이랑 나들이",
         "pill": "전국 아이랑 나들이",
         "template": "kids-weekend.template.html",
+        "hub_class": "hub-kids",
     },
     {
         "slug": "nationwide-benefits",
         "file": "nationwide-benefits.html",
         "nav": "지원금",
+        "short": "지원금",
         "pill": "지원금",
         "template": "nationwide-benefits.template.html",
+        "hub_class": "hub-sub",
     },
     {
         "slug": "housing-subscriptions",
         "file": "housing-subscriptions.html",
         "nav": "청약",
+        "short": "청약",
         "pill": "청약",
         "template": "housing-subscriptions.template.html",
+        "hub_class": "hub-housing",
     },
 ]
 PROVINCES = ["서울", "부산", "대구", "인천", "광주", "대전", "울산", "세종", "경기", "강원", "충북", "충남", "전북", "전남", "경북", "경남", "제주"]
@@ -565,6 +637,72 @@ def faq_details_html(faqs: list) -> str:
             f"<summary>{esc(q)}</summary><p>{esc(a)}</p></details>"
         )
     return "\n".join(out)
+
+
+SEARCH_SVG = (
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" '
+    'stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>'
+)
+FILTER_SVG = (
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+    'stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>'
+)
+
+
+def hub_tools_html(page: str, total: int, unit: str, placeholder: str,
+                   region_defs: list, type_label: str, type_defs: list) -> str:
+    """허브 페이지 고정(sticky) 검색 · 지역 · 유형 필터 바.
+    JavaScript 가 없을 때는 CSS(html:not(.js))에서 숨기고, <noscript> 지역 바로가기 링크를 보여준다."""
+    region_btns = []
+    for val, label, n in region_defs:
+        pressed = "true" if val == "all" else "false"
+        region_btns.append(
+            f'<button type="button" class="jump-chip" data-region-filter="{esc(val)}" aria-pressed="{pressed}">'
+            f'{esc(label)} <small>{n}</small></button>'
+        )
+    type_btns = []
+    for val, label, n in type_defs:
+        pressed = "true" if val == "all" else "false"
+        type_btns.append(
+            f'<button type="button" class="fchip" data-type-filter="{esc(val)}" aria-pressed="{pressed}">'
+            f'{esc(label)} <span class="n">{n}</span></button>'
+        )
+    return (
+        f'<div class="hub-tools" id="hub-tools" data-hub-tools data-page="{esc(page)}" data-unit="{esc(unit)}">\n'
+        '  <div class="hub-tools-bar">\n'
+        f'    <label class="hub-search" for="hub-search">\n      {SEARCH_SVG}\n'
+        f'      <input id="hub-search" type="search" placeholder="{esc(placeholder)}" autocomplete="off" '
+        f'enterkeyhint="search" aria-label="{esc(placeholder)}" data-hub-search>\n'
+        '      <button type="button" class="hub-search-clear" aria-label="검색어 지우기" data-hub-clear hidden>×</button>\n'
+        '    </label>\n'
+        '    <button type="button" class="hub-filter-toggle" aria-expanded="false" aria-controls="hub-filter-panel" '
+        'aria-label="지역·유형 필터 열기" data-hub-toggle>\n'
+        f'      {FILTER_SVG}\n'
+        '      <span class="hub-filter-toggle-label">지역·유형</span>\n'
+        '      <span class="hub-filter-badge" data-hub-badge hidden>0</span>\n'
+        '    </button>\n'
+        f'    <p class="hub-result" aria-live="polite"><b data-hub-count>{total}</b>{esc(unit)}</p>\n'
+        '  </div>\n'
+        '  <div class="hub-tools-panel" id="hub-filter-panel">\n'
+        '    <div class="hub-tools-group"><span class="filter-label">지역</span>\n'
+        '      <div class="jump-chips hub-chip-row" role="group" aria-label="지역으로 보기">'
+        + "".join(region_btns) + '</div>\n'
+        '    </div>\n'
+        f'    <div class="hub-tools-group"><span class="filter-label">{esc(type_label)}</span>\n'
+        f'      <div class="hub-filter hub-chip-row" role="group" aria-label="{esc(type_label)}으로 보기">'
+        + "".join(type_btns) + '</div>\n'
+        '    </div>\n'
+        '    <div class="hub-tools-active" data-hub-active hidden></div>\n'
+        '  </div>\n'
+        '</div>\n'
+        '<div class="hub-empty" id="hub-empty" hidden>\n'
+        '  <div class="hub-empty-inner">\n'
+        '    <strong>조건에 맞는 결과가 없어요</strong>\n'
+        '    <p>검색어를 바꾸거나 지역·유형을 ‘전체’로 돌려 보세요.</p>\n'
+        '    <button type="button" class="btn" data-hub-reset>조건 초기화</button>\n'
+        '  </div>\n'
+        '</div>'
+    )
 
 
 def _link_label(item: dict) -> str:
@@ -611,10 +749,13 @@ THEME_SVG = (
 def hub_header_html(cfg: dict, active_slug: str) -> str:
     site = esc(cfg["siteName"])
     tagline = esc(cfg.get("tagline", ""))
-    links = ['<a href="index.html">홈</a>']
+    links = ['<a href="index.html"><span class="nav-full">홈</span><span class="nav-short">홈</span></a>']
     for h in HUB_PAGES:
         cur = ' aria-current="page"' if h["slug"] == active_slug else ""
-        links.append(f'<a href="{h["file"]}"{cur}>{esc(h["nav"])}</a>')
+        links.append(
+            f'<a href="{h["file"]}"{cur}><span class="nav-full">{esc(h["nav"])}</span>'
+            f'<span class="nav-short">{esc(h["short"])}</span></a>'
+        )
     nav = "".join(links)
     return f'''<a class="skip-link" href="#main">본문 바로가기</a>
 
@@ -848,10 +989,10 @@ def museum_table_html(cfg: dict, items: list) -> str:
         label = i.get("official_url_label") or "공식 예약 페이지"
         rows.append(
             "        <tr>\n"
-            f'          <th scope="row"><a class="t-title" href="#inst-{esc(i["id"])}">{esc(name)}</a>'
+            f'          <th scope="row"><span class="t-num" aria-hidden="true">{len(rows) + 1:02d}</span><a class="t-title" href="#inst-{esc(i["id"])}">{esc(name)}</a>'
             f'<small>{esc(public_source(i.get("provider", "")))}</small></th>\n'
             f'          <td data-label="지역" class="col-region">{esc(i["region"])}<small>{esc(i.get("regionDetail") or "")}</small></td>\n'
-            f'          <td data-label="예약 오픈 시간" class="t-rule">{esc(i.get("open_rule") or "공식 페이지 확인")}</td>\n'
+            f'          <td data-label="예약 오픈 시간" class="t-rule"><span class="t-rule-text">{esc(i.get("open_rule") or "공식 페이지 확인")}</span></td>\n'
             f'          <td data-label="권장 연령">{esc(i.get("age_group") or "공식 안내 참고")}</td>\n'
             f'          <td data-label="요금">{esc(i.get("fee") or "공식 안내 참고")}</td>\n'
             f'          <td data-label="공식 예약" class="col-link"><a class="btn-origin" href="{esc(off)}" target="_blank" '
@@ -860,10 +1001,10 @@ def museum_table_html(cfg: dict, items: list) -> str:
         )
     head = (
         '<div class="hub-table-wrap">\n'
-        '      <table class="hub-table">\n'
+        '      <table class="hub-table hub-table-book">\n'
         f'        <caption>전국 국공립 박물관·과학관 {len(b)}곳 예약 오픈 시간 ({esc(cfg["asOfDate"])} 기준 · 각 기관 공식 누리집 확인)</caption>\n'
         "        <thead>\n"
-        '          <tr><th scope="col">기관명</th><th scope="col">지역</th><th scope="col">예약 오픈 시간</th>'
+        '          <tr><th scope="col">기관명</th><th scope="col">지역</th><th scope="col" class="th-rule">예약 오픈 시간</th>'
         '<th scope="col">권장 연령</th><th scope="col">요금</th><th scope="col">공식 예약</th></tr>\n'
         "        </thead>\n"
         "        <tbody>\n"
@@ -873,7 +1014,7 @@ def museum_table_html(cfg: dict, items: list) -> str:
 
 def museum_detail_html(items: list) -> str:
     out = []
-    for i in museum_items(items):
+    for idx, i in enumerate(museum_items(items), 1):
         name = booking_display_name(i)
         off = i.get("official_url") or i["url"]
         label = i.get("official_url_label") or "공식 예약 페이지"
@@ -882,43 +1023,52 @@ def museum_detail_html(items: list) -> str:
             for a in (i.get("alsoSee") or [])
         )
         hs = "".join(f"<li>{esc(h)}</li>" for h in (i.get("highlights") or []))
-        loc = esc(i["region"]) + (f" · {esc(i['regionDetail'])}" if i.get("regionDetail") else "")
-        detail = f'<small>{esc(i["open_rule_detail"])}</small>' if i.get("open_rule_detail") else ""
+        detail = (
+            f'<span class="booking-callout-detail">{esc(i["open_rule_detail"])}</span>'
+            if i.get("open_rule_detail") else ""
+        )
         parts = [
-            f'      <article class="hub-detail" id="inst-{esc(i["id"])}">',
-            '        <div class="hub-detail-head">',
-            '          <div class="hub-card-top"><span class="badge badge-cat cat-book">예약 오픈</span></div>',
-            f'          <p class="provider">{esc(i.get("provider", ""))}</p>',
-            f'          <h3>{esc(name)}</h3>',
-            f'          <p class="loc">{loc}</p>',
-            "        </div>",
-            f'        <p class="hub-detail-summary">{esc(i["summary"])}</p>',
+            f'      <article class="hub-card hub-inst" id="inst-{esc(i["id"])}">',
+            '        <div class="hub-inst-aside">',
+            f'          <span class="hub-inst-num" aria-hidden="true">{idx:02d}</span>',
+            '          <div class="hub-card-top">'
+            '<span class="badge badge-cat cat-book">예약 오픈</span>'
+            f'<span class="badge badge-region">{esc(i["region"])}</span></div>',
+            f'          <p class="hub-card-provider">{esc(public_source(i.get("provider", "")))}</p>',
+            f'          <h3 class="hub-inst-title">{esc(name)}</h3>',
+            f'          <p class="hub-card-loc">{esc(i["region"])}'
+            f'{(" · " + esc(i["regionDetail"])) if i.get("regionDetail") else ""}</p>',
+            '        </div>',
+            '        <div class="hub-inst-main">',
+            '          <div class="booking-callout">',
+            '            <span class="booking-callout-label">예약 오픈 시간</span>',
+            f'            <strong class="booking-callout-time">{esc(i.get("open_rule") or "공식 페이지에서 확인")}</strong>',
+            detail,
+            '          </div>',
+            '          <dl class="hub-facts hub-inst-facts">',
+            f'            <div class="wide"><dt>권장 연령</dt><dd>{esc(i.get("age_group") or "공식 안내 참고")}</dd></div>',
+            f'            <div class="wide"><dt>요금</dt><dd>{esc(i.get("fee") or "공식 안내 참고")}</dd></div>',
+            '          </dl>',
+            f'          <p class="hub-card-summary">{esc(i["summary"])}</p>',
         ]
         if hs:
-            parts.append(f'        <ul class="hub-card-points">{hs}</ul>')
-        parts.append('        <dl class="booking-facts">')
-        parts.append(f'          <div><dt>예약 오픈</dt><dd class="rule">{esc(i.get("open_rule") or "공식 페이지에서 확인")}{detail}</dd></div>')
-        parts.append(f'          <div><dt>권장 연령</dt><dd>{esc(i.get("age_group") or "공식 안내 참고")}</dd></div>')
-        parts.append(f'          <div><dt>요금</dt><dd>{esc(i.get("fee") or "공식 안내 참고")}</dd></div>')
-        also_html = f"<small>{also}</small>" if also else ""
-        parts.append(
-            f'          <div><dt>공식 예약</dt><dd><a href="{esc(off)}" target="_blank" rel="noopener noreferrer nofollow">'
-            f"{esc(label)} ↗</a>{also_html}</dd></div>"
-        )
-        parts.append("        </dl>")
+            parts.append(f'          <ul class="hub-card-points">{hs}</ul>')
         if i.get("note"):
-            parts.append(f'        <p class="hub-detail-note"><strong>안내</strong> {esc(i["note"])}</p>')
-        parts.append('        <div class="hub-detail-foot">')
+            parts.append(f'          <p class="hub-card-note"><strong>안내</strong> {esc(i["note"])}</p>')
+        parts.append('          <div class="hub-card-foot">')
         parts.append(
-            f'          <span class="hub-card-from">{esc(public_source(i.get("sourceName") or ""))}'
+            f'            <span class="hub-card-from">{esc(public_source(i.get("sourceName") or ""))}'
             f' · 확인일 {esc(i.get("checkedAt") or "")}</span>'
         )
         parts.append(
-            f'          <a class="btn-origin" href="{esc(off)}" target="_blank" rel="noopener noreferrer nofollow">'
+            f'            <a class="btn-origin" href="{esc(off)}" target="_blank" rel="noopener noreferrer nofollow">'
             f'{esc(label)} <span class="arrow" aria-hidden="true">↗</span></a>'
         )
-        parts.append("        </div>")
-        parts.append("      </article>")
+        parts.append('          </div>')
+        if also:
+            parts.append(f'          <p class="hub-card-also">참고: {also}</p>')
+        parts.append('        </div>')
+        parts.append('      </article>')
         out.append("\n".join(parts))
     return "\n".join(out)
 
@@ -967,6 +1117,7 @@ def museum_parts(cfg: dict, items: list, base: str, as_of: date) -> dict:
         "KEYWORDS": esc("박물관 예약, 과학관 예약, 국립중앙박물관 어린이박물관 예약, 국립어린이과학관 예약, 국립과천과학관 유아체험관, 인천어린이과학관 예약, 국립광주과학관 어린이과학관, 예약 오픈 시간, 사전예약"),
         "JSONLD": jsonld_museum(cfg, items, base, as_of),
         "HERO_CLASS": "hero-book",
+        "HUB_CLASS": "hub-book",
         "EYEBROW": "전국 박물관·과학관 · 예약 오픈 시간표",
         "H1": "전국 박물관·과학관 예약 오픈 시간 총정리",
         "LEAD": ("아이와 박물관·과학관에 가려면 언제부터 예약을 받는지가 제일 중요해요. "
@@ -1275,8 +1426,8 @@ def kids_faq(cfg: dict, items: list, as_of: date) -> list[tuple[str, str]]:
     ))
     faqs.append((
         "지역별로 어떤 나들이가 있는지 한눈에 볼 수 있나요?",
-        "네. 위의 '지역 바로가기'에서 17개 시·도를 누르면 해당 지역 아이랑 나들이로 이동해요. "
-        "'유형으로 보기'에서 겨울 축제·행사, 관광지·체험, 가족 캠핑장, 체험단만 골라서 볼 수도 있어요.",
+        "네. 위의 '지역' 칩에서 17개 시·도를 누르면 해당 지역만, '유형' 칩에서 겨울 축제·행사, 관광지·체험, 가족 캠핑장, 체험단만 골라 볼 수 있어요. "
+        "검색칸에 '눈썰매', '글램핑', '인천'처럼 입력하면 103곳 중에서 바로 찾아줘요.",
     ))
     faqs.append((
         "정보가 실제와 다른데 어디에 알려요?",
@@ -1302,13 +1453,21 @@ def kids_parts(cfg: dict, items: list, base: str, as_of: date) -> dict:
     for r in PROVINCES:
         n = sum(1 for i in kids if i["region"] == r)
         chips.append(f'<a class="jump-chip" href="#region-{REGION_SLUG[r]}">{esc(r)} <small>{n}</small></a>')
-    filters = [
-        f'<button type="button" class="fchip" data-kids-filter="all" aria-pressed="true">전체 <span class="n">{len(kids)}</span></button>',
-        f'<button type="button" class="fchip" data-kids-filter="fest" aria-pressed="false">겨울 축제·행사 <span class="n">{kc.get("fest", 0)}</span></button>',
-        f'<button type="button" class="fchip" data-kids-filter="tour" aria-pressed="false">관광지·체험 <span class="n">{kc.get("tour", 0)}</span></button>',
-        f'<button type="button" class="fchip" data-kids-filter="camp" aria-pressed="false">가족 캠핑장 <span class="n">{kc.get("camp", 0)}</span></button>',
-        f'<button type="button" class="fchip" data-kids-filter="exp" aria-pressed="false">체험단 <span class="n">{kc.get("exp", 0)}</span></button>',
+    region_defs = [("all", "전체", len(kids))] + [
+        (r, r, sum(1 for i in kids if i["region"] == r)) for r in PROVINCES
     ]
+    type_defs = [
+        ("all", "전체", len(kids)),
+        ("fest", "축제", kc.get("fest", 0)),
+        ("tour", "관광지·체험", kc.get("tour", 0)),
+        ("camp", "캠핑장", kc.get("camp", 0)),
+        ("exp", "체험단", kc.get("exp", 0)),
+    ]
+    tools = hub_tools_html(
+        "kids", len(kids), "곳",
+        "축제·캠핑장·지역 검색",
+        region_defs, "유형", type_defs,
+    )
     lead = (
         "겨울 방학과 연말, 아이와 어디 가볼까 고민될 때 보는 전국 나들이 정리예요. "
         "한국관광공사 공식 정보(대한민국 구석구석·고캠핑)에서 가져온 겨울 축제·행사, 관광지·체험·문화시설, 가족 캠핑장을 17개 시·도별로 모았어요."
@@ -1337,7 +1496,8 @@ def kids_parts(cfg: dict, items: list, base: str, as_of: date) -> dict:
         f"<p>이 페이지는 한국관광공사 대한민국 구석구석·고캠핑의 공식 공개 정보와 체험단 플랫폼(디너의여왕·강남맛집) 원본 공고를 "
         f"{esc(as_of_str)} 기준으로 정리했어요. 축제 기간·운영 시간·요금은 날씨와 현장 사정에 따라 바뀔 수 있으니 방문 전에 "
         "각 카드의 공식 페이지에서 다시 확인하세요.</p>\n"
-        f'<p class="hub-sources-links"><a href="index.html?cat={quote("아이랑 나들이")}">전체 공고에서 \'아이랑 나들이\'만 보기 →</a> · '
+        f'<p class="hub-sources-links"><a href="museum-booking.html">박물관·과학관 예약 시간표 →</a> · '
+        '<a href="index.html">오늘의 공고 보기 →</a> · '
         '<a href="about.html">모아노트 수집·출처 원칙</a></p>'
     )
     return {
@@ -1347,13 +1507,14 @@ def kids_parts(cfg: dict, items: list, base: str, as_of: date) -> dict:
         "KEYWORDS": esc("아이랑 가볼만한 곳, 겨울 축제, 겨울방학 아이랑, 가족 캠핑장, 전국 축제 일정, 아이랑 나들이, 관광지, 체험, 문화시설, 17개 시도"),
         "JSONLD": jsonld_kids(cfg, items, base, as_of),
         "HERO_CLASS": "hero-kids",
+        "HUB_CLASS": "hub-kids",
         "EYEBROW": "전국 아이랑 나들이 · 겨울 축제·관광지·캠핑장",
         "H1": "전국 아이랑 가볼 만한 축제·관광지·캠핑장",
         "LEAD": lead,
         "ANSWER": answer,
         "META_CHIPS": meta_chips,
         "REGION_CHIPS": "".join(chips),
-        "KIDS_FILTER": "".join(filters),
+        "HUB_TOOLS": tools,
         "FESTIVAL_TABLE": kids_festival_table(cfg, items, as_of),
         "FESTIVAL_COUNT": str(len(fest_rows)),
         "REGION_SECTIONS": kids_region_sections(cfg, items, as_of, urgent_days),
@@ -1436,11 +1597,12 @@ def benefits_region_order(cfg: dict, items: list) -> list[tuple[str, list]]:
 
 def benefit_card_html(item: dict, as_of: date, urgent_days: int) -> str:
     klabel, kcls = benefit_kind(item)
+    kind_key = "policy" if kcls == "k-policy" else "sub"
     dday = ""
     if item.get("deadline"):
         d = dday_info(item, as_of, urgent_days)
         dday = f'<span class="dday {d["cls"]}">{esc(d["label"])}</span>'
-    parts = [f'<article class="hub-card" id="item-{esc(item["id"])}">']
+    parts = [f'<article class="hub-card" id="item-{esc(item["id"])}" data-kind="{kind_key}">']
     parts.append(
         f'<div class="hub-card-top"><span class="badge badge-region">{esc(item["region"])}</span>'
         f'<span class="badge badge-kind {kcls}">{esc(klabel)}</span>{dday}</div>'
@@ -1547,7 +1709,7 @@ def benefits_faq(cfg: dict, items: list, as_of: date) -> list[tuple[str, str]]:
         (
             "아파트 청약 공고는 어디서 보나요?",
             "청약홈에 올라온 아파트 청약·분양 공고는 이 페이지가 아니라 별도의 '청약' 정리 페이지에서 따로 모아 보여드려요. "
-            "홈에서도 '전체' 목록에는 청약이 섞이지 않고, '청약' 탭을 눌렀을 때만 볼 수 있어요.",
+            "홈의 '오늘의 공고'에는 체험단·예약 오픈·핫딜만 싣고, 지원금·청약·아이랑 나들이는 각각 전용 정리 페이지에서 볼 수 있어요.",
         ),
     ]
     if nat:
@@ -1607,9 +1769,24 @@ def benefits_parts(cfg: dict, items: list, base: str, as_of: date) -> dict:
         f"<p>이 페이지는 행정안전부 대한민국 공공서비스(혜택) 정보, 국토교통부·한국주택금융공사·보건복지부·고용노동부·농림축산식품부·한국도로공사 등 "
         f"공식 공개 자료를 {esc(as_of_str)} 기준으로 정리했어요. 대상 조건·지급 금액·신청 기간은 바뀔 수 있으니 신청 전에 "
         "각 카드의 공식 안내 페이지나 담당 주민센터에서 다시 확인하세요.</p>\n"
-        f'<p class="hub-sources-links"><a href="index.html?cat={quote("지원금")}">전체 공고에서 \'지원금\'만 보기 →</a> · '
-        '<a href="housing-subscriptions.html">청약 공고 모아 보기 →</a> · '
+        f'<p class="hub-sources-links"><a href="housing-subscriptions.html">청약 공고 모아 보기 →</a> · '
+        '<a href="index.html">오늘의 공고 보기 →</a> · '
         '<a href="about.html">모아노트 수집·출처 원칙</a></p>'
+    )
+    region_defs = [("all", "전체", len(ben))]
+    for r, arr in benefits_region_order(cfg, items):
+        label = "전국 공통" if r == "전국" else r
+        region_defs.append((r, label, len(arr)))
+    policy_n = sum(1 for i in ben if benefit_kind(i)[0] == "정책·대출")
+    type_defs = [
+        ("all", "전체", len(ben)),
+        ("policy", "정책·대출", policy_n),
+        ("sub", "지역 지원금", len(ben) - policy_n),
+    ]
+    tools = hub_tools_html(
+        "benefits", len(ben), "건",
+        "지원금·정책·지역 검색",
+        region_defs, "유형", type_defs,
     )
     return {
         "TITLE": esc(title),
@@ -1618,12 +1795,14 @@ def benefits_parts(cfg: dict, items: list, base: str, as_of: date) -> dict:
         "KEYWORDS": esc("전국 지원금, 시도 지원금, 지자체 지원금, 출산지원금, 육아 지원금, 다자녀 혜택, 정책 대출, 보금자리론, 전세대출, 17개 시도"),
         "JSONLD": jsonld_benefits(cfg, items, base, as_of),
         "HERO_CLASS": "hero-sub",
+        "HUB_CLASS": "hub-sub",
         "EYEBROW": "전국 17개 시·도 · 지원금·정책·대출",
         "H1": "전국 17개 시·도 지원금·정책·대출 한눈에 보기",
         "LEAD": lead,
         "ANSWER": answer,
         "META_CHIPS": meta_chips,
         "REGION_CHIPS": benefits_region_chips(cfg, items),
+        "HUB_TOOLS": tools,
         "REGION_SECTIONS": benefits_sections(cfg, items, as_of, urgent_days),
         "FAQ_HTML": faq_details_html(faqs),
         "SOURCES": sources,
@@ -1704,10 +1883,10 @@ def housing_table_html(cfg: dict, items: list, as_of: date) -> str:
         )
     return (
         '<div class="hub-table-wrap">\n'
-        '      <table class="hub-table">\n'
+        '      <table class="hub-table hub-table-house">\n'
         f'        <caption>전국 청약·분양 공고 {len(hs)}건 접수 일정 ({esc(cfg["asOfDate"])} 기준 · 청약홈 공고)</caption>\n'
         "        <thead>\n"
-        '          <tr><th scope="col">접수 마감</th><th scope="col">공고</th><th scope="col">지역</th>'
+        '          <tr><th scope="col" class="th-rule">접수 마감</th><th scope="col">공고</th><th scope="col">지역</th>'
         '<th scope="col">공급·분양가</th><th scope="col">청약홈 공고</th></tr>\n'
         "        </thead>\n"
         "        <tbody>\n"
@@ -1716,36 +1895,70 @@ def housing_table_html(cfg: dict, items: list, as_of: date) -> str:
     )
 
 
+def housing_summary_parts(item: dict) -> tuple[str, str, str]:
+    """summary '공급 세대 · 분양가 · 기타' 를 (공급 세대, 분양가, 기타)로 나눈다."""
+    segs = [s.strip() for s in (item.get("summary") or "").split(" · ") if s.strip()]
+    supply = price = ""
+    extra: list[str] = []
+    for s in segs:
+        if not price and "원" in s:
+            m = re.match(r"^(.*?원)\s*(?:\(([^)]*)\))?\s*$", s)
+            if m:
+                price = m.group(1).strip()
+                if m.group(2):
+                    extra.append(m.group(2).strip())
+                continue
+        if not supply and ("세대" in s or "가구" in s):
+            supply = s
+            continue
+        extra.append(s)
+    if not supply and segs:
+        supply = segs[0]
+    return supply or "-", price or "-", " · ".join(extra)
+
+
 def housing_card_html(item: dict, as_of: date, urgent_days: int) -> str:
-    dday = ""
+    supply, price, extra = housing_summary_parts(item)
     if item.get("deadline"):
         d = dday_info(item, as_of, urgent_days)
-        dday = f'<span class="dday {d["cls"]}">{esc(d["label"])}</span>'
-    parts = [f'<article class="hub-card" id="item-{esc(item["id"])}">']
+        dl_date = deadline_label(item["deadline"])
+        dl_note = f'<p class="deadline-note">{esc(item["deadlineNote"])}</p>' if item.get("deadlineNote") else ""
+    else:
+        d = {"cls": "none", "label": item.get("statusLabel") or "공고문 확인"}
+        dl_date = item.get("statusLabel") or "공고문 확인"
+        dl_note = ""
+    ann = md_label(item["announceDate"]) if item.get("announceDate") else "공고문 확인"
+    cond = item.get("condition") or "청약홈 공고문에서 확인"
+    loc = item.get("region") or ""
+    if item.get("regionDetail"):
+        loc = f'{loc} · {item["regionDetail"]}'
+    parts = [f'<article class="hub-card hub-house" id="item-{esc(item["id"])}" data-region="{esc(item["region"])}">']
     parts.append(
         f'<div class="hub-card-top"><span class="badge badge-region">{esc(item["region"])}</span>'
-        f'<span class="badge badge-kind k-house">청약 공고</span>{dday}</div>'
+        f'<span class="badge badge-kind k-house">청약 공고</span></div>'
     )
     parts.append(f'<p class="hub-card-provider">{esc(public_source(item.get("provider") or ""))}</p>')
     parts.append(f'<h3 class="hub-card-title" title="{esc(item["title"])}">{esc(item["title"])}</h3>')
-    parts.append(f'<p class="hub-card-summary" title="{esc(item["summary"])}">{esc(item["summary"])}</p>')
+    parts.append(
+        f'<div class="deadline-callout {d["cls"]}">'
+        f'<div class="deadline-head"><span class="deadline-k">접수 마감</span>'
+        f'<span class="dday {d["cls"]}">{esc(d["label"])}</span></div>'
+        f'<strong class="deadline-date">{esc(dl_date)}</strong>{dl_note}</div>'
+    )
+    parts.append(
+        '<dl class="hub-facts hub-house-facts">'
+        f'<div class="wide price"><dt>분양가</dt><dd>{esc(price)}</dd></div>'
+        f'<div class="wide"><dt>지역</dt><dd>{esc(loc)}</dd></div>'
+        f'<div><dt>공급 세대</dt><dd>{esc(supply)}</dd></div>'
+        f'<div><dt>당첨자 발표</dt><dd>{esc(ann)}</dd></div>'
+        f'<div class="wide"><dt>청약 자격</dt><dd>{esc(cond)}</dd></div>'
+        '</dl>'
+    )
+    if extra:
+        parts.append(f'<p class="hub-card-summary" title="{esc(extra)}">{esc(extra)}</p>')
     pts = list(item.get("highlights") or [])[:4]
     if pts:
         parts.append('<ul class="hub-card-points">' + "".join(f"<li>{esc(h)}</li>" for h in pts) + "</ul>")
-    if item.get("deadline"):
-        dl_note = f'<small>{esc(item["deadlineNote"])}</small>' if item.get("deadlineNote") else ""
-        dtxt = f'{esc(deadline_label(item["deadline"]))}{dl_note}'
-    else:
-        dtxt = esc(item.get("statusLabel") or "공고문 확인")
-    ann = md_label(item["announceDate"]) if item.get("announceDate") else "공고문 확인"
-    cond = item.get("condition") or "청약홈 공고문에서 확인"
-    parts.append(
-        '<dl class="hub-facts">'
-        f'<div><dt>접수 마감</dt><dd>{dtxt}</dd></div>'
-        f'<div><dt>당첨자 발표</dt><dd>{esc(ann)}</dd></div>'
-        f'<div class="wide"><dt>청약 자격</dt><dd>{esc(cond)}</dd></div>'
-        "</dl>"
-    )
     if item.get("note"):
         parts.append(f'<p class="hub-card-note" title="{esc(item["note"])}">{esc(item["note"])}</p>')
     also = _also_links(item)
@@ -1895,8 +2108,8 @@ def housing_parts(cfg: dict, items: list, base: str, as_of: date) -> dict:
         "<strong>자료 안내</strong>\n"
         f"<p>이 페이지는 청약홈에 올라온 공고와 LH 청약플러스 공고문을 {esc(as_of_str)} 기준으로 정리했어요. "
         "접수 일정·분양가·자격 요건은 바뀔 수 있으니 신청 전에 각 카드의 청약홈 공고문에서 다시 확인하세요.</p>\n"
-        f'<p class="hub-sources-links"><a href="index.html?cat={quote("청약")}">전체 공고에서 \'청약\'만 보기 →</a> · '
-        '<a href="nationwide-benefits.html">지원금·정책·대출 모아 보기 →</a> · '
+        f'<p class="hub-sources-links"><a href="nationwide-benefits.html">지원금·정책·대출 모아 보기 →</a> · '
+        '<a href="index.html">오늘의 공고 보기 →</a> · '
         '<a href="about.html">모아노트 수집·출처 원칙</a></p>'
     )
     return {
@@ -1906,6 +2119,7 @@ def housing_parts(cfg: dict, items: list, base: str, as_of: date) -> dict:
         "KEYWORDS": esc("청약 공고, 청약 일정, 아파트 청약, 분양 공고, 청약홈, 공공분양, 특별공급, 일반공급, 경기 청약, 인천 청약"),
         "JSONLD": jsonld_housing(cfg, items, base, as_of),
         "HERO_CLASS": "hero-housing",
+        "HUB_CLASS": "hub-housing",
         "EYEBROW": "전국 청약·분양 · 청약홈 공고 모음",
         "H1": "전국 청약·분양 공고 모음",
         "LEAD": lead,
@@ -1978,8 +2192,9 @@ def jsonld_index(cfg: dict, items: list, base: str, as_of: date) -> str:
         },
     }
     elements = []
-    # 홈 '전체' 목록과 같게 청약 공고는 뺀다 (청약은 /housing-subscriptions 쪽 ItemList에 담는다).
-    home_items = [it for it in items if not is_cheongyak(it)]
+    # 홈 '오늘의 공고'와 같게 체험단·예약 오픈·핫딜만 담는다.
+    # (지원금·청약·아이랑 나들이·박물관 예약은 각 전용 페이지 ItemList에 담는다.)
+    home_items = [it for it in items if is_home_item(it)]
     for pos, it in enumerate(sort_for_static(home_items, as_of), 1):
         props = [
             prop("지역", it["region"] + (f" · {it['regionDetail']}" if it.get("regionDetail") else "")),
@@ -2108,20 +2323,23 @@ def llms_txt(cfg: dict, items: list, base: str, as_of: date) -> str:
     site = cfg["siteName"]
     booking = [i for i in items if i["category"] == "예약 오픈"]
     counts = Counter(tab_of(i) for i in items)
-    home_n = sum(1 for i in items if not is_cheongyak(i))
+    home_n = sum(1 for i in items if is_home_item(i))
     cheongyak_n = sum(1 for i in items if is_cheongyak(i))
+    kids_n = sum(1 for i in items if i["category"] == "아이랑 나들이")
+    ben_n = len(benefit_items(items))
     region_counts = Counter(i["region"] for i in items)
-    urgent_n = sum(1 for i in items if not is_cheongyak(i) and i.get("deadline") and 0 <= (parse_ymd(i["deadline"]) - as_of).days <= urgent_days)
+    urgent_n = sum(1 for i in items if is_home_item(i) and i.get("deadline") and 0 <= (parse_ymd(i["deadline"]) - as_of).days <= urgent_days)
 
     L = []
     L.append(f"# {site} ({cfg.get('siteNameEn', 'MoaNote')})")
     L.append("")
-    L.append(f"> 전국 체험단·예약 오픈·지원금·청약·핫딜·아이랑 나들이 공고를 지역별로 모아 핵심만 요약한 한국어 공고 모음 사이트입니다. 모든 항목에 공개 원문 URL이 있으며, 데이터 기준일은 {cfg['asOfDate']}(KST)입니다.")
+    L.append(f"> 전국 체험단·예약 오픈·핫딜 공고와 지원금·청약·아이랑 나들이·박물관 예약 전용 정리 페이지를 제공하는 한국어 공고 모음 사이트입니다. 모든 항목에 공개 원문 URL이 있으며, 데이터 기준일은 {cfg['asOfDate']}(KST)입니다.")
     L.append("")
     L.append("## 기본 정보")
     L.append(f"- 사이트 이름: {site} ({cfg.get('siteNameEn', '')})")
     L.append(f"- 기준일: {cfg['asOfDate']} (KST) · 마감 D-day는 오늘 날짜 기준 자동 계산")
-    L.append(f"- 총 공고: {len(items)}건 (홈 '전체' 목록 {home_n}건 + 청약 {cheongyak_n}건 — 홈 '전체'에서는 청약을 숨기고 '청약' 탭을 눌렀을 때만 보여줍니다 · 마감 임박 {urgent_n}건 = {urgent_days}일 내 마감)")
+    L.append(f"- 총 공고: {len(items)}건 — 홈 '오늘의 공고' {home_n}건(체험단·예약 오픈·핫딜) + 전용 정리 페이지: 지원금 {ben_n}건 · 청약 {cheongyak_n}건 · 아이랑 나들이 {kids_n}곳 · 박물관·과학관 예약 {len(booking)}곳 · 마감 임박 {urgent_n}건({urgent_days}일 내 마감)")
+    L.append(f"- 홈에는 체험단·예약 오픈·핫딜만 싣고, 지원금·청약·아이랑 나들이·박물관 예약은 홈 상단 4색 바로가기 버튼과 머리글 메뉴에서 각 전용 페이지로 바로 들어갑니다.")
     L.append(f"- 언어: 한국어 (ko-KR)")
     L.append(f"- 홈: {base}/")
     L.append(f"- 소개: {base}/about.html · 이용약관: {base}/terms.html · 개인정보처리방침: {base}/privacy.html · 체험단 사칭 피싱 주의: {base}/safety.html · 사이트맵: {base}/sitemap.xml")
@@ -2129,7 +2347,7 @@ def llms_txt(cfg: dict, items: list, base: str, as_of: date) -> str:
     L.append(f"- 문의·제보: {cfg.get('contactEmail', '')}")
     L.append("- 정렬: 마감임박순(deadline) / 최신순(listedAt) · 지역 필터: 전국 + 17개 시·도")
     L.append("")
-    L.append("## 카테고리 (category)")
+    L.append("## 홈 '오늘의 공고' 탭 (category)")
     L.append("| 탭 이름 | 설명 | 건수 |")
     L.append("| --- | --- | --- |")
     for c in cfg["categories"]:
@@ -2137,6 +2355,8 @@ def llms_txt(cfg: dict, items: list, base: str, as_of: date) -> str:
             continue
         desc = cfg.get("categoryDescriptions", {}).get(c["id"], "")
         L.append(f"| {c['id']} | {desc} | {counts.get(c['id'], 0)} |")
+    L.append("")
+    L.append(f"> 지원금({ben_n}) · 청약({cheongyak_n}) · 아이랑 나들이({kids_n}) · 박물관·과학관 예약({len(booking)})은 홈 탭이 아니라 아래 '질문별 정리 페이지'에서 지역별로 제공합니다.")
     L.append("")
     L.append("## 지역 코드 (region)")
     L.append(", ".join(f"{r}({region_counts.get(r, 0)})" for r in cfg["regions"]))
@@ -2240,11 +2460,12 @@ def llms_txt(cfg: dict, items: list, base: str, as_of: date) -> str:
     L.append(f"- 이용약관(서비스 범위·금지 행위·광고·제휴 표시 원칙): {base}/terms.html")
     L.append(f"- 개인정보처리방침: {base}/privacy.html")
     L.append(f"- 체험단 사칭 피싱 주의 안내(의심 신호·직접 확인 방법·공식 신고 번호): {base}/safety.html")
-    L.append(f"- 구조화 데이터: 홈페이지 <script type=\"application/ld+json\"> 에 WebSite(search Action) + ItemList + FAQPage. 전국 허브 3종에도 각각 WebPage + BreadcrumbList + FAQPage + ItemList")
+    L.append(f"- 구조화 데이터: 홈페이지 <script type=\"application/ld+json\"> 에 WebSite(search Action) + ItemList + FAQPage. 전국 허브 4종에도 각각 WebPage + BreadcrumbList + FAQPage + ItemList")
     L.append(f"- [전국 허브] 박물관·과학관 예약 오픈 시간 총정리: {base}/museum-booking")
     L.append(f"- [전국 허브] 전국 아이랑 가볼 만한 축제·관광지·캠핑장: {base}/kids-weekend")
     L.append(f"- [전국 허브] 전국 17개 시·도 지원금·정책·대출: {base}/nationwide-benefits")
     L.append(f"- [전국 허브] 전국 청약·분양 공고 모음: {base}/housing-subscriptions")
+    L.append(f"- 홈 상단에는 위 4개 전용 페이지로 바로 가는 색깔 바로가기 버튼이 있습니다.")
     L.append("- robots.txt 는 검색·AI 크롤러를 모두 허용하며 sitemap.xml 경로를 안내합니다.")
     L.append("")
     L.append("## 체험단 사칭 피싱 주의 (안전 요약)")
@@ -2339,9 +2560,12 @@ def main() -> None:
     as_of = parse_ymd(cfg["asOfDate"])
     urgent_days = cfg.get("urgentDays", 7)
     total = len(items)
-    home_items = [i for i in items if not is_cheongyak(i)]
+    home_items = [i for i in items if is_home_item(i)]
     home_total = len(home_items)
-    cheongyak_total = total - home_total
+    cheongyak_total = sum(1 for i in items if is_cheongyak(i))
+    benefit_total = len(benefit_items(items))
+    kids_total = len(kids_items(items))
+    museum_total = len(museum_items(items))
     urgent = sum(1 for i in home_items if i.get("deadline") and 0 <= (parse_ymd(i["deadline"]) - as_of).days <= urgent_days)
 
     # --- sanity checks
@@ -2372,6 +2596,9 @@ def main() -> None:
         "TOTAL": str(total),
         "HOME_TOTAL": str(home_total),
         "CHEONGYAK_TOTAL": str(cheongyak_total),
+        "BENEFIT_TOTAL": str(benefit_total),
+        "KIDS_TOTAL": str(kids_total),
+        "MUSEUM_TOTAL": str(museum_total),
         "URGENT": str(urgent),
         "URGENT_DAYS": str(urgent_days),
         "REGION_COUNT": str(len([r for r in cfg["regions"] if r != "전국"])),
@@ -2391,17 +2618,19 @@ def main() -> None:
     # '전체' 목록이므로 청약 공고는 뺀다 (청약은 '청약' 탭과 /housing-subscriptions 에서만).
     static_cards = "\n".join(card_html(it, as_of, urgent_days) for it in ordered[:STATIC_CARD_LIMIT])
     meta_desc = (
-        f"{cfg['asOfDate']} 기준 전국에서 신청할 수 있는 체험단·박물관·과학관 예약 오픈 규칙·지원금·청약·핫딜·아이랑 나들이 "
-        f"공고 {total}건을 지역별로 모았습니다. 핵심 혜택 요약과 원문 링크만 담았어요."
+        f"{cfg['asOfDate']} 기준 전국에서 신청할 수 있는 체험단·박물관·과학관 예약 오픈·핫딜 공고 {home_total}건과 "
+        f"지원금 {benefit_total}건 · 청약 {cheongyak_total}건 · 아이랑 나들이 {kids_total}곳 · 박물관 예약 {museum_total}곳을 지역별로 모은 사이트입니다. "
+        "핵심 요약과 원문 링크만 담았어요."
     )
     repl = dict(common)
     repl.update({
-        "TITLE": esc(f"{cfg['siteName']} — 전국 체험단·예약 오픈·지원금·청약·핫딜·아이랑 나들이 모음 ({cfg['asOfDate']} 기준)"),
+        "TITLE": esc(f"{cfg['siteName']} — 전국 체험단·예약 오픈·핫딜 모음 ({cfg['asOfDate']} 기준)"),
         "OG_TITLE": esc(f"{cfg['siteName']} — 전국 공고 모음 ({cfg['asOfDate']} 기준)"),
         "META_DESCRIPTION": esc(meta_desc),
         "KEYWORDS": esc("체험단, 체험단 모음, 박물관 예약 오픈, 과학관 사전예약, 지원금, 청약 일정, 핫딜, 아이랑 나들이, 인천 검단 체험단, 전국 체험단"),
         "JSONLD": jsonld_index(cfg, items, base, as_of),
         "ADSENSE_HEAD": adsense_head(cfg),
+        "HUB_SHORTCUTS": hub_shortcuts_html(cfg, items),
         "CATEGORY_TABS": category_tabs_html(cfg, items),
         "REGION_CHIPS": region_chips_html(cfg, items),
         "STATIC_CARDS": static_cards,
@@ -2460,7 +2689,7 @@ def main() -> None:
         sys.exit(f"safety.template.html 에 치환되지 않은 자리표시자: {sorted(set(left))}")
     (ROOT / "safety.html").write_text(tpl, encoding="utf-8")
 
-    # ---------------- 전국 정리 페이지(허브) 3종: museum-booking / kids-weekend / nationwide-benefits
+    # ---------------- 전국 정리 페이지(허브) 4종: museum-booking / kids-weekend / nationwide-benefits / housing-subscriptions
     hub_builders = {
         "museum-booking": museum_parts,
         "kids-weekend": kids_parts,
@@ -2474,6 +2703,7 @@ def main() -> None:
         repl_h["HUB_HEADER"] = hub_header_html(cfg, h["slug"])
         repl_h["HUB_FOOTER"] = hub_footer_html(cfg, base)
         repl_h["RELATED_HUBS"] = hub_related_html(cfg, h["slug"])
+        repl_h["HUB_CLASS"] = h["hub_class"]
         repl_h["CANONICAL"] = f"{base}/{h['slug']}"
         repl_h["OG_IMAGE"] = f"{base}/assets/og-cover.png?v={OG_IMAGE_VERSION}"
         repl_h.update(hub_builders[h["slug"]](cfg, items, base, as_of))
@@ -2496,7 +2726,7 @@ def main() -> None:
     print(f"- baseUrl: {base}")
     print(f"- index.html / about.html / privacy.html / terms.html / safety.html / data/items.js / robots.txt / sitemap.xml" + ("" if args.no_llms else " / llms.txt"))
     print("- " + " / ".join(hub_files) + " (전국 정리 페이지 4종)")
-    print(f"- 홈 '전체' {home_total}건 (청약 {cheongyak_total}건은 '청약' 탭에서만)")
+    print(f"- 홈 '오늘의 공고' {home_total}건 (체험단·예약 오픈·핫딜) · 전용 페이지: 지원금 {benefit_total} · 청약 {cheongyak_total} · 아이랑 나들이 {kids_total} · 박물관 예약 {museum_total}")
 
 
 if __name__ == "__main__":
