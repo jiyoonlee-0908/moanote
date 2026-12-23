@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{META_DESCRIPTION}}">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="{{BASE_URL}}/">
+<meta name="theme-color" content="#0E2440">
+<meta name="author" content="{{SITE_NAME}}">
+<meta name="keywords" content="{{KEYWORDS}}">
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{SITE_NAME}}">
+<meta property="og:title" content="{{OG_TITLE}}">
+<meta property="og:description" content="{{META_DESCRIPTION}}">
+<meta property="og:url" content="{{BASE_URL}}/">
+<meta property="og:image" content="{{BASE_URL}}/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{OG_TITLE}}">
+<meta name="twitter:description" content="{{META_DESCRIPTION}}">
+<meta name="twitter:image" content="{{BASE_URL}}/assets/og-cover.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="alternate" type="application/json" href="data/items.json" title="{{SITE_NAME}} 공고 데이터(JSON)">
+<!-- AI 크롤러용 요약 파일: {{BASE_URL}}/llms.txt -->
+<script type="application/ld+json">
+{{JSONLD}}
+</script>
+{{ADSENSE_HEAD}}
+</head>
+<body>
+<a class="skip-link" href="#list-top">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="{{SITE_NAME}} 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="3" fill="#fff"/><path d="M4 6a3 3 0 0 1 3-3h2.6v18H7a3 3 0 0 1-3-3V6z" fill="#4FE3C8"/><circle cx="13.4" cy="9.1" r="1.35" fill="#0E2440"/><circle cx="17.2" cy="9.1" r="1.35" fill="#0E2440"/><rect x="12.4" y="12.4" width="6" height="1.6" rx=".8" fill="#0E2440" opacity=".55"/><rect x="12.4" y="15.4" width="4" height="1.6" rx=".8" fill="#0E2440" opacity=".35"/></svg>
+      </span>
+      <span class="brand-text">
+        <strong>{{SITE_NAME}}</strong>
+        <small>{{TAGLINE}}</small>
+      </span>
+    </a>
+    <nav class="header-nav" aria-label="주요 메뉴">
+      <a href="about.html">소개</a>
+      <a href="#contact" data-open-contact>제보·문의</a>
+      <button type="button" class="icon-btn theme-toggle" aria-label="다크 모드로 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ 애드센스 슬롯 (상단) ============
+     기본은 숨김 상태입니다. 승인 후 config.js 의 ads.enabled=true, ads.client, ads.slots.top 을 채우면
+     app.js 가 이 자리에 AdSense 광고를 넣습니다. 또는 아래 주석처럼 <ins> 코드를 직접 넣어도 됩니다.
+     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+-->
+<aside id="ad-top" class="ad-slot container" data-ad-slot="top" hidden aria-label="광고 영역"></aside>
+
+<!-- ============ 히어로 ============ -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container">
+    <p class="hero-eyebrow"><span class="dot" aria-hidden="true"></span>{{AS_OF_DATE}} 기준 · 전국 공고 모음</p>
+    <h1 id="hero-title">오늘 신청할 수 있는 <span class="hl">체험단·예약&nbsp;오픈·지원금·핫딜</span>,<br>한눈에 모아둔 노트</h1>
+    <p class="hero-desc">박물관·과학관 사전예약 오픈 규칙부터 체험단·청약·가격이 내려간 핫딜까지 — 전국 17개 시·도별로 골라 담고, 핵심 요약과 원문 링크만 정리했어요.</p>
+    <ul class="hero-stats" aria-label="오늘의 요약">
+      <li><strong>{{TOTAL}}</strong><span>총 등록 공고</span></li>
+      <li><strong>{{URGENT}}<small>건</small></strong><span>마감 임박 ({{URGENT_DAYS}}일 내)</span></li>
+      <li><strong>{{REGION_COUNT}}<small>개</small></strong><span>시·도 지역 필터</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 검색 · 필터 ============ -->
+<section class="panel container" aria-label="검색과 필터">
+  <div class="search-row">
+    <label class="search-box" for="search-input">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="search-input" type="search" placeholder="공고·지역·혜택·플랫폼 검색 (예: 인천, 두부, 과학관, 릴스)" autocomplete="off" enterkeyhint="search" aria-label="공고 검색">
+      <button type="button" id="search-clear" class="search-clear" aria-label="검색어 지우기" hidden>×</button>
+    </label>
+    <div class="toolbar">
+      <div class="sort-wrap">
+        <label for="sort-select">정렬</label>
+        <select id="sort-select" class="select" aria-label="정렬 방식">
+          <option value="deadline">마감임박순</option>
+          <option value="latest">최신순</option>
+        </select>
+      </div>
+      <div class="view-toggle" role="group" aria-label="보기 방식">
+        <button type="button" data-view="card" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          카드
+        </button>
+        <button type="button" data-view="table" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          표
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs" id="category-tabs" role="tablist" aria-label="카테고리">
+{{CATEGORY_TABS}}
+  </div>
+
+  <div class="region-block">
+    <div class="region-head">
+      <span class="filter-label">지역 (전국 17개 시·도 + 전국)</span>
+      <label class="switch" id="national-switch-wrap" hidden>
+        <input type="checkbox" id="include-national" checked>
+        <span class="track" aria-hidden="true"></span>
+        <span>전국 공고 포함</span>
+      </label>
+    </div>
+    <div class="chips" id="region-chips" role="group" aria-label="지역 선택">
+{{REGION_CHIPS}}
+    </div>
+  </div>
+
+  <div class="filter-foot">
+    <div class="active-filters" id="active-filters" aria-live="polite"></div>
+    <button type="button" class="link-btn" id="reset-filters" hidden>조건 초기화</button>
+  </div>
+</section>
+
+<!-- ============ 공고 목록 ============ -->
+<section class="list-section container" id="list-top" aria-labelledby="list-title">
+  <div class="list-head">
+    <div>
+      <h2 id="list-title">오늘의 공고 목록</h2>
+      <p class="result-summary" id="result-summary" aria-live="polite">조건에 맞는 공고 <strong>{{TOTAL}}</strong>건 · 전체 <span class="t-meta">(데이터 기준일 {{AS_OF_DATE}})</span></p>
+    </div>
+    <p class="legend">D-day는 오늘 날짜 기준으로 자동 계산돼요 · 카드를 누르면 원문이 새 창에서 열립니다.</p>
+  </div>
+
+  <div class="notice" id="region-note" hidden></div>
+
+  <!-- JS가 꺼져 있어도 아래 기본 목록(실제 공고 카드)은 그대로 보입니다. -->
+  <div id="item-list" class="card-grid">
+{{STATIC_CARDS}}
+  </div>
+
+  <!-- ============ 애드센스 슬롯 (중간) ============
+       카드 8번째 뒤에 자동으로 들어갑니다. config.js 의 ads.slots.mid 를 채우면 표시됩니다.
+  -->
+  <div id="ad-mid" class="ad-slot" data-ad-slot="mid" hidden aria-label="광고 영역"></div>
+
+  <div id="table-view" class="table-wrap" hidden></div>
+  <div id="empty-state" class="empty" hidden></div>
+
+  <noscript>
+    <p class="legend" style="margin-top:14px">JavaScript를 꺼 둔 상태에서도 위 기본 목록은 그대로 보입니다. 검색·지역 필터·정렬·표 보기는 JavaScript를 켜면 사용할 수 있어요.</p>
+  </noscript>
+</section>
+
+<!-- ============ 카테고리 안내 + FAQ ============ -->
+<section class="info-section container" aria-labelledby="guide-title">
+  <div>
+    <h2 class="section-heading" id="guide-title">모아노트 사용법 · 카테고리 안내</h2>
+    <div class="info-grid">
+{{CATEGORY_GUIDE_CARDS}}
+    </div>
+  </div>
+  <div>
+    <h2 class="section-heading">자주 묻는 질문</h2>
+    <div class="faq">
+{{FAQ_HTML}}
+    </div>
+  </div>
+</section>
+
+<!-- ============ 애드센스 슬롯 (하단) ============ -->
+<aside id="ad-bottom" class="ad-slot container" data-ad-slot="bottom" hidden aria-label="광고 영역"></aside>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="index.html" aria-label="{{SITE_NAME}} 홈">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="3" fill="#fff"/><path d="M4 6a3 3 0 0 1 3-3h2.6v18H7a3 3 0 0 1-3-3V6z" fill="#4FE3C8"/><circle cx="13.4" cy="9.1" r="1.35" fill="#0E2440"/><circle cx="17.2" cy="9.1" r="1.35" fill="#0E2440"/><rect x="12.4" y="12.4" width="6" height="1.6" rx=".8" fill="#0E2440" opacity=".55"/><rect x="12.4" y="15.4" width="4" height="1.6" rx=".8" fill="#0E2440" opacity=".35"/></svg>
+        </span>
+        <span class="brand-text"><strong>{{SITE_NAME}}</strong></span>
+      </a>
+      <p>전국 체험단·예약 오픈·지원금·청약·핫딜·아이랑 나들이 공고를 요약해 모아 두는 곳입니다. 공고의 원문은 각 플랫폼·기관에 있고, {{SITE_NAME}}는 핵심 요약과 원문 링크만 제공합니다.</p>
+    </div>
+    <nav class="footer-col" aria-label="사이트 안내">
+      <h2>사이트</h2>
+      <ul>
+        <li><a href="index.html">전체 공고</a></li>
+        <li><a href="about.html">소개</a></li>
+        <li><a href="privacy.html">개인정보처리방침</a></li>
+        <li><button type="button" class="linklike" data-open-contact>제보·문의</button></li>
+        <li><a href="llms.txt">llms.txt (AI용 요약)</a></li>
+        <li><a href="sitemap.xml">사이트맵</a></li>
+      </ul>
+    </nav>
+    <div class="footer-col footer-note">
+      <h2>면책 · 출처 안내</h2>
+      <p>각 공고의 원문은 해당 플랫폼에 있으며, 본 사이트는 요약 정보와 원문 링크만 제공합니다. 공고 내용·마감일·경쟁률은 바뀔 수 있으니 신청 전에 원문을 꼭 확인하세요.</p>
+      <p style="margin-top:8px">핫딜 카테고리의 일부 링크는 <strong>쿠팡 파트너스 활동</strong>의 일환으로, 구매 시 이에 따른 일정액의 수수료를 제공받습니다. 가격은 수시로 변동됩니다.</p>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© {{YEAR}} {{SITE_NAME}}. 공고 요약·원문 링크 모음.</span>
+    <nav aria-label="푸터 링크">
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="#" data-open-contact>제보·문의</a>
+      <a href="llms.txt">llms.txt</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- ============ 제보·문의 모달 ============ -->
+<div class="modal" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-title" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-card">
+    <button type="button" class="modal-close" data-close-modal aria-label="닫기">×</button>
+    <h2 id="contact-title">제보 · 문의</h2>
+    <p>{{CONTACT_GUIDE}}</p>
+    <div class="modal-mail">
+      <span>{{CONTACT_EMAIL}}</span>
+      <button type="button" class="btn" data-copy-email="{{CONTACT_EMAIL}}">이메일 복사</button>
+    </div>
+    <div class="modal-actions">
+      <a class="btn primary" href="mailto:{{CONTACT_EMAIL}}?subject={{MAIL_SUBJECT}}">메일 보내기</a>
+      <a class="btn" href="about.html#contact">소개·문의 페이지</a>
+    </div>
+    <p class="modal-tip">제보 예시: 공고 링크 · 지역 · 마감일 · 핵심 혜택 · (있으면) 경쟁률</p>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="data/items.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
