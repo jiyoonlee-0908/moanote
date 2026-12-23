@@ -746,22 +746,31 @@ THEME_SVG = (
 )
 
 
-def hub_header_html(cfg: dict, active_slug: str) -> str:
-    site = esc(cfg["siteName"])
-    tagline = esc(cfg.get("tagline", ""))
-    links = ['<a href="index.html"><span class="nav-full">홈</span><span class="nav-short">홈</span></a>']
+def _hub_nav_links(prefix: str, active_slug: str) -> str:
+    links = [f'<a href="{prefix}index.html"><span class="nav-full">홈</span><span class="nav-short">홈</span></a>']
     for h in HUB_PAGES:
         cur = ' aria-current="page"' if h["slug"] == active_slug else ""
         links.append(
-            f'<a href="{h["file"]}"{cur}><span class="nav-full">{esc(h["nav"])}</span>'
+            f'<a href="{prefix}{h["file"]}"{cur}><span class="nav-full">{esc(h["nav"])}</span>'
             f'<span class="nav-short">{esc(h["short"])}</span></a>'
         )
-    nav = "".join(links)
+    cur = ' aria-current="page"' if active_slug == "guide" else ""
+    links.append(
+        f'<a href="{prefix}guide/"{cur}><span class="nav-full">가이드</span>'
+        '<span class="nav-short">가이드</span></a>'
+    )
+    return "".join(links)
+
+
+def hub_header_html(cfg: dict, active_slug: str, prefix: str = "") -> str:
+    site = esc(cfg["siteName"])
+    tagline = esc(cfg.get("tagline", ""))
+    nav = _hub_nav_links(prefix, active_slug)
     return f'''<a class="skip-link" href="#main">본문 바로가기</a>
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="index.html" aria-label="{site} 홈">
+    <a class="brand" href="{prefix}index.html" aria-label="{site} 홈">
       <span class="brand-mark" aria-hidden="true">
         {BRAND_SVG}
       </span>
@@ -780,16 +789,16 @@ def hub_header_html(cfg: dict, active_slug: str) -> str:
 </header>'''
 
 
-def hub_footer_html(cfg: dict, base: str) -> str:
+def hub_footer_html(cfg: dict, base: str, prefix: str = "") -> str:
     site = esc(cfg["siteName"])
     year = parse_ymd(cfg["asOfDate"]).year
     email = esc(cfg.get("contactEmail", ""))
     subject = quote(f"[{cfg['siteName']}] 제보·문의")
-    hub_links = "\n".join(f'        <li><a href="{h["file"]}">{esc(h["pill"])}</a></li>' for h in HUB_PAGES)
+    hub_links = "\n".join(f'        <li><a href="{prefix}{h["file"]}">{esc(h["pill"])}</a></li>' for h in HUB_PAGES)
     return f'''<footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-brand">
-      <a class="brand" href="index.html" aria-label="{site} 홈">
+      <a class="brand" href="{prefix}index.html" aria-label="{site} 홈">
         <span class="brand-mark" aria-hidden="true">
           {BRAND_SVG}
         </span>
@@ -800,12 +809,13 @@ def hub_footer_html(cfg: dict, base: str) -> str:
     <nav class="footer-col" aria-label="사이트 안내">
       <h2>사이트</h2>
       <ul>
-        <li><a href="index.html">전체 공고</a></li>
+        <li><a href="{prefix}index.html">전체 공고</a></li>
 {hub_links}
-        <li><a href="about.html">서비스 소개</a></li>
-        <li><a href="terms.html">이용약관</a></li>
-        <li><a href="privacy.html">개인정보처리방침</a></li>
-        <li><a href="safety.html">사칭 피싱 주의</a></li>
+        <li><a href="{prefix}guide/">가이드</a></li>
+        <li><a href="{prefix}about.html">서비스 소개</a></li>
+        <li><a href="{prefix}terms.html">이용약관</a></li>
+        <li><a href="{prefix}privacy.html">개인정보처리방침</a></li>
+        <li><a href="{prefix}safety.html">사칭 피싱 주의</a></li>
         <li><button type="button" class="linklike" data-open-contact>제보·문의</button></li>
       </ul>
     </nav>
@@ -818,16 +828,16 @@ def hub_footer_html(cfg: dict, base: str) -> str:
   <div class="container">
     <p class="footer-safety">
       <strong>체험단 사칭 피싱 주의</strong>
-      <span>신청하지 않은 체험단 선정 문자, 배송비·보증금·수수료 선입금, 카드·신분증·인증번호 요구는 사칭일 수 있어요. {site}는 선정 안내나 입금 요청을 보내지 않습니다. <a href="safety.html">확인 방법 보기 →</a></span>
+      <span>신청하지 않은 체험단 선정 문자, 배송비·보증금·수수료 선입금, 카드·신분증·인증번호 요구는 사칭일 수 있어요. {site}는 선정 안내나 입금 요청을 보내지 않습니다. <a href="{prefix}safety.html">확인 방법 보기 →</a></span>
     </p>
   </div>
   <div class="container footer-bottom">
     <span>© {year} {site}. 공고 요약·원문 링크 모음.</span>
     <nav aria-label="푸터 링크">
-      <a href="about.html">서비스 소개</a>
-      <a href="terms.html">이용약관</a>
-      <a href="privacy.html">개인정보처리방침</a>
-      <a href="safety.html">사칭 피싱 주의</a>
+      <a href="{prefix}about.html">서비스 소개</a>
+      <a href="{prefix}terms.html">이용약관</a>
+      <a href="{prefix}privacy.html">개인정보처리방침</a>
+      <a href="{prefix}safety.html">사칭 피싱 주의</a>
     </nav>
   </div>
 </footer>
@@ -844,21 +854,26 @@ def hub_footer_html(cfg: dict, base: str) -> str:
     </div>
     <div class="modal-actions">
       <a class="btn primary" href="mailto:{email}?subject={subject}">메일 보내기</a>
-      <a class="btn" href="about.html#contact">소개·문의 페이지</a>
+      <a class="btn" href="{prefix}about.html#contact">소개·문의 페이지</a>
     </div>
     <p class="modal-tip">제보 예시: 공고 링크 · 지역 · 마감일 · 핵심 혜택 · (있으면) 경쟁률</p>
   </div>
 </div>'''
 
 
-def hub_related_html(cfg: dict, active_slug: str) -> str:
+def hub_related_html(cfg: dict, active_slug: str, prefix: str = "") -> str:
     pills = []
     for h in HUB_PAGES:
         if h["slug"] == active_slug:
             continue
         pills.append(
-            f'<a class="hub-pill" href="{h["file"]}"><span class="hub-pill-dot" aria-hidden="true"></span>'
+            f'<a class="hub-pill" href="{prefix}{h["file"]}"><span class="hub-pill-dot" aria-hidden="true"></span>'
             f'{esc(h["pill"])}<span class="hub-pill-arrow" aria-hidden="true">→</span></a>'
+        )
+    if active_slug != "guide":
+        pills.append(
+            f'<a class="hub-pill" href="{prefix}guide/"><span class="hub-pill-dot" aria-hidden="true"></span>'
+            '모아노트 가이드<span class="hub-pill-arrow" aria-hidden="true">→</span></a>'
         )
     return '<span class="related-label">다른 전국 정리 페이지</span>' + "".join(pills)
 
@@ -2317,8 +2332,537 @@ def jsonld_safety(cfg: dict, base: str) -> str:
     return json.dumps(graph, ensure_ascii=False, indent=2)
 
 
+# ============================================================================= 가이드 (/guide/)
+# 오리지널 안내 글. data/guides.json 의 guides[] 를 읽어 /guide/index.html 과
+# /guide/<slug>.html 을 만들어 냅니다. 새 글은 guides 배열에 항목 하나만 추가하면 돼요.
+#
+# guides.json 항목 필드:
+#   slug · file(=<slug>.html) · title · description(메타 설명) · excerpt(목록 카드용 한두 줄)
+#   shortTitle(목록·링크에 쓰는 짧은 제목) · category · tone(book|sub|exp|kids|housing)
+#   eyebrow · lead · answer(한 줄 요약) · chips[](히어로 배지) · keywords
+#   publishedAt · updatedAt · readingMin · blocks[] · faq[{q,a}] · related[{label,href}]
+#   sourceNote · (선택) hubClass
+#
+# blocks[] 에 쓸 수 있는 블록 type:
+#   h2(id, text) · h3(text) · p(text) · list(style: dot|check|num, items[])
+#   steps(items[{title,text}]) · callout(kind: note|warn, title, text)
+#   table(head[], rows[][], caption, note)
+#   booking_table(caption, note)      → data/items.json 의 예약 오픈 5곳 비교표 자동 생성
+#   booking_cards                     → 기관별 회차·유의사항 카드 자동 생성
+#   item_table(item_ids[], columns[{key,label}], caption, note)  → 항목을 items.json 에서 그대로 가져와 표로
+#   platform_table(caption, note)     → 체험단 플랫폼별 공고 수·예시 공고 자동 생성
+#   links(links[{label,href,desc}])
+# text·items 안에서는 **굵게** 와 [링크 문구](주소) 만 쓸 수 있고 나머지는 자동 이스케이프됩니다.
+# 링크 주소는 가이드 폴더 기준 상대경로(../museum-booking.html) 또는 https:// 주소를 씁니다.
+
+GUIDE_TONES = {
+    "book": {"badge": "cat-book", "main": "hub-book", "hero": "hero-book"},
+    "sub": {"badge": "cat-sub", "main": "hub-sub", "hero": "hero-sub"},
+    "exp": {"badge": "cat-exp", "main": "hub-exp", "hero": "hero-exp"},
+    "kids": {"badge": "cat-kids", "main": "hub-kids", "hero": "hero-kids"},
+    "housing": {"badge": "cat-housing", "main": "hub-housing", "hero": "hero-housing"},
+}
+_INLINE_LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
+_TAG_RE = re.compile(r"<[^>]+>")
+
+
+def load_guides() -> dict:
+    p = ROOT / "data" / "guides.json"
+    if not p.exists():
+        return {"schemaVersion": 1, "guides": []}
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def md_inline(value) -> str:
+    """가이드 글 본문용 작은 표기: **굵게** 와 [링크](주소) 만 지원한다."""
+    out = esc(value)
+    out = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", out)
+
+    def _link(m):
+        label, url = m.group(1), m.group(2)
+        if not re.match(r"^(https?://|\.\./|\./|/|#|mailto:|tel:)", url):
+            return m.group(0)
+        if url.startswith("http"):
+            return f'<a href="{url}" target="_blank" rel="noopener noreferrer nofollow">{label}</a>'
+        return f'<a href="{url}">{label}</a>'
+
+    return _INLINE_LINK_RE.sub(_link, out)
+
+
+def plain_text(value: str) -> str:
+    s = _INLINE_LINK_RE.sub(lambda m: m.group(1), value or "")
+    return re.sub(r"\*\*", "", s)
+
+
+def guide_grid_table(head: list, rows: list, caption: str = "", note: str = "",
+                     extra_class: str = "", raw: bool = False) -> str:
+    """가이드 본문 공통 표. raw=True 면 셀을 이미 만든 HTML 로 보고 그대로 넣는다."""
+    cell = (lambda v: str(v)) if raw else (lambda v: md_inline(v))
+    ths = "".join(f'<th scope="col">{md_inline(h)}</th>' for h in head)
+    body = []
+    for row in rows:
+        tds = []
+        for idx, val in enumerate(row):
+            if idx == 0:
+                tds.append(f'<th scope="row">{cell(val)}</th>')
+            else:
+                label = plain_text(head[idx]) if idx < len(head) else ""
+                tds.append(f'<td data-label="{esc(label)}">{cell(val)}</td>')
+        body.append("        <tr>\n          " + "\n          ".join(tds) + "\n        </tr>")
+    cap = f"<caption>{md_inline(caption)}</caption>\n        " if caption else ""
+    cls = ("hub-table " + extra_class).strip()
+    table = (
+        '<div class="hub-table-wrap">\n'
+        f'      <table class="{esc(cls)}">\n'
+        f"        {cap}<thead>\n          <tr>{ths}</tr>\n        </thead>\n"
+        "        <tbody>\n" + "\n".join(body) + "\n        </tbody>\n      </table>\n    </div>"
+    )
+    if note:
+        table += f'\n      <p class="guide-table-note">{md_inline(note)}</p>'
+    return table
+
+
+def guide_booking_table_html(cfg: dict, items: list, caption: str = "", note: str = "") -> str:
+    """예약 오픈 5곳 비교표 — data/items.json 의 확인된 값만 그대로 쓴다."""
+    b = museum_items(items)
+    head = ["기관명", "지역", "예약 오픈 시간", "대상 연령", "요금", "공식 예약"]
+    rows = []
+    for i in b:
+        name = booking_display_name(i)
+        off = i.get("official_url") or i["url"]
+        label = i.get("official_url_label") or "공식 예약 페이지"
+        prov = public_source(i.get("provider", ""))
+        rows.append([
+            f'<a class="t-title" href="#inst-{esc(i["id"])}">{esc(name)}</a><small>{esc(prov)}</small>',
+            f'{esc(i["region"])}<small>{esc(i.get("regionDetail") or "")}</small>',
+            f'<span class="t-rule-text">{esc(i.get("open_rule") or "공식 페이지에서 확인")}</span>'
+            + (f'<small>{esc(i.get("open_rule_detail") or "")}</small>' if i.get("open_rule_detail") else ""),
+            esc(i.get("age_group") or "공식 안내 참고"),
+            esc(i.get("fee") or "공식 안내 참고"),
+            f'<a class="btn-origin" href="{esc(off)}" target="_blank" rel="noopener noreferrer nofollow">{esc(label)} <span class="arrow" aria-hidden="true">↗</span></a>',
+        ])
+    # 예약 오픈 칸은 모바일에서 강조 상자로 보이도록 td.t-rule 스타일을 쓴다.
+    ths = "".join(f'<th scope="col">{esc(h)}</th>' for h in head)
+    body = []
+    for row in rows:
+        tds = [f'<th scope="row">{row[0]}</th>']
+        for idx in range(1, len(row)):
+            label = head[idx]
+            cls = "col-region" if idx == 1 else ("t-rule" if idx == 2 else ("col-link" if idx == 5 else ""))
+            cls_attr = f' class="{cls}"' if cls else ""
+            tds.append(f'<td data-label="{esc(label)}"{cls_attr}>{row[idx]}</td>')
+        body.append("        <tr>\n          " + "\n          ".join(tds) + "\n        </tr>")
+    cap = caption or f"전국 국공립 박물관·과학관 {len(b)}곳 예약 오픈 시간 ({cfg['asOfDate']} 기준 · 각 기관 공식 누리집 확인)"
+    table = (
+        '<div class="hub-table-wrap">\n'
+        '      <table class="hub-table hub-table-book guide-table guide-table-book">\n'
+        f'        <caption>{esc(cap)}</caption>\n'
+        f'        <thead>\n          <tr>{ths}</tr>\n        </thead>\n'
+        "        <tbody>\n" + "\n".join(body) + "\n        </tbody>\n      </table>\n    </div>"
+    )
+    if note:
+        table += f'\n      <p class="guide-table-note">{md_inline(note)}</p>'
+    return table
+
+
+def _guide_item_cell(it: dict, key: str, as_of: date, urgent_days: int) -> tuple[str, str]:
+    if key == "title":
+        return (
+            f'<a class="t-title" href="{esc(it["url"])}" target="_blank" rel="noopener noreferrer nofollow">{esc(it["title"])}</a>',
+            "",
+        )
+    if key == "provider":
+        return esc(public_source(it.get("provider", ""))), ""
+    if key == "region":
+        rd = it.get("regionDetail") or ""
+        return esc(it["region"]) + (f"<small>{esc(rd)}</small>" if rd else ""), "col-region"
+    if key == "summary":
+        return esc(it.get("summary") or ""), ""
+    if key == "condition":
+        return esc(it.get("condition") or it.get("age_group") or "공식 안내 확인"), ""
+    if key == "channel":
+        return esc(it.get("channel") or ""), ""
+    if key == "note":
+        return esc(it.get("note") or ""), ""
+    if key == "status":
+        if it.get("deadline"):
+            d = dday_info(it, as_of, urgent_days)
+            return (
+                f'<time datetime="{esc(it["deadline"])}">{esc(it["deadline"])}</time> '
+                f'<span class="dday {d["cls"]}">{esc(d["label"])}</span>',
+                "col-status",
+            )
+        return esc(it.get("statusLabel") or "상시"), "col-status"
+    if key == "link":
+        return _origin_btn(it), "col-link"
+    return esc(str(it.get(key) or "")), ""
+
+
+def guide_item_table_html(cfg: dict, items: list, block: dict, as_of: date, urgent_days: int) -> str:
+    by_id = {i["id"]: i for i in items}
+    ids = block.get("item_ids") or []
+    missing = [x for x in ids if x not in by_id]
+    if missing:
+        sys.exit(f"guides.json item_table 에 없는 항목 id: {missing}")
+    cols = block.get("columns") or [
+        {"key": "title", "label": "제목"},
+        {"key": "summary", "label": "내용"},
+        {"key": "status", "label": "기간"},
+    ]
+    ths = "".join(f'<th scope="col">{esc(c["label"])}</th>' for c in cols)
+    body = []
+    for iid in ids:
+        it = by_id[iid]
+        tds = []
+        for idx, c in enumerate(cols):
+            html_cell, cls = _guide_item_cell(it, c["key"], as_of, urgent_days)
+            if idx == 0:
+                tds.append(f'<th scope="row">{html_cell}</th>')
+            else:
+                cls_attr = f' class="{cls}"' if cls else ""
+                tds.append(f'<td data-label="{esc(c["label"])}"{cls_attr}>{html_cell}</td>')
+        body.append("        <tr>\n          " + "\n          ".join(tds) + "\n        </tr>")
+    caption = block.get("caption") or ""
+    note = block.get("note") or ""
+    table = (
+        '<div class="hub-table-wrap">\n'
+        '      <table class="hub-table guide-table guide-items">\n'
+        f'        <caption>{md_inline(caption)}</caption>\n'
+        f'        <thead>\n          <tr>{ths}</tr>\n        </thead>\n'
+        "        <tbody>\n" + "\n".join(body) + "\n        </tbody>\n      </table>\n    </div>"
+    )
+    if note:
+        table += f'\n      <p class="guide-table-note">{md_inline(note)}</p>'
+    return table
+
+
+def guide_platform_table_html(cfg: dict, items: list, caption: str = "", note: str = "") -> str:
+    exps = [i for i in items if i.get("category") == "체험단"]
+    groups: dict[str, list] = {}
+    for it in exps:
+        groups.setdefault(it.get("provider") or "기타", []).append(it)
+    head = ["플랫폼·주최", "모아노트 공고", "지금 열린 공고 예시", "주로 보는 채널"]
+    rows = []
+    for prov, arr in sorted(groups.items(), key=lambda kv: (-len(kv[1]), kv[0])):
+        name = re.sub(r"\s*\([^()]*\)\s*$", "", prov).strip()
+        arr_sorted = sorted(arr, key=lambda a: (a.get("deadline") or "9999-99-99", a.get("listedAt") or "", a["id"]))
+        ex = " · ".join(
+            f'<a href="{esc(a["url"])}" target="_blank" rel="noopener noreferrer nofollow">{esc(a["title"])}</a>'
+            for a in arr_sorted[:2]
+        )
+        channels = []
+        for a in arr:
+            ch = (a.get("channel") or "").strip()
+            if ch and ch not in channels:
+                channels.append(ch)
+        rows.append([
+            f'<span class="t-title">{esc(name)}</span>',
+            f'<span class="guide-plat-count">{len(arr)}건</span>',
+            ex,
+            esc(" · ".join(channels)) or "공고 참고",
+        ])
+    return guide_grid_table(
+        head, rows,
+        caption or f"모아노트에 공고가 올라온 공식 체험단 플랫폼 ({cfg['asOfDate']} 기준)",
+        note, "guide-table guide-platforms", raw=True,
+    )
+
+
+def guide_blocks_html(cfg: dict, items: list, blocks: list, as_of: date, urgent_days: int) -> str:
+    out = []
+    for b in blocks:
+        t = b.get("type")
+        if t == "h2":
+            id_attr = f' id="{esc(b["id"])}"' if b.get("id") else ""
+            out.append(f"<h2{id_attr}>{md_inline(b.get('text', ''))}</h2>")
+        elif t == "h3":
+            out.append(f"<h3>{md_inline(b.get('text', ''))}</h3>")
+        elif t == "p":
+            out.append(f"<p>{md_inline(b.get('text', ''))}</p>")
+        elif t == "list":
+            style = b.get("style") or "dot"
+            lis = "".join(f"<li>{md_inline(x)}</li>" for x in (b.get("items") or []))
+            if style == "check":
+                out.append(f'<ul class="check-list guide-check">{lis}</ul>')
+            elif style == "num":
+                out.append(f'<ol class="guide-steps">{lis}</ol>')
+            else:
+                out.append(f"<ul>{lis}</ul>")
+        elif t == "steps":
+            lis = []
+            for s in (b.get("items") or []):
+                if isinstance(s, dict):
+                    lis.append(
+                        f'<li><strong>{md_inline(s.get("title", ""))}</strong>'
+                        f'<span>{md_inline(s.get("text", ""))}</span></li>'
+                    )
+                else:
+                    lis.append(f"<li><span>{md_inline(s)}</span></li>")
+            out.append('<ol class="guide-steps guide-num">' + "".join(lis) + "</ol>")
+        elif t == "callout":
+            kind = b.get("kind") or "note"
+            cls = "note-box" + (" warn" if kind == "warn" else "")
+            title = b.get("title") or ""
+            t_html = f"<strong>{md_inline(title)}</strong>" if title else ""
+            out.append(f'<div class="{cls}">{t_html}<p>{md_inline(b.get("text", ""))}</p></div>')
+        elif t == "table":
+            out.append(guide_grid_table(
+                b.get("head") or [], b.get("rows") or [], b.get("caption") or "", b.get("note") or "",
+                "guide-table",
+            ))
+        elif t == "booking_table":
+            out.append(guide_booking_table_html(cfg, items, b.get("caption") or "", b.get("note") or ""))
+        elif t == "booking_cards":
+            out.append('<div class="guide-inst-list">\n' + museum_detail_html(items) + "\n</div>")
+        elif t == "item_table":
+            out.append(guide_item_table_html(cfg, items, b, as_of, urgent_days))
+        elif t == "platform_table":
+            out.append(guide_platform_table_html(cfg, items, b.get("caption") or "", b.get("note") or ""))
+        elif t == "links":
+            cards = []
+            for l in (b.get("links") or []):
+                desc = l.get("desc") or ""
+                if desc:
+                    cards.append(
+                        f'<a class="guide-link-card" href="{esc(l["href"])}"><strong>{esc(l["label"])}</strong>'
+                        f'<span>{esc(desc)}</span><span class="guide-link-arrow" aria-hidden="true">→</span></a>'
+                    )
+                else:
+                    cards.append(
+                        f'<a class="hub-pill" href="{esc(l["href"])}">{esc(l["label"])}'
+                        '<span class="hub-pill-arrow" aria-hidden="true">→</span></a>'
+                    )
+            out.append('<nav class="guide-links" aria-label="함께 보면 좋은 페이지">' + "".join(cards) + "</nav>")
+        else:
+            sys.exit(f"guides.json 에 알 수 없는 블록 type: {t}")
+    return "\n".join(out)
+
+
+def guide_toc_html(blocks: list) -> str:
+    hs = [b for b in blocks if b.get("type") == "h2" and b.get("id")]
+    if len(hs) < 2:
+        return ""
+    lis = "".join(f'<li><a href="#{esc(b["id"])}">{esc(plain_text(b.get("text", "")))}</a></li>' for b in hs)
+    return f'<nav class="guide-toc" aria-label="이 글의 목차"><strong>이 글의 목차</strong><ol>{lis}</ol></nav>'
+
+
+def guide_faqs(g: dict) -> list[tuple[str, str]]:
+    return [(q.get("q", ""), q.get("a", "")) for q in (g.get("faq") or [])]
+
+
+def jsonld_guide_article(cfg: dict, g: dict, base: str) -> str:
+    site = cfg["siteName"]
+    url = f"{base}/guide/{g['file']}"
+    org_id = f"{base}/#organization"
+    site_id = f"{base}/#website"
+    pub = g.get("publishedAt") or cfg["asOfDate"]
+    mod = g.get("updatedAt") or pub
+    faqs = g.get("faq") or []
+    graph = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "Organization", "@id": org_id, "name": site, "url": f"{base}/",
+             "logo": {"@type": "ImageObject", "url": f"{base}/assets/og-cover.png"}},
+            {"@type": "WebSite", "@id": site_id, "url": f"{base}/", "name": site,
+             "alternateName": cfg.get("siteNameEn", site), "inLanguage": "ko-KR", "publisher": {"@id": org_id}},
+            {"@type": "WebPage", "@id": f"{url}#webpage", "url": url, "name": g["title"],
+             "description": g["description"], "inLanguage": "ko-KR", "datePublished": pub, "dateModified": mod,
+             "isPartOf": {"@id": site_id}, "breadcrumb": {"@id": f"{url}#breadcrumb"},
+             "primaryImageOfPage": {"@type": "ImageObject", "url": f"{base}/assets/og-cover.png?v={OG_IMAGE_VERSION}"},
+             "mainEntity": {"@id": f"{url}#article"}},
+            {"@type": "Article", "@id": f"{url}#article", "headline": g["title"], "description": g["description"],
+             "datePublished": pub, "dateModified": mod, "inLanguage": "ko-KR",
+             "articleSection": g.get("category", "가이드"), "keywords": g.get("keywords", ""),
+             "author": {"@id": org_id}, "publisher": {"@id": org_id},
+             "mainEntityOfPage": {"@id": f"{url}#webpage"},
+             "image": [{"@type": "ImageObject", "url": f"{base}/assets/og-cover.png?v={OG_IMAGE_VERSION}",
+                        "width": 1200, "height": 630}],
+             "isAccessibleForFree": True},
+            {"@type": "BreadcrumbList", "@id": f"{url}#breadcrumb", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": f"{site} 홈", "item": f"{base}/"},
+                {"@type": "ListItem", "position": 2, "name": "가이드", "item": f"{base}/guide/"},
+                {"@type": "ListItem", "position": 3, "name": g["title"], "item": url},
+            ]},
+        ],
+    }
+    if faqs:
+        graph["@graph"].append({
+            "@type": "FAQPage", "@id": f"{url}#faq",
+            "mainEntity": [
+                {"@type": "Question", "name": q.get("q", ""),
+                 "acceptedAnswer": {"@type": "Answer", "text": q.get("a", "")}} for q in faqs
+            ],
+        })
+    return json.dumps(graph, ensure_ascii=False, separators=(",", ":"))
+
+
+def jsonld_guide_index(cfg: dict, guides: list, base: str) -> str:
+    site = cfg["siteName"]
+    url = f"{base}/guide/"
+    org_id = f"{base}/#organization"
+    site_id = f"{base}/#website"
+    latest = max((g.get("updatedAt") or g.get("publishedAt") or cfg["asOfDate"] for g in guides), default=cfg["asOfDate"])
+    els = []
+    for pos, g in enumerate(guides, 1):
+        gurl = f"{base}/guide/{g['file']}"
+        els.append({
+            "@type": "ListItem", "position": pos, "url": gurl, "name": g["title"],
+            "item": {
+                "@type": "Article", "headline": g["title"], "description": g["description"],
+                "datePublished": g.get("publishedAt") or cfg["asOfDate"],
+                "dateModified": g.get("updatedAt") or g.get("publishedAt") or cfg["asOfDate"],
+                "url": gurl, "inLanguage": "ko-KR",
+                "author": {"@id": org_id}, "publisher": {"@id": org_id},
+            },
+        })
+    graph = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "Organization", "@id": org_id, "name": site, "url": f"{base}/",
+             "logo": {"@type": "ImageObject", "url": f"{base}/assets/og-cover.png"}},
+            {"@type": "WebSite", "@id": site_id, "url": f"{base}/", "name": site,
+             "alternateName": cfg.get("siteNameEn", site), "inLanguage": "ko-KR", "publisher": {"@id": org_id}},
+            {"@type": "CollectionPage", "@id": f"{url}#webpage", "url": url,
+             "name": f"모아노트 가이드 · {site}", "description": "예약 오픈 시간 비교, 2027년 가족 지원금 체크리스트, 체험단 사칭 피싱 구별법 등 직접 확인해 정리한 안내 글 모음",
+             "inLanguage": "ko-KR", "dateModified": latest, "isPartOf": {"@id": site_id},
+             "breadcrumb": {"@id": f"{url}#breadcrumb"}, "mainEntity": {"@id": f"{url}#itemlist"},
+             "primaryImageOfPage": {"@type": "ImageObject", "url": f"{base}/assets/og-cover.png?v={OG_IMAGE_VERSION}"}},
+            {"@type": "BreadcrumbList", "@id": f"{url}#breadcrumb", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": f"{site} 홈", "item": f"{base}/"},
+                {"@type": "ListItem", "position": 2, "name": "가이드", "item": url},
+            ]},
+            {"@type": "ItemList", "@id": f"{url}#itemlist", "name": "모아노트 가이드",
+             "numberOfItems": len(guides), "itemListOrder": "https://schema.org/ItemListUnordered",
+             "itemListElement": els},
+        ],
+    }
+    return json.dumps(graph, ensure_ascii=False, separators=(",", ":"))
+
+
+def guide_index_parts(cfg: dict, guides: list, items: list, base: str, as_of: date) -> dict:
+    site = cfg["siteName"]
+    latest = max((g.get("updatedAt") or g.get("publishedAt") or cfg["asOfDate"] for g in guides), default=cfg["asOfDate"])
+    cards = []
+    for idx, g in enumerate(guides, 1):
+        tone = GUIDE_TONES.get(g.get("tone") or "sub", GUIDE_TONES["sub"])
+        updated = g.get("updatedAt") or g.get("publishedAt") or cfg["asOfDate"]
+        reading = f'읽는 시간 {g["readingMin"]}분 · ' if g.get("readingMin") else ""
+        cards.append(
+            f'      <a class="guide-card" href="{esc(g["file"])}">\n'
+            f'        <span class="guide-card-top"><span class="badge badge-cat {tone["badge"]}">{esc(g.get("category", "가이드"))}</span>'
+            f'<span class="guide-card-date">확인일 {esc(updated)}</span></span>\n'
+            f'        <strong class="guide-card-title">{esc(g["title"])}</strong>\n'
+            f'        <span class="guide-card-desc">{esc(g.get("excerpt") or g["description"])}</span>\n'
+            f'        <span class="guide-card-foot"><span class="guide-card-meta">{reading}가이드 {idx:02d}</span>'
+            f'<span class="guide-card-more">가이드 읽기 <span aria-hidden="true">→</span></span></span>\n'
+            "      </a>"
+        )
+    desc = (
+        f"{site} 가이드는 예약 오픈 시간 비교, 가족 지원금 체크리스트, 체험단 사칭 피싱 구별법처럼 "
+        "자주 찾는 질문을 공식 누리집·공고에서 확인한 내용만으로 정리한 안내 글 모음입니다."
+    )
+    return {
+        "TITLE": esc(f"모아노트 가이드 — 직접 확인해 정리한 안내 {len(guides)}편 · {site}"),
+        "OG_TITLE": esc(f"모아노트 가이드 · {site}"),
+        "META_DESCRIPTION": esc(desc),
+        "KEYWORDS": esc("모아노트 가이드, 박물관 예약 꿀팁, 2027 지원금 체크리스트, 체험단 사칭 피싱 구별법, 육아 지원금, 아이랑 나들이 가이드"),
+        "CANONICAL": f"{base}/guide/",
+        "OG_IMAGE": f"{base}/assets/og-cover.png?v={OG_IMAGE_VERSION}",
+        "JSONLD": jsonld_guide_index(cfg, guides, base),
+        "HUB_HEADER": hub_header_html(cfg, "guide", prefix="../"),
+        "HUB_FOOTER": hub_footer_html(cfg, base, prefix="../"),
+        "GUIDE_COUNT": str(len(guides)),
+        "GUIDE_LATEST": esc(latest),
+        "GUIDE_CARDS": "\n".join(cards),
+        "RELATED_HUBS": hub_related_html(cfg, "guide", prefix="../"),
+    }
+
+
+def guide_article_parts(cfg: dict, g: dict, all_guides: list, items: list, base: str,
+                        as_of: date, urgent_days: int) -> dict:
+    site = cfg["siteName"]
+    tone = GUIDE_TONES.get(g.get("tone") or "sub", GUIDE_TONES["sub"])
+    url = f"{base}/guide/{g['file']}"
+    blocks = g.get("blocks") or []
+    body = guide_blocks_html(cfg, items, blocks, as_of, urgent_days)
+    toc = guide_toc_html(blocks)
+    if toc:
+        body = toc + "\n" + body
+    faqs = guide_faqs(g)
+    updated = g.get("updatedAt") or g.get("publishedAt") or cfg["asOfDate"]
+    chips = f"<span>확인일 <b>{esc(updated)}</b></span>"
+    if g.get("readingMin"):
+        chips += f"<span>읽는 시간 <b>{g['readingMin']}분</b></span>"
+    chips += "".join(f"<span>{esc(c)}</span>" for c in (g.get("chips") or []))
+    others = []
+    for og in all_guides:
+        if og["slug"] == g["slug"]:
+            continue
+        otone = GUIDE_TONES.get(og.get("tone") or "sub", GUIDE_TONES["sub"])["badge"]
+        others.append(
+            f'<a class="guide-more-card" href="{esc(og["file"])}">'
+            f'<span class="badge badge-cat {otone}">{esc(og.get("category", "가이드"))}</span>'
+            f'<strong>{esc(og.get("shortTitle") or og["title"])}</strong>'
+            '<span class="guide-more-arrow" aria-hidden="true">→</span></a>'
+        )
+    related = []
+    for r in (g.get("related") or []):
+        related.append(
+            f'<a class="hub-pill" href="{esc(r["href"])}"><span class="hub-pill-dot" aria-hidden="true"></span>'
+            f'{esc(r["label"])}<span class="hub-pill-arrow" aria-hidden="true">→</span></a>'
+        )
+    source_links = [f'<a href="{esc(r["href"])}">{esc(r["label"])} →</a>' for r in (g.get("related") or [])]
+    source_links.append('<a href="../about.html">모아노트 수집·출처 원칙</a>')
+    sources = (
+        "<strong>자료 안내</strong>\n"
+        f"<p>{esc(g.get('sourceNote') or '')}</p>\n"
+        f'<p class="hub-sources-links">{" · ".join(source_links)}</p>'
+    )
+    return {
+        "TITLE": esc(f"{g['title']} · {site}"),
+        "OG_TITLE": esc(g["title"]),
+        "META_DESCRIPTION": esc(g["description"]),
+        "KEYWORDS": esc(g.get("keywords", "")),
+        "CANONICAL": url,
+        "OG_IMAGE": f"{base}/assets/og-cover.png?v={OG_IMAGE_VERSION}",
+        "JSONLD": jsonld_guide_article(cfg, g, base),
+        "HUB_HEADER": hub_header_html(cfg, "guide", prefix="../"),
+        "HUB_FOOTER": hub_footer_html(cfg, base, prefix="../"),
+        "HUB_CLASS": tone["main"] + " guide-main",
+        "HERO_CLASS": tone["hero"],
+        "EYEBROW": esc(g.get("eyebrow") or "모아노트 가이드"),
+        "H1": esc(g["title"]),
+        "LEAD": esc(g["lead"]),
+        "ANSWER": esc(g["answer"]),
+        "META_CHIPS": chips,
+        "BODY_HTML": body,
+        "FAQ_HTML": faq_details_html(faqs),
+        "OTHER_GUIDES": "".join(others),
+        "RELATED_LINKS": "".join(related) if related else
+            '<span class="related-label">모아노트</span><a class="hub-pill" href="../index.html">모아노트 홈 →</a>',
+        "SOURCES": sources,
+    }
+
+
+def guide_cta_html(cfg: dict, guides: list) -> str:
+    """홈 상단 ‘전용 정리 페이지’ 바로 아래에 붙는 컴팩트 가이드 링크."""
+    if not guides:
+        return ""
+    latest = guides[-1]
+    return (
+        '<a class="guide-cta" href="guide/">'
+        '<span class="guide-cta-emoji" aria-hidden="true">📚</span>'
+        '<span class="guide-cta-body">'
+        f'<strong class="guide-cta-title">모아노트 가이드<span class="guide-cta-count">{len(guides)}편</span></strong>'
+        f'<span class="guide-cta-desc">최신 · {esc(latest.get("shortTitle") or latest["title"])}</span>'
+        '</span>'
+        '<span class="guide-cta-arrow" aria-hidden="true">→</span>'
+        '</a>'
+    )
+
+
 # ----------------------------------------------------------------------------- llms.txt
-def llms_txt(cfg: dict, items: list, base: str, as_of: date) -> str:
+def llms_txt(cfg: dict, items: list, base: str, as_of: date, guides: list | None = None) -> str:
     urgent_days = cfg.get("urgentDays", 7)
     site = cfg["siteName"]
     booking = [i for i in items if i["category"] == "예약 오픈"]
@@ -2342,6 +2886,7 @@ def llms_txt(cfg: dict, items: list, base: str, as_of: date) -> str:
     L.append(f"- 홈에는 체험단·예약 오픈·핫딜만 싣고, 지원금·청약·아이랑 나들이·박물관 예약은 홈 상단 4색 바로가기 버튼과 머리글 메뉴에서 각 전용 페이지로 바로 들어갑니다.")
     L.append(f"- 언어: 한국어 (ko-KR)")
     L.append(f"- 홈: {base}/")
+    L.append(f"- 가이드: {base}/guide/ — 공식 자료에서 확인한 내용만으로 정리한 오리지널 안내 글 {len(guides or [])}편")
     L.append(f"- 소개: {base}/about.html · 이용약관: {base}/terms.html · 개인정보처리방침: {base}/privacy.html · 체험단 사칭 피싱 주의: {base}/safety.html · 사이트맵: {base}/sitemap.xml")
     L.append(f"- 기계 판독용 데이터: {base}/data/items.json (전체 항목 JSON)")
     L.append(f"- 문의·제보: {cfg.get('contactEmail', '')}")
@@ -2374,6 +2919,13 @@ def llms_txt(cfg: dict, items: list, base: str, as_of: date) -> str:
     cy_local = len(cheongyak_all) - cy_nat
     L.append(f"- 전국 17개 시·도 지원금·정책·대출 한눈에 보기: {base}/nationwide-benefits — 전국 공통 {ben_nat}건과 17개 시·도 지역 지원금·정책·대출 {ben_local}건을 지역별 카드(신청 방법·신청 기간·공식 링크)로 정리 (FAQPage + ItemList JSON-LD)")
     L.append(f"- 전국 청약·분양 공고 모음: {base}/housing-subscriptions — 청약홈에 올라온 청약·분양 공고 {len(cheongyak_all)}건의 접수 마감·공급 세대·분양가·당첨자 발표·청약 자격·청약홈 공식 공고 링크를 지역별로 정리 (FAQPage + ItemList JSON-LD)")
+    L.append("")
+    L.append(f"## 모아노트 가이드 (오리지널 안내 글 · 총 {len(guides or [])}편)")
+    L.append(f"- 가이드 목록: {base}/guide/ — 예약 오픈 시간 비교, 가족 지원금 체크리스트, 체험단 사칭 피싱 구별법 등 공식 누리집·공고에서 확인한 내용만 정리한 안내 글 모음 (CollectionPage + ItemList JSON-LD)")
+    for g in (guides or []):
+        gurl = f"{base}/guide/{g['file']}"
+        gdate = g.get("updatedAt") or g.get("publishedAt") or cfg["asOfDate"]
+        L.append(f"- {g['title']}: {gurl} — {g['description']} (확인일 {gdate} · Article + FAQPage JSON-LD)")
     L.append("")
     L.append("## 데이터 포맷 (data/items.json)")
     L.append("최상위 객체는 `schemaVersion`, `asOfDate`, `generatedAt`, `items[]` 입니다. `items[]` 각 항목의 필드는 아래와 같습니다.")
@@ -2465,7 +3017,10 @@ def llms_txt(cfg: dict, items: list, base: str, as_of: date) -> str:
     L.append(f"- [전국 허브] 전국 아이랑 가볼 만한 축제·관광지·캠핑장: {base}/kids-weekend")
     L.append(f"- [전국 허브] 전국 17개 시·도 지원금·정책·대출: {base}/nationwide-benefits")
     L.append(f"- [전국 허브] 전국 청약·분양 공고 모음: {base}/housing-subscriptions")
-    L.append(f"- 홈 상단에는 위 4개 전용 페이지로 바로 가는 색깔 바로가기 버튼이 있습니다.")
+    L.append(f"- [가이드] 모아노트 가이드 목록: {base}/guide/")
+    for g in (guides or []):
+        L.append(f"- [가이드] {g['title']}: {base}/guide/{g['file']}")
+    L.append(f"- 홈 상단에는 위 4개 전용 페이지로 바로 가는 색깔 바로가기 버튼과 가이드 링크가 있습니다.")
     L.append("- robots.txt 는 검색·AI 크롤러를 모두 허용하며 sitemap.xml 경로를 안내합니다.")
     L.append("")
     L.append("## 체험단 사칭 피싱 주의 (안전 요약)")
@@ -2500,15 +3055,23 @@ def robots_txt(base: str) -> str:
     return "\n".join(lines)
 
 
-def sitemap_xml(cfg: dict, base: str) -> str:
+def sitemap_xml(cfg: dict, base: str, guides: list | None = None) -> str:
     lastmod = cfg["asOfDate"]
     legal = cfg.get("legalUpdated", lastmod)
+    guides = guides or []
+    guide_latest = max((g.get("updatedAt") or g.get("publishedAt") or lastmod for g in guides), default=lastmod)
     urls = [
         (f"{base}/", "daily", "1.0", lastmod),
         (f"{base}/museum-booking", "daily", "0.9", lastmod),
         (f"{base}/kids-weekend", "daily", "0.9", lastmod),
         (f"{base}/nationwide-benefits", "daily", "0.9", lastmod),
         (f"{base}/housing-subscriptions", "daily", "0.9", lastmod),
+        (f"{base}/guide/", "weekly", "0.8", guide_latest),
+    ]
+    for g in guides:
+        urls.append((f"{base}/guide/{g['file']}", "monthly", "0.7",
+                     g.get("updatedAt") or g.get("publishedAt") or lastmod))
+    urls += [
         (f"{base}/about.html", "monthly", "0.5", lastmod),
         (f"{base}/terms.html", "yearly", "0.3", legal),
         (f"{base}/privacy.html", "yearly", "0.3", lastmod),
@@ -2556,6 +3119,8 @@ def main() -> None:
     cfg = load_config()
     doc = load_items()
     items = doc["items"]
+    guides_doc = load_guides()
+    guides = guides_doc.get("guides") or []
     base = (args.base or cfg["baseUrl"]).rstrip("/")
     as_of = parse_ymd(cfg["asOfDate"])
     urgent_days = cfg.get("urgentDays", 7)
@@ -2587,6 +3152,26 @@ def main() -> None:
                     sys.exit(f"예약 오픈 항목 {i['id']} 에 '{k}' 가 없습니다. (미확인이면 빈 문자열로라도 명시)")
         if not str(i["url"]).startswith("http"):
             sys.exit(f"url 형식 오류: {i['id']}")
+
+    # --- guide sanity checks (data/guides.json)
+    item_ids = set(ids)
+    seen_slugs = set()
+    for g in guides:
+        for k in ("slug", "file", "title", "description", "lead", "answer", "blocks", "faq"):
+            if not g.get(k):
+                sys.exit(f"guides.json 항목 {g.get('slug')} 에 '{k}' 값이 없습니다.")
+        if g["slug"] in seen_slugs:
+            sys.exit(f"guides.json 에 중복 slug: {g['slug']}")
+        seen_slugs.add(g["slug"])
+        if g["file"] != f"{g['slug']}.html":
+            sys.exit(f"guides.json file 은 '{g['slug']}.html' 이어야 합니다: {g['file']}")
+        if (g.get("tone") or "sub") not in GUIDE_TONES:
+            sys.exit(f"guides.json tone 이 올바르지 않습니다: {g.get('tone')}")
+        for b in g.get("blocks") or []:
+            if b.get("type") == "item_table":
+                bad = [x for x in (b.get("item_ids") or []) if x not in item_ids]
+                if bad:
+                    sys.exit(f"guides.json '{g['slug']}' item_table 에 없는 항목 id: {bad}")
 
     common = {
         "SITE_NAME": esc(cfg["siteName"]),
@@ -2637,6 +3222,7 @@ def main() -> None:
         "NOSCRIPT_LIST": noscript_list_html(home_items, as_of, urgent_days),
         "CATEGORY_GUIDE_CARDS": category_guide_html(cfg, items),
         "FAQ_HTML": faq_html(cfg, items),
+        "GUIDE_CTA": guide_cta_html(cfg, guides),
     })
     for k, v in repl.items():
         tpl = tpl.replace("{{" + k + "}}", v)
@@ -2715,17 +3301,46 @@ def main() -> None:
         (ROOT / h["file"]).write_text(tpl, encoding="utf-8")
         hub_files.append(h["file"])
 
+    # ---------------- 가이드(/guide/) — 오리지널 안내 글 (data/guides.json)
+    guide_dir = ROOT / "guide"
+    guide_dir.mkdir(exist_ok=True)
+    guide_files = []
+    if guides:
+        tpl = (TOOLS / "guide-index.template.html").read_text(encoding="utf-8")
+        repl_g = dict(common)
+        repl_g.update(guide_index_parts(cfg, guides, items, base, as_of))
+        for k, v in repl_g.items():
+            tpl = tpl.replace("{{" + k + "}}", v)
+        left = re.findall(r"\{\{[A-Z_]+\}\}", tpl)
+        if left:
+            sys.exit(f"guide-index.template.html 에 치환되지 않은 자리표시자: {sorted(set(left))}")
+        (guide_dir / "index.html").write_text(tpl, encoding="utf-8")
+        guide_files.append("guide/index.html")
+        for g in guides:
+            tpl = (TOOLS / "guide-article.template.html").read_text(encoding="utf-8")
+            repl_a = dict(common)
+            repl_a.update(guide_article_parts(cfg, g, guides, items, base, as_of, urgent_days))
+            for k, v in repl_a.items():
+                tpl = tpl.replace("{{" + k + "}}", v)
+            left = re.findall(r"\{\{[A-Z_]+\}\}", tpl)
+            if left:
+                sys.exit(f"guide-article.template.html ({g['slug']}) 에 치환되지 않은 자리표시자: {sorted(set(left))}")
+            (guide_dir / g["file"]).write_text(tpl, encoding="utf-8")
+            guide_files.append(f"guide/{g['file']}")
+
     # ---------------- data/items.js, robots, sitemap, llms
     (ROOT / "data" / "items.js").write_text(items_js(doc), encoding="utf-8")
     (ROOT / "robots.txt").write_text(robots_txt(base), encoding="utf-8")
-    (ROOT / "sitemap.xml").write_text(sitemap_xml(cfg, base), encoding="utf-8")
+    (ROOT / "sitemap.xml").write_text(sitemap_xml(cfg, base, guides), encoding="utf-8")
     if not args.no_llms:
-        (ROOT / "llms.txt").write_text(llms_txt(cfg, items, base, as_of), encoding="utf-8")
+        (ROOT / "llms.txt").write_text(llms_txt(cfg, items, base, as_of, guides), encoding="utf-8")
 
     print(f"빌드 완료: {cfg['siteName']} · 기준일 {cfg['asOfDate']} · 공고 {total}건 (마감 임박 {urgent}건)")
     print(f"- baseUrl: {base}")
     print(f"- index.html / about.html / privacy.html / terms.html / safety.html / data/items.js / robots.txt / sitemap.xml" + ("" if args.no_llms else " / llms.txt"))
     print("- " + " / ".join(hub_files) + " (전국 정리 페이지 4종)")
+    if guide_files:
+        print(f"- 가이드 {len(guides)}편: " + " / ".join(guide_files))
     print(f"- 홈 '오늘의 공고' {home_total}건 (체험단·예약 오픈·핫딜) · 전용 페이지: 지원금 {benefit_total} · 청약 {cheongyak_total} · 아이랑 나들이 {kids_total} · 박물관 예약 {museum_total}")
 
 

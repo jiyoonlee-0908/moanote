@@ -1400,3 +1400,120 @@ html[data-theme="dark"] .hub-short-emoji { background: rgba(0, 0, 0, 0.18); }
   .hub-main .hub-table tbody th[scope="row"] { min-width: 0; }
 }
 
+
+/* =====================================================================
+   15. Guide section (/guide/) — editorial guides
+   - 홈 컴팩트 가이드 링크 · 가이드 목록 카드 · 가이드 글(body/목차/표/체크리스트)
+   - 기존 허브 톤 토큰(--tint, --hub-accent)을 그대로 쓰고 exp(체험단) 톤만 추가
+   ===================================================================== */
+.hub-main.hub-exp { --tint: var(--tint-exp); --tint-line: var(--tint-exp-line); --tint-hover: var(--tint-exp-hover); --hub-accent: var(--cat-exp); --hub-accent-fg: var(--cat-exp-fg); --hub-accent-bg: var(--cat-exp-bg); }
+
+.guide-body { max-width: 980px; }
+.guide-main .hub-lead { max-width: 62em; }
+
+/* --- 홈: 전용 정리 페이지 바로 아래 컴팩트 가이드 링크 --- */
+.guide-cta-wrap { margin-top: 8px; }
+.guide-cta {
+  display: flex; align-items: center; gap: 10px;
+  min-height: 52px; padding: 9px 12px;
+  border-radius: var(--radius-lg); border: 1px solid var(--primary-line-strong);
+  background: var(--primary-soft); color: var(--ink); text-decoration: none;
+  transition: border-color .14s ease, box-shadow .14s ease;
+}
+.guide-cta:hover { border-color: var(--primary); box-shadow: 0 2px 10px rgba(15, 21, 18, 0.06); }
+.guide-cta-emoji { flex: none; width: 32px; height: 32px; display: grid; place-items: center; font-size: 18px; line-height: 1; border-radius: 9px; background: var(--surface); border: 1px solid var(--primary-line); }
+.guide-cta-body { display: grid; gap: 1px; min-width: 0; flex: 1 1 auto; }
+.guide-cta-title { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+.guide-cta-count { display: inline-flex; align-items: center; height: 18px; padding: 0 7px; border-radius: 999px; background: var(--surface); border: 1px solid var(--primary-line); color: var(--primary); font-size: 11px; font-weight: 800; }
+.guide-cta-desc { font-size: 11.5px; font-weight: 500; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.guide-cta-arrow { flex: none; font-size: 15px; font-weight: 700; color: var(--primary); }
+
+/* --- 가이드 목록 --- */
+.guide-cards { display: grid; gap: 10px; }
+.guide-card {
+  display: grid; gap: 6px; padding: 16px 16px 13px; min-width: 0;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg);
+  text-decoration: none; color: var(--ink);
+  transition: border-color .14s ease, box-shadow .14s ease;
+}
+.guide-card:hover { border-color: var(--primary-line-strong); box-shadow: 0 2px 12px rgba(15, 21, 18, 0.06); }
+.guide-card-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.guide-card-date { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+.guide-card-title { font-size: 17px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.4; color: var(--ink); overflow-wrap: anywhere; }
+.guide-card-desc { font-size: 13px; line-height: 1.65; color: var(--ink-2); }
+.guide-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; padding-top: 9px; border-top: 1px solid var(--line-2); }
+.guide-card-meta { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+.guide-card-more { font-size: 12.5px; font-weight: 800; color: var(--primary); white-space: nowrap; }
+
+.guide-how { display: grid; gap: 10px; }
+@media (min-width: 760px) { .guide-how { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.guide-how-card { display: grid; gap: 4px; align-content: start; padding: 14px; border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--surface); min-width: 0; }
+.guide-how-num { font-size: 11px; font-weight: 800; color: var(--primary); letter-spacing: 0.04em; }
+.guide-how-card strong { font-size: 14px; font-weight: 800; color: var(--ink); line-height: 1.4; }
+.guide-how-card p { font-size: 12.5px; line-height: 1.6; color: var(--ink-2); }
+
+/* --- 가이드 글 본문 --- */
+.guide-article { overflow-wrap: anywhere; }
+.guide-article > * { min-width: 0; }
+.guide-article h2 { padding-top: 6px; }
+.guide-article .hub-table-wrap { max-width: 100%; }
+.guide-article .hub-table { min-width: 860px; }
+.guide-article .guide-table td.col-status { white-space: nowrap; }
+.guide-article .guide-table .t-rule-text { font-weight: 800; color: var(--ink); }
+.guide-table caption { padding: 12px 14px 8px; }
+.guide-table-note { font-size: 12px; line-height: 1.55; color: var(--muted); }
+.guide-plat-count { font-weight: 800; color: var(--ink); }
+.guide-inst-list { display: grid; gap: 12px; }
+
+/* 목차 */
+.guide-toc { display: grid; gap: 6px; padding: 12px 14px; border-radius: var(--radius-md); background: var(--surface-2); border: 1px solid var(--line-2); }
+.guide-toc strong { font-size: 12.5px; font-weight: 800; color: var(--ink); }
+.guide-toc ol { display: grid; gap: 4px; margin: 0; padding-left: 19px; }
+.guide-toc li { font-size: 13px; line-height: 1.5; padding: 0; }
+.guide-toc li::before { display: none; }
+.guide-toc a { color: var(--link); text-decoration: none; font-weight: 600; }
+.guide-toc a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* 체크리스트(✓) · 단계 안내(번호 원형) */
+.guide-article .check-list li { padding: 11px 13px 11px 38px; background: var(--surface-2); border: 1px solid var(--line-2); }
+.guide-article .check-list li::before { content: "✓"; background: var(--primary); color: #fff; font-size: 11px; }
+.guide-steps { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; counter-reset: gstep; }
+.guide-steps li { position: relative; display: grid; gap: 2px; padding: 11px 13px 11px 44px; border-radius: var(--radius-md); background: var(--surface-2); border: 1px solid var(--line-2); counter-increment: gstep; }
+.guide-steps li::before { content: counter(gstep); position: absolute; left: 11px; top: 11px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--primary); color: #fff; font-size: 11.5px; font-weight: 800; line-height: 1; }
+.guide-steps li strong { font-size: 13.5px; font-weight: 800; color: var(--ink); line-height: 1.45; }
+.guide-steps li span { font-size: 13px; line-height: 1.6; color: var(--ink-2); }
+
+/* 함께 보기 카드 */
+.guide-links { display: grid; gap: 8px; }
+@media (min-width: 720px) { .guide-links { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.guide-link-card { position: relative; display: grid; gap: 2px; padding: 11px 13px; border-radius: var(--radius-md); border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--ink); transition: border-color .14s ease; }
+.guide-link-card:hover { border-color: var(--primary-line-strong); }
+.guide-link-card strong { font-size: 13px; font-weight: 800; color: var(--ink); line-height: 1.4; padding-right: 18px; }
+.guide-link-desc, .guide-link-card > span:not(.guide-link-arrow) { font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+.guide-link-arrow { position: absolute; right: 11px; top: 11px; color: var(--primary); font-weight: 700; font-size: 12px; }
+
+/* 다른 가이드 */
+.guide-more { display: grid; gap: 8px; }
+@media (min-width: 720px) { .guide-more { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.guide-more-card { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 11px 13px; border-radius: var(--radius-md); border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--ink); transition: border-color .14s ease; }
+.guide-more-card:hover { border-color: var(--primary-line-strong); }
+.guide-more-card strong { flex: 1 1 auto; min-width: 0; font-size: 13px; font-weight: 800; line-height: 1.4; color: var(--ink); }
+.guide-more-arrow { flex: none; color: var(--primary); font-weight: 700; }
+
+@media (max-width: 760px) {
+  .guide-article .hub-table { min-width: 0; }
+  .guide-article .guide-table td.col-status { white-space: normal; }
+}
+@media (max-width: 640px) {
+  .guide-card { padding: 14px 13px 12px; }
+  .guide-card-title { font-size: 15.5px; }
+  .guide-cta { padding: 8px 10px; gap: 8px; }
+  .guide-cta-emoji { width: 30px; height: 30px; font-size: 17px; }
+  .guide-cta-desc { font-size: 11px; }
+}
+
+/* --- 좁은 모바일(≤420px): 머리글 탭 5~6개(가이드 포함)가 한 줄에 들어오게 --- */
+@media (max-width: 420px) {
+  .site-header .hub-nav { gap: 3px; }
+  .site-header .hub-nav a { padding: 0 9px; font-size: 12px; }
+}

@@ -9,6 +9,7 @@
 - 홈에는 체험단·예약 오픈·핫딜만 싣고, 지원금·청약·아이랑 나들이·박물관 예약은 홈 상단 4색 바로가기 버튼과 머리글 메뉴에서 각 전용 페이지로 바로 들어갑니다.
 - 언어: 한국어 (ko-KR)
 - 홈: https://moanote.site/
+- 가이드: https://moanote.site/guide/ — 공식 자료에서 확인한 내용만으로 정리한 오리지널 안내 글 3편
 - 소개: https://moanote.site/about.html · 이용약관: https://moanote.site/terms.html · 개인정보처리방침: https://moanote.site/privacy.html · 체험단 사칭 피싱 주의: https://moanote.site/safety.html · 사이트맵: https://moanote.site/sitemap.xml
 - 기계 판독용 데이터: https://moanote.site/data/items.json (전체 항목 JSON)
 - 문의·제보: 2gyooon@gmail.com
@@ -31,6 +32,12 @@
 - 전국 아이랑 가볼 만한 축제·관광지·캠핑장: https://moanote.site/kids-weekend — 겨울 축제·행사 27곳(기간·장소·요금 표), 관광지·체험·문화시설 27곳, 가족 캠핑장 47곳, 체험단 2곳을 17개 시·도별로 정리 (FAQPage + ItemList JSON-LD)
 - 전국 17개 시·도 지원금·정책·대출 한눈에 보기: https://moanote.site/nationwide-benefits — 전국 공통 10건과 17개 시·도 지역 지원금·정책·대출 106건을 지역별 카드(신청 방법·신청 기간·공식 링크)로 정리 (FAQPage + ItemList JSON-LD)
 - 전국 청약·분양 공고 모음: https://moanote.site/housing-subscriptions — 청약홈에 올라온 청약·분양 공고 5건의 접수 마감·공급 세대·분양가·당첨자 발표·청약 자격·청약홈 공식 공고 링크를 지역별로 정리 (FAQPage + ItemList JSON-LD)
+
+## 모아노트 가이드 (오리지널 안내 글 · 총 3편)
+- 가이드 목록: https://moanote.site/guide/ — 예약 오픈 시간 비교, 가족 지원금 체크리스트, 체험단 사칭 피싱 구별법 등 공식 누리집·공고에서 확인한 내용만 정리한 안내 글 모음 (CollectionPage + ItemList JSON-LD)
+- 국립 어린이박물관·과학관 5곳 예약 오픈 시간 한눈 비교 & 실패 없는 팁: https://moanote.site/guide/museum-booking-tips.html — 국립중앙박물관 어린이박물관, 국립어린이과학관, 국립과천과학관 유아체험관, 인천어린이과학관, 국립광주과학관 어린이과학관 5곳의 예약 오픈 시간·운영 회차·대상 연령·요금을 2026-12-23 기준 공식 누리집에서 확인해 한 표로 비교하고, 예약에 실패하지 않는 준비 순서와 자주 놓치는 조건을 정리했습니다. (확인일 2026-12-23 · Article + FAQPage JSON-LD)
+- 2026~2027 아이 키우는 집 꼭 챙겨야 할 지원금·바우처 체크리스트: https://moanote.site/guide/2027-family-benefits.html — 2027년 새로 생기거나 바뀌는 아이맞이지원금·아동기본수당, 다자녀 자동차 취득세·고속도로 통행료 감면, 버팀목 전세대출·전세임대·주거급여, 그리고 영유아·초등·다자녀·주거 상황별 지자체 지원금을 2026-12-23 기준 공식 공고로 확인해 체크리스트로 묶었습니다. (확인일 2026-12-23 · Article + FAQPage JSON-LD)
+- 무료 체험단 안전하게 고르는 법 & 사칭 피싱 구별 체크리스트: https://moanote.site/guide/experience-scam-check.html — 무료 체험단의 정상적인 진행 구조와 사칭 피싱의 전형적인 수법(선입금 요구, 외부 메신저 유도, 개인정보 과다 요구 등)을 비교하고, 응모 전 10초 체크리스트와 피해 신고 방법(112·182·118·1332), 모아노트에 공고가 올라오는 공식 플랫폼을 정리했습니다. (확인일 2026-12-23 · Article + FAQPage JSON-LD)
 
 ## 데이터 포맷 (data/items.json)
 최상위 객체는 `schemaVersion`, `asOfDate`, `generatedAt`, `items[]` 입니다. `items[]` 각 항목의 필드는 아래와 같습니다.
@@ -403,7 +410,11 @@
 - [전국 허브] 전국 아이랑 가볼 만한 축제·관광지·캠핑장: https://moanote.site/kids-weekend
 - [전국 허브] 전국 17개 시·도 지원금·정책·대출: https://moanote.site/nationwide-benefits
 - [전국 허브] 전국 청약·분양 공고 모음: https://moanote.site/housing-subscriptions
-- 홈 상단에는 위 4개 전용 페이지로 바로 가는 색깔 바로가기 버튼이 있습니다.
+- [가이드] 모아노트 가이드 목록: https://moanote.site/guide/
+- [가이드] 국립 어린이박물관·과학관 5곳 예약 오픈 시간 한눈 비교 & 실패 없는 팁: https://moanote.site/guide/museum-booking-tips.html
+- [가이드] 2026~2027 아이 키우는 집 꼭 챙겨야 할 지원금·바우처 체크리스트: https://moanote.site/guide/2027-family-benefits.html
+- [가이드] 무료 체험단 안전하게 고르는 법 & 사칭 피싱 구별 체크리스트: https://moanote.site/guide/experience-scam-check.html
+- 홈 상단에는 위 4개 전용 페이지로 바로 가는 색깔 바로가기 버튼과 가이드 링크가 있습니다.
 - robots.txt 는 검색·AI 크롤러를 모두 허용하며 sitemap.xml 경로를 안내합니다.
 
 ## 체험단 사칭 피싱 주의 (안전 요약)

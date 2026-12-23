@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{META_DESCRIPTION}}">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="{{CANONICAL}}">
+<meta name="theme-color" content="#FAFBF8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1512" media="(prefers-color-scheme: dark)">
+<meta name="author" content="{{SITE_NAME}}">
+<meta name="keywords" content="{{KEYWORDS}}">
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{SITE_NAME}}">
+<meta property="og:title" content="{{OG_TITLE}}">
+<meta property="og:description" content="{{META_DESCRIPTION}}">
+<meta property="og:url" content="{{CANONICAL}}">
+<meta property="og:image" content="{{OG_IMAGE}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{OG_TITLE}}">
+<meta name="twitter:description" content="{{META_DESCRIPTION}}">
+<meta name="twitter:image" content="{{OG_IMAGE}}">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../styles.css">
+<script>document.documentElement.className += ' js';</script>
+<script type="application/ld+json">
+{{JSONLD}}
+</script>
+</head>
+<body>
+{{HUB_HEADER}}
+
+<main id="main" class="hub-main hub-sub guide-main">
+  <section class="hub-hero">
+    <div class="container">
+      <p class="hero-eyebrow"><span class="dot" aria-hidden="true"></span>모아노트 가이드</p>
+      <h1>모아노트 가이드</h1>
+      <p class="hub-lead">예약 오픈 시간 비교, 가족 지원금 체크리스트, 체험단 사칭 피싱 구별법처럼 자주 찾는 질문을 각 기관·기업의 공식 누리집과 공고에서 확인한 내용만으로 정리했어요. 바로 쓸 수 있는 비교표·체크리스트와 자주 묻는 질문을 함께 담았습니다.</p>
+      <div class="hub-meta"><span>확인일 <b>{{GUIDE_LATEST}}</b></span><span>가이드 <b>{{GUIDE_COUNT}}편</b></span><span>공식 자료 확인 후 작성</span></div>
+    </div>
+  </section>
+
+  <div class="container hub-body guide-body">
+    <section class="hub-section" aria-labelledby="guide-list-title">
+      <div class="hub-section-head">
+        <h2 id="guide-list-title">가이드 목록</h2>
+        <span class="hub-count">확인일 {{GUIDE_LATEST}} 기준 · 총 <b>{{GUIDE_COUNT}}편</b></span>
+      </div>
+      <div class="guide-cards">
+{{GUIDE_CARDS}}
+      </div>
+    </section>
+
+    <section class="hub-section" aria-labelledby="guide-how-title">
+      <div class="hub-section-head">
+        <h2 id="guide-how-title">가이드는 이렇게 만들어요</h2>
+      </div>
+      <div class="guide-how">
+        <div class="guide-how-card">
+          <span class="guide-how-num" aria-hidden="true">01</span>
+          <strong>공식 자료만 확인해요</strong>
+          <p>기관·기업의 공식 누리집과 원문 공고에서 확인한 내용만 담고, 확인한 날짜를 함께 적어요.</p>
+        </div>
+        <div class="guide-how-card">
+          <span class="guide-how-num" aria-hidden="true">02</span>
+          <strong>바뀔 수 있는 건 따로 알려요</strong>
+          <p>요금·일정·자격처럼 바뀔 수 있는 내용은 ‘확인일 기준’임을 밝히고 공식 페이지를 함께 링크해요.</p>
+        </div>
+        <div class="guide-how-card">
+          <span class="guide-how-num" aria-hidden="true">03</span>
+          <strong>비교표와 체크리스트로 정리해요</strong>
+          <p>한눈에 보는 비교표, 신청 전 체크리스트, 자주 묻는 질문을 함께 넣어 바로 쓸 수 있게 정리해요.</p>
+        </div>
+      </div>
+    </section>
+
+    <nav class="hub-related" aria-label="전국 정리 페이지">
+{{RELATED_HUBS}}
+    </nav>
+  </div>
+</main>
+
+{{HUB_FOOTER}}
+
+<script src="../config.js"></script>
+<script src="../hub.js" defer></script>
+</body>
+</html>
