@@ -7,7 +7,8 @@
 <meta name="description" content="{{META_DESCRIPTION}}">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <link rel="canonical" href="{{BASE_URL}}/">
-<meta name="theme-color" content="#0E2440">
+<meta name="theme-color" content="#FAFBF8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1512" media="(prefers-color-scheme: dark)">
 <meta name="author" content="{{SITE_NAME}}">
 <meta name="keywords" content="{{KEYWORDS}}">
 <!-- Open Graph / Twitter -->
@@ -27,7 +28,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
 <link rel="alternate" type="application/json" href="data/items.json" title="{{SITE_NAME}} 공고 데이터(JSON)">
 <!-- AI 크롤러용 요약 파일: {{BASE_URL}}/llms.txt -->
@@ -43,7 +45,7 @@
   <div class="container header-inner">
     <a class="brand" href="index.html" aria-label="{{SITE_NAME}} 홈">
       <span class="brand-mark" aria-hidden="true">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="3" fill="#fff"/><path d="M4 6a3 3 0 0 1 3-3h2.6v18H7a3 3 0 0 1-3-3V6z" fill="#4FE3C8"/><circle cx="13.4" cy="9.1" r="1.35" fill="#0E2440"/><circle cx="17.2" cy="9.1" r="1.35" fill="#0E2440"/><rect x="12.4" y="12.4" width="6" height="1.6" rx=".8" fill="#0E2440" opacity=".55"/><rect x="12.4" y="15.4" width="4" height="1.6" rx=".8" fill="#0E2440" opacity=".35"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21v-7.2" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M12 14.2c0-4.1 2.8-6.6 7-6.6 0 4.1-2.8 6.6-7 6.6Z" fill="#fff"/><path d="M12 16.6c0-2.9-2.1-4.9-5.4-4.9 0 2.9 2 4.9 5.4 4.9Z" fill="#fff" fill-opacity=".8"/></svg>
       </span>
       <span class="brand-text">
         <strong>{{SITE_NAME}}</strong>
@@ -67,17 +69,14 @@
 -->
 <aside id="ad-top" class="ad-slot container" data-ad-slot="top" hidden aria-label="광고 영역"></aside>
 
-<!-- ============ 히어로 ============ -->
-<section class="hero" aria-labelledby="hero-title">
-  <div class="container">
-    <p class="hero-eyebrow"><span class="dot" aria-hidden="true"></span>{{AS_OF_DATE}} 기준 · 전국 공고 모음</p>
-    <h1 id="hero-title">오늘 신청할 수 있는 <span class="hl">체험단·예약&nbsp;오픈·지원금·핫딜</span>,<br>한눈에 모아둔 노트</h1>
-    <p class="hero-desc">박물관·과학관 사전예약 오픈 규칙부터 체험단·청약·가격이 내려간 핫딜까지 — 전국 17개 시·도별로 골라 담고, 핵심 요약과 원문 링크만 정리했어요.</p>
-    <ul class="hero-stats" aria-label="오늘의 요약">
-      <li><strong>{{TOTAL}}</strong><span>총 등록 공고</span></li>
-      <li><strong>{{URGENT}}<small>건</small></strong><span>마감 임박 ({{URGENT_DAYS}}일 내)</span></li>
-      <li><strong>{{REGION_COUNT}}<small>개</small></strong><span>시·도 지역 필터</span></li>
-    </ul>
+<!-- ============ 상단 요약 (컴팩트 1줄) ============ -->
+<section class="masthead" aria-labelledby="hero-title">
+  <div class="container masthead-inner">
+    <div class="masthead-lead">
+      <h1 id="hero-title">오늘의 공고 <span class="masthead-count">{{TOTAL}}</span></h1>
+      <p class="masthead-sub">체험단 · 예약 오픈 · 지원금·청약 · 핫딜 · 아이랑 나들이</p>
+    </div>
+    <p class="masthead-date"><span class="dot" aria-hidden="true"></span>{{AS_OF_DATE}} 기준 · 마감 임박 {{URGENT}}건 ({{URGENT_DAYS}}일 내)</p>
   </div>
 </section>
 
@@ -116,7 +115,7 @@
 
   <div class="region-block">
     <div class="region-head">
-      <span class="filter-label">지역 (전국 17개 시·도 + 전국)</span>
+      <span class="filter-label">지역</span>
       <label class="switch" id="national-switch-wrap" hidden>
         <input type="checkbox" id="include-national" checked>
         <span class="track" aria-hidden="true"></span>
@@ -138,7 +137,7 @@
 <section class="list-section container" id="list-top" aria-labelledby="list-title">
   <div class="list-head">
     <div>
-      <h2 id="list-title">오늘의 공고 목록</h2>
+      <h2 id="list-title">공고 목록</h2>
       <p class="result-summary" id="result-summary" aria-live="polite">조건에 맞는 공고 <strong>{{TOTAL}}</strong>건 · 전체 <span class="t-meta">(데이터 기준일 {{AS_OF_DATE}})</span></p>
     </div>
     <p class="legend">D-day는 오늘 날짜 기준으로 자동 계산돼요 · 카드를 누르면 원문이 새 창에서 열립니다.</p>
@@ -190,7 +189,7 @@
     <div class="footer-brand">
       <a class="brand" href="index.html" aria-label="{{SITE_NAME}} 홈">
         <span class="brand-mark" aria-hidden="true">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="3" fill="#fff"/><path d="M4 6a3 3 0 0 1 3-3h2.6v18H7a3 3 0 0 1-3-3V6z" fill="#4FE3C8"/><circle cx="13.4" cy="9.1" r="1.35" fill="#0E2440"/><circle cx="17.2" cy="9.1" r="1.35" fill="#0E2440"/><rect x="12.4" y="12.4" width="6" height="1.6" rx=".8" fill="#0E2440" opacity=".55"/><rect x="12.4" y="15.4" width="4" height="1.6" rx=".8" fill="#0E2440" opacity=".35"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21v-7.2" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M12 14.2c0-4.1 2.8-6.6 7-6.6 0 4.1-2.8 6.6-7 6.6Z" fill="#fff"/><path d="M12 16.6c0-2.9-2.1-4.9-5.4-4.9 0 2.9 2 4.9 5.4 4.9Z" fill="#fff" fill-opacity=".8"/></svg>
         </span>
         <span class="brand-text"><strong>{{SITE_NAME}}</strong></span>
       </a>

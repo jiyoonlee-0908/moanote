@@ -105,6 +105,105 @@ def ratio_info(comp: dict | None):
     return {"text": f"{txt}:1", "sub": f"{comp['applicants']}/{comp['capacity']}명", "cls": cls}
 
 
+# ----------------------------------------------------------------------------- card text cleanup
+# 체험단·나들이 카드는 모집·경쟁률·채널·조건·위치 안내가 여러 자리에 겹쳐 들어오기 쉽다.
+# 카드에는 '채널 | 경쟁률 | 마감' 한 줄과 꼭 필요한 핵심 포인트만 남기도록 정리한다.
+CHANNEL_WORDS = ("인스타그램", "인스타", "릴스", "스토리", "하이라이트", "블로그", "유튜브", "맘카페", "클립", "방문형", "배송형", "뷰티테스터", "올리브영")
+_STRIP_WORDS = ("후기", "체험단", "모집", "신청", "온라인")
+_DATE_LIKE_RE = re.compile(r"\d{1,2}[./]\d{1,2}|\d+월|\d+년")
+_RECRUIT_RE = re.compile(r"(?:모집\s*\d+\s*명|모집\s*기간\s*\d|수집\s*시점\s*표기)")
+_KEEP_HINT = ("발표", "당첨", "리뷰 기간", "입주", "금리", "한도", "요금", "접수", "대상", "연령", "운영", "시간", "혜택", "할인", "가격", "제공", "개월", "기간")
+_SEG_SPLIT_RE = re.compile(r"\s+·\s+|\s+/\s+")
+
+
+def _norm_text(value) -> str:
+    return re.sub(r"[^0-9a-z가-힣]+", "", ("" if value is None else str(value)).lower())
+
+
+def _bigrams(text: str) -> list:
+    if len(text) < 2:
+        return [text] if text else []
+    return [text[i:i + 2] for i in range(len(text) - 1)]
+
+
+def _dice(a: str, b: str) -> float:
+    ca, cb = Counter(_bigrams(a)), Counter(_bigrams(b))
+    if not ca or not cb:
+        return 0.0
+    inter = sum((ca & cb).values())
+    return 2 * inter / (sum(ca.values()) + sum(cb.values()))
+
+
+def _coverage(part: str, whole: str) -> float:
+    cp, cw = Counter(_bigrams(part)), Counter(_bigrams(whole))
+    if not cp:
+        return 0.0
+    return sum((cp & cw).values()) / sum(cp.values())
+
+
+def channel_label(item: dict) -> str:
+    """카드에 보여 줄 짧은 채널/유형 라벨. 플랫폼 이름이 채널 자리에 온 경우 유형으로 바꾼다."""
+    ch = (item.get("channel") or "").strip()
+    if item.get("category") in ("체험단", "아이랑 나들이"):
+        ch = ch.replace("올리브영 뷰티테스터", "뷰티테스터")
+        ch = ch.replace("인스타그램", "인스타")
+        ch = ch.replace("인스타 릴스", "릴스")
+        ch = re.sub(r"\s*·\s*", "·", ch)
+        if (not ch) or ch.endswith("캠페인") or ch == (item.get("provider") or "").strip() or ch == (item.get("sourceName") or "").strip():
+            rd = item.get("regionDetail") or ""
+            ch = "배송형" if ("온라인" in rd or "배송" in rd) else "방문형"
+    return ch
+
+
+def card_highlights(item: dict) -> list:
+    """카드용 핵심 포인트. 모집·경쟁률·채널·조건·위치·안내문과 겹치는 줄은 덜어낸다."""
+    highlights = item.get("highlights") or []
+    if item.get("category") not in ("체험단", "아이랑 나들이"):
+        return list(highlights)
+    chn = _norm_text(channel_label(item))
+    condn = _norm_text(item.get("condition"))
+    noten = _norm_text(item.get("note"))
+    regn = _norm_text(item.get("region"))
+    rdn = _norm_text(item.get("regionDetail"))
+    out = []
+    for h in highlights:
+        s = (h or "").strip()
+        if not s or _RECRUIT_RE.search(s):
+            continue
+        kept = []
+        for seg in (x.strip() for x in _SEG_SPLIT_RE.split(s)):
+            if not seg:
+                continue
+            n = _norm_text(seg)
+            if not n or _RECRUIT_RE.search(seg):
+                continue
+            if noten and (noten.startswith(n) or n.startswith(noten) or _dice(n, noten) >= 0.5):
+                continue
+            if condn and (n in condn or condn in n or _dice(n, condn) >= 0.5 or _coverage(condn, n) >= 0.6):
+                continue
+            if any(w in seg for w in CHANNEL_WORDS) and not _DATE_LIKE_RE.search(seg) and not any(k in seg for k in _KEEP_HINT):
+                residual = n
+                for w in [chn] + [_norm_text(x) for x in CHANNEL_WORDS] + [_norm_text(x) for x in _STRIP_WORDS]:
+                    if w:
+                        residual = residual.replace(w, "")
+                if len(residual) <= 6:
+                    continue
+            if regn and regn in n:
+                residual = n.replace(regn, "")
+                if rdn and (residual in rdn or rdn in residual or _dice(residual, rdn) >= 0.6):
+                    continue
+                if residual == "" or residual in chn or residual in condn or residual == "위치":
+                    continue
+            if rdn and len(rdn) >= 3 and (n in rdn or rdn in n) and not _DATE_LIKE_RE.search(seg):
+                continue
+            kept.append(seg)
+        if kept:
+            joined = " · ".join(kept)
+            if joined not in out:
+                out.append(joined)
+    return out
+
+
 def categories_of(item: dict) -> list:
     out = [item["category"]]
     for t in item.get("tags", []) or []:
@@ -149,9 +248,10 @@ def card_html(item: dict, as_of: date, urgent_days: int) -> str:
         f'<span class="badge badge-tag">{esc(t)}</span>'
         for t in (item.get("tags") or []) if t != item["category"]
     )
+    points = card_highlights(item)
     hi = ""
-    if item.get("highlights"):
-        hi = '<ul class="card-points">' + "".join(f"<li>{esc(h)}</li>" for h in item["highlights"]) + "</ul>"
+    if points:
+        hi = '<ul class="card-points">' + "".join(f"<li>{esc(h)}</li>" for h in points) + "</ul>"
 
     if item["category"] == "예약 오픈":
         also = " · ".join(
@@ -173,17 +273,20 @@ def card_html(item: dict, as_of: date, urgent_days: int) -> str:
         if item.get("deadline"):
             deadline_cell = f'<time datetime="{esc(item["deadline"])}">{esc(deadline_label(item["deadline"]))}</time>'
             if item.get("deadlineNote"):
-                deadline_cell += f'<small>{esc(item["deadlineNote"])}</small>'
+                deadline_cell += f'<small title="{esc(item["deadlineNote"])}">{esc(item["deadlineNote"])}</small>'
         else:
-            deadline_cell = esc(item.get("statusLabel") or "상시")
+            deadline_cell = f'<span class="fact-main">{esc(item.get("statusLabel") or "상시")}</span>'
         if r:
             ratio_cell = f'<strong class="ratio {r["cls"]}">{esc(r["text"])}</strong><small>{esc(r["sub"])}</small>'
         else:
-            ratio_cell = "—"
-        cond = f'<small>{esc(item["condition"])}</small>' if item.get("condition") else ""
+            ratio_cell = '<span class="fact-main">—</span>'
+        ch = channel_label(item)
+        cond = item.get("condition") or ""
+        cond_html = f'<small title="{esc(cond)}">{esc(cond)}</small>' if cond else ""
+        channel_title = esc(ch + (f" · {cond}" if cond else ""))
         facts = (
             '<dl class="card-facts">'
-            f'<div><dt>채널</dt><dd>{esc(item.get("channel") or "—")}{cond}</dd></div>'
+            f'<div><dt>채널</dt><dd title="{channel_title}"><span class="fact-main">{esc(ch or "—")}</span>{cond_html}</dd></div>'
             f'<div><dt>경쟁률</dt><dd>{ratio_cell}</dd></div>'
             f'<div><dt>마감</dt><dd>{deadline_cell}</dd></div>'
             "</dl>"
@@ -207,22 +310,24 @@ def card_html(item: dict, as_of: date, urgent_days: int) -> str:
         f"{tags}"
         f'<span class="dday {d["cls"]}">{esc(d["label"])}</span>'
         "</div>",
-        f'<div><p class="card-provider">{esc(item["provider"])}</p><h3 class="card-title">{esc(item["title"])}</h3></div>',
+        f'<div class="card-head"><p class="card-provider">{esc(item["provider"])}</p><h3 class="card-title">{esc(item["title"])}</h3></div>',
         f'<p class="card-summary">{esc(item["summary"])}</p>',
         hi,
         facts,
     ]
     if item.get("regionDetail"):
-        parts.append(f'<p class="card-source">위치 · {esc(item["regionDetail"])}</p>')
+        parts.append(f'<p class="card-loc" title="{esc(item["regionDetail"])}"><span>{esc(item["regionDetail"])}</span></p>')
     if also_html:
         parts.append(also_html)
     if item.get("note"):
-        parts.append(f'<p class="card-note">{esc(item["note"])}</p>')
+        parts.append(
+            f'<p class="card-note" title="{esc(item["note"])}"><span class="note-label">안내</span><span class="note-text">{esc(item["note"])}</span></p>'
+        )
     if item.get("disclosure"):
         parts.append(f'<p class="card-disclosure">{esc(item["disclosure"])}</p>')
     parts.append(
         '<div class="card-foot">'
-        f'<span class="card-source">{esc(item.get("sourceName") or "")}</span>'
+        f'<span class="card-source card-from" title="{esc(item.get("sourceName") or "")}">{esc(item.get("sourceName") or "")}</span>'
         f'<a class="btn-origin{affiliate_cls}" href="{esc(item["url"])}" target="_blank" rel="{rel}" '
         f'aria-label="{esc(item["title"])} {esc(link_label(item))} (새 창)">{esc(link_label(item))} '
         '<span class="arrow" aria-hidden="true">↗</span></a>'
@@ -355,8 +460,8 @@ def jsonld_index(cfg: dict, items: list, base: str, as_of: date) -> str:
             prop("분류", it["category"]),
             prop("핵심 혜택", it["summary"]),
         ]
-        if it.get("channel"):
-            props.append(prop("채널", it["channel"]))
+        if channel_label(it):
+            props.append(prop("채널", channel_label(it)))
         if it.get("deadline"):
             props.append(prop("마감일", it["deadline"]))
         elif it.get("statusLabel"):
@@ -584,7 +689,7 @@ def llms_txt(cfg: dict, items: list, base: str, as_of: date) -> str:
         dl = f"{it['deadline']} ({d['label']})" if it.get("deadline") else (it.get("statusLabel") or "상시")
         r = ratio_info(it.get("competition"))
         L.append(
-            f"| {idx} | {dl} | {it['category']} | {it['region']} | {it['title']} | {it['summary']} | {it.get('channel', '')} | {r['text'] if r else '-'} | {it['url']} | {base}/#item-{it['id']} |"
+            f"| {idx} | {dl} | {it['category']} | {it['region']} | {it['title']} | {it['summary']} | {channel_label(it)} | {r['text'] if r else '-'} | {it['url']} | {base}/#item-{it['id']} |"
         )
     L.append("")
     L.append("## 사이트 구조")

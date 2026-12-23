@@ -97,6 +97,98 @@
     var cls = r < 1 ? "low" : r < 5 ? "mid" : "high";
     return { text: txt + ":1", sub: comp.applicants + "/" + comp.capacity + "명", cls: cls };
   }
+  var CHANNEL_WORDS = ["인스타그램", "인스타", "릴스", "스토리", "하이라이트", "블로그", "유튜브", "맘카페", "클립", "방문형", "배송형", "뷰티테스터", "올리브영"];
+  var STRIP_WORDS = ["후기", "체험단", "모집", "신청", "온라인"];
+  var DATE_LIKE_RE = /\d{1,2}[./]\d{1,2}|\d+월|\d+년/;
+  var RECRUIT_RE = /(?:모집\s*\d+\s*명|모집\s*기간\s*\d|수집\s*시점\s*표기)/;
+  var KEEP_HINT = ["발표", "당첨", "리뷰 기간", "입주", "금리", "한도", "요금", "접수", "대상", "연령", "운영", "시간", "혜택", "할인", "가격", "제공", "개월", "기간"];
+  var SEG_SPLIT_RE = /\s+·\s+|\s+\/\s+/;
+
+  function normText(value) {
+    return String(value == null ? "" : value).toLowerCase().replace(/[^0-9a-z가-힣]+/g, "");
+  }
+  function bigrams(text) {
+    if (text.length < 2) return text ? [text] : [];
+    var out = [];
+    for (var i = 0; i < text.length - 1; i++) out.push(text.slice(i, i + 2));
+    return out;
+  }
+  function countMap(list) {
+    var map = {};
+    for (var i = 0; i < list.length; i++) map[list[i]] = (map[list[i]] || 0) + 1;
+    return map;
+  }
+  function dice(a, b) {
+    var A = countMap(bigrams(a)), B = countMap(bigrams(b));
+    var ta = 0, tb = 0, inter = 0, k;
+    for (k in A) ta += A[k];
+    for (k in B) tb += B[k];
+    for (k in A) if (B[k]) inter += Math.min(A[k], B[k]);
+    if (!ta || !tb) return 0;
+    return 2 * inter / (ta + tb);
+  }
+  function coverage(part, whole) {
+    var P = countMap(bigrams(part)), W = countMap(bigrams(whole));
+    var tp = 0, inter = 0, k;
+    for (k in P) tp += P[k];
+    for (k in P) if (W[k]) inter += Math.min(P[k], W[k]);
+    if (!tp) return 0;
+    return inter / tp;
+  }
+  function channelLabel(item) {
+    var ch = String(item.channel || "").trim();
+    if (item.category === "체험단" || item.category === "아이랑 나들이") {
+      ch = ch.replace("올리브영 뷰티테스터", "뷰티테스터").replace(/인스타그램/g, "인스타");
+      ch = ch.replace(/인스타 릴스/g, "릴스").replace(/\s*·\s*/g, "·");
+      if (!ch || /캠페인$/.test(ch) || ch === String(item.provider || "").trim() || ch === String(item.sourceName || "").trim()) {
+        var rd = item.regionDetail || "";
+        ch = (rd.indexOf("온라인") !== -1 || rd.indexOf("배송") !== -1) ? "배송형" : "방문형";
+      }
+    }
+    return ch;
+  }
+  function cardHighlights(item) {
+    var highlights = item.highlights || [];
+    if (item.category !== "체험단" && item.category !== "아이랑 나들이") return highlights.slice();
+    var chn = normText(channelLabel(item));
+    var condn = normText(item.condition);
+    var noten = normText(item.note);
+    var regn = normText(item.region);
+    var rdn = normText(item.regionDetail);
+    var out = [];
+    highlights.forEach(function (h) {
+      var s = String(h || "").trim();
+      if (!s || RECRUIT_RE.test(s)) return;
+      var kept = [];
+      s.split(SEG_SPLIT_RE).forEach(function (rawSeg) {
+        var seg = rawSeg.trim();
+        if (!seg) return;
+        var n = normText(seg);
+        if (!n || RECRUIT_RE.test(seg)) return;
+        if (noten && (noten.indexOf(n) === 0 || n.indexOf(noten) === 0 || dice(n, noten) >= 0.5)) return;
+        if (condn && (condn.indexOf(n) !== -1 || n.indexOf(condn) !== -1 || dice(n, condn) >= 0.5 || coverage(condn, n) >= 0.6)) return;
+        if (CHANNEL_WORDS.some(function (w) { return seg.indexOf(w) !== -1; }) && !DATE_LIKE_RE.test(seg) && !KEEP_HINT.some(function (k) { return seg.indexOf(k) !== -1; })) {
+          var residual = n;
+          [chn].concat(CHANNEL_WORDS.map(normText), STRIP_WORDS.map(normText)).forEach(function (w) {
+            if (w) residual = residual.split(w).join("");
+          });
+          if (residual.length <= 6) return;
+        }
+        if (regn && n.indexOf(regn) !== -1) {
+          var res = n.split(regn).join("");
+          if (rdn && (rdn.indexOf(res) !== -1 || res.indexOf(rdn) !== -1 || dice(res, rdn) >= 0.6)) return;
+          if (res === "" || res === chn || res === condn || res === "위치") return;
+        }
+        if (rdn && rdn.length >= 3 && (rdn.indexOf(n) !== -1 || n.indexOf(rdn) !== -1) && !DATE_LIKE_RE.test(seg)) return;
+        kept.push(seg);
+      });
+      if (kept.length) {
+        var joined = kept.join(" · ");
+        if (out.indexOf(joined) === -1) out.push(joined);
+      }
+    });
+    return out;
+  }
   function itemById(id) {
     for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].id === id) return ITEMS[i];
     return null;
@@ -192,29 +284,35 @@
     if (state.category !== "전체") pills.push('<span class="pill">분류 · ' + esc(state.category) + "</span>");
     if (state.region !== "전국") pills.push('<span class="pill">지역 · ' + esc(state.region) + (state.includeNational ? " + 전국" : "") + "</span>");
     if (state.q.trim()) pills.push('<span class="pill">검색 · "' + esc(state.q.trim()) + '"</span>');
-    pills.push('<span class="pill">' + (state.sort === "latest" ? "최신순" : "마감임박순") + "</span>");
     el.innerHTML = pills.join("");
+    var foot = el.closest ? el.closest(".filter-foot") : null;
+    if (foot) foot.hidden = pills.length === 0;
     var resetBtn = $("#reset-filters");
-    if (resetBtn) resetBtn.hidden = pills.length <= 1;
+    if (resetBtn) resetBtn.hidden = pills.length === 0;
   }
 
   /* ---------- rendering: cards ---------- */
   function pointsHtml(item) {
-    if (!item.highlights || !item.highlights.length) return "";
-    return '<ul class="card-points">' + item.highlights.map(function (h) { return "<li>" + esc(h) + "</li>"; }).join("") + "</ul>";
+    var list = cardHighlights(item);
+    if (!list.length) return "";
+    return '<ul class="card-points">' + list.map(function (h) { return "<li>" + esc(h) + "</li>"; }).join("") + "</ul>";
   }
 
   function factsHtml(item) {
     var d = ddayInfo(item);
     var r = ratioInfo(item.competition);
     var deadlineCell = item.deadline
-      ? '<time datetime="' + esc(item.deadline) + '">' + esc(deadlineLabel(item.deadline)) + "</time>" + (item.deadlineNote ? "<small>" + esc(item.deadlineNote) + "</small>" : "")
-      : esc(item.statusLabel || "상시");
+      ? '<time datetime="' + esc(item.deadline) + '">' + esc(deadlineLabel(item.deadline)) + "</time>" + (item.deadlineNote ? '<small title="' + esc(item.deadlineNote) + '">' + esc(item.deadlineNote) + "</small>" : "")
+      : '<span class="fact-main">' + esc(item.statusLabel || "상시") + "</span>";
     var ratioCell = r
       ? '<strong class="ratio ' + r.cls + '">' + esc(r.text) + "</strong><small>" + esc(r.sub) + "</small>"
-      : "—";
+      : '<span class="fact-main">—</span>';
+    var ch = channelLabel(item);
+    var cond = item.condition || "";
+    var condHtml = cond ? '<small title="' + esc(cond) + '">' + esc(cond) + "</small>" : "";
+    var chTitle = ch + (cond ? " · " + cond : "");
     return '<dl class="card-facts">' +
-      "<div><dt>채널</dt><dd>" + esc(item.channel || "—") + (item.condition ? "<small>" + esc(item.condition) + "</small>" : "") + "</dd></div>" +
+      '<div><dt>채널</dt><dd title="' + esc(chTitle) + '"><span class="fact-main">' + esc(ch || "—") + "</span>" + condHtml + "</dd></div>" +
       "<div><dt>경쟁률</dt><dd>" + ratioCell + "</dd></div>" +
       "<div><dt>마감</dt><dd>" + deadlineCell + "</dd></div>" +
       "</dl>";
@@ -251,17 +349,17 @@
         extraTags +
         '<span class="dday ' + d.cls + '">' + esc(d.label) + "</span>" +
       "</div>" +
-      '<div><p class="card-provider">' + esc(item.provider) + "</p>" +
+      '<div class="card-head"><p class="card-provider">' + esc(item.provider) + "</p>" +
       '<h3 class="card-title">' + esc(item.title) + "</h3></div>" +
       '<p class="card-summary">' + esc(item.summary) + "</p>" +
       pointsHtml(item) +
       (item.category === "예약 오픈" ? bookingFactsHtml(item) : factsHtml(item)) +
-      (item.regionDetail ? '<p class="card-source">위치 · ' + esc(item.regionDetail) + "</p>" : "") +
+      (item.regionDetail ? '<p class="card-loc" title="' + esc(item.regionDetail) + '"><span>' + esc(item.regionDetail) + "</span></p>" : "") +
       also +
-      (item.note ? '<p class="card-note">' + esc(item.note) + "</p>" : "") +
+      (item.note ? '<p class="card-note" title="' + esc(item.note) + '"><span class="note-label">안내</span><span class="note-text">' + esc(item.note) + "</span></p>" : "") +
       (item.disclosure ? '<p class="card-disclosure">' + esc(item.disclosure) + "</p>" : "") +
       '<div class="card-foot">' +
-        '<span class="card-source">' + esc(item.sourceName || "") + "</span>" +
+        '<span class="card-source card-from" title="' + esc(item.sourceName || "") + '">' + esc(item.sourceName || "") + "</span>" +
         '<a class="btn-origin' + (item.linkType === "affiliate" ? " affiliate" : "") + '" href="' + esc(item.url) + '" target="_blank" rel="' + rel + '" aria-label="' + esc(item.title) + " " + esc(linkLabel(item)) + ' (새 창)">' + esc(linkLabel(item)) + ' <span class="arrow" aria-hidden="true">↗</span></a>' +
       "</div>" +
       "</article>";
@@ -280,7 +378,8 @@
           '<span class="t-sub"><b>요금</b> ' + esc(item.fee || "-") + "</span>";
       }
       var metaBits = [];
-      if (item.channel) metaBits.push(esc(item.channel));
+      var chLabel = channelLabel(item);
+      if (chLabel) metaBits.push(esc(chLabel));
       if (item.condition) metaBits.push(esc(item.condition));
       var rel = "noopener noreferrer nofollow" + (item.linkType === "affiliate" ? " sponsored" : "");
       return '<tr class="' + (d.ended ? "is-ended" : "") + '" id="row-' + esc(item.id) + '">' +

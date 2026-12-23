@@ -1,15 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="모아노트">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#173a63"/>
-      <stop offset="1" stop-color="#0b1d33"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
-  <rect x="17" y="11" width="30" height="42" rx="7" fill="#ffffff"/>
-  <path d="M17 18a7 7 0 0 1 7-7h3.4v42H24a7 7 0 0 1-7-7V18z" fill="#4FE3C8"/>
-  <circle cx="35" cy="24.5" r="2.6" fill="#0E2440"/>
-  <circle cx="41.5" cy="24.5" r="2.6" fill="#0E2440"/>
-  <rect x="31.5" y="31.5" width="11" height="3" rx="1.5" fill="#0E2440" opacity=".55"/>
-  <rect x="31.5" y="37.5" width="7" height="3" rx="1.5" fill="#0E2440" opacity=".35"/>
+  <rect width="64" height="64" rx="16" fill="#2D6A4F"/>
+  <path d="M32 50V30" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M32 31c0-11 7.5-17.5 18.5-17.5C50.5 24.5 43 31 32 31Z" fill="#fff"/>
+  <path d="M32 39c0-7.8-5.6-13-14.5-13 0 7.8 5.4 13 14.5 13Z" fill="#fff" fill-opacity=".82"/>
 </svg>

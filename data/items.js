@@ -17,7 +17,7 @@ window.MOA_ITEMS = {
         "인스타그램 릴스 30초 이상 · 자막 필수",
         "발표 12.28 · 리뷰 12.29~2027.01.07"
       ],
-      "channel": "인스타그램 릴스",
+      "channel": "릴스",
       "condition": "30초 이상·자막 필수",
       "deadline": "2026-12-27",
       "applyStart": "2026-12-21",
@@ -46,7 +46,7 @@ window.MOA_ITEMS = {
         "인스타그램 릴스 30~50초 · 제품 타서 마시는 장면 필수",
         "발표 12.28 · 리뷰 12.29~2027.01.12"
       ],
-      "channel": "인스타그램 릴스",
+      "channel": "릴스",
       "condition": "30~50초·제품 타서 마시는 장면 필수",
       "deadline": "2026-12-27",
       "applyStart": "2026-12-21",
@@ -76,7 +76,7 @@ window.MOA_ITEMS = {
         "동물·곤충·공룡을 좋아하는 아이를 둔 육아맘·대디 대상",
         "팔로우 + 프로필 링크 지원서 + 게시물 '참여 완료' 댓글"
       ],
-      "channel": "인스타그램·블로그·맘카페",
+      "channel": "인스타·블로그·맘카페",
       "condition": "팔로우 + 지원서 + 댓글",
       "deadline": "2026-12-23",
       "competition": null,
@@ -105,7 +105,7 @@ window.MOA_ITEMS = {
         "블로그 후기 · 방문형",
         "인천 검단구 왕길동 (검단사거리역 인근)"
       ],
-      "channel": "블로그",
+      "channel": "블로그·방문형",
       "deadline": "2026-12-25",
       "competition": {
         "capacity": 20,
@@ -131,7 +131,7 @@ window.MOA_ITEMS = {
         "블로그 후기 · 방문형",
         "인천 검단구 당하동"
       ],
-      "channel": "블로그",
+      "channel": "블로그·방문형",
       "deadline": "2026-12-24",
       "competition": {
         "capacity": 20,
@@ -156,7 +156,7 @@ window.MOA_ITEMS = {
         "블로그 후기",
         "레뷰 로그인 후 신청"
       ],
-      "channel": "블로그",
+      "channel": "블로그·배송형",
       "deadline": "2026-12-23",
       "applyStart": "2026-12-21",
       "competition": {
@@ -183,7 +183,7 @@ window.MOA_ITEMS = {
         "블로그 후기 · 방문형",
         "인천 검단구 원당동 (아라역사거리)"
       ],
-      "channel": "블로그",
+      "channel": "블로그·방문형",
       "deadline": "2027-01-03",
       "competition": {
         "capacity": 3,
@@ -213,7 +213,7 @@ window.MOA_ITEMS = {
         "화~일 13:00~19:00 (월 휴무) · 2~3일 전 예약 필수",
         "발표 12.29 · 리뷰 12.30~2027.01.13"
       ],
-      "channel": "인스타그램 릴스",
+      "channel": "릴스·방문형",
       "condition": "30~50초 릴스 · 2~3일 전 예약",
       "deadline": "2026-12-28",
       "applyStart": "2026-12-18",
@@ -251,7 +251,7 @@ window.MOA_ITEMS = {
         "블로그 후기 · 화요일 휴무 · 100% 예약제",
         "보정본 1컷 + 5×7 액자 (같은 곳 디너의여왕 회차 안내 기준)"
       ],
-      "channel": "블로그",
+      "channel": "블로그·방문형",
       "deadline": "2026-12-28",
       "competition": {
         "capacity": 20,
@@ -277,7 +277,7 @@ window.MOA_ITEMS = {
         "올리브영 뷰티테스터 후기",
         "발표 2027.01.08 · 후기 01.23~02.22"
       ],
-      "channel": "올리브영 뷰티테스터",
+      "channel": "뷰티테스터",
       "condition": "올리브영 회원 로그인 · APP PUSH 동의 시 당첨확률 UP",
       "deadline": "2026-12-31",
       "applyStart": "2026-12-16",
@@ -305,7 +305,7 @@ window.MOA_ITEMS = {
         "올리브영 뷰티테스터 후기",
         "응모 기간 2026.12.16~12.31 · 발표 2027.01.08"
       ],
-      "channel": "올리브영 뷰티테스터",
+      "channel": "뷰티테스터",
       "condition": "올리브영 회원 로그인",
       "deadline": "2026-12-31",
       "applyStart": "2026-12-16",
@@ -333,7 +333,7 @@ window.MOA_ITEMS = {
         "올리브영 뷰티테스터 후기",
         "응모 기간 2026.12.16~12.31 · 발표 2027.01.08"
       ],
-      "channel": "올리브영 뷰티테스터",
+      "channel": "뷰티테스터",
       "condition": "올리브영 회원 로그인",
       "deadline": "2026-12-31",
       "applyStart": "2026-12-16",
@@ -361,7 +361,7 @@ window.MOA_ITEMS = {
         "올리브영 뷰티테스터 후기",
         "응모 기간 2026.12.16~12.31 · 발표 2027.01.08"
       ],
-      "channel": "올리브영 뷰티테스터",
+      "channel": "뷰티테스터",
       "condition": "올리브영 회원 로그인",
       "deadline": "2026-12-31",
       "applyStart": "2026-12-16",
@@ -389,7 +389,7 @@ window.MOA_ITEMS = {
         "올리브영 뷰티테스터 후기",
         "응모 기간 2026.12.16~12.31 · 발표 2027.01.08"
       ],
-      "channel": "올리브영 뷰티테스터",
+      "channel": "뷰티테스터",
       "condition": "올리브영 회원 로그인",
       "deadline": "2026-12-31",
       "applyStart": "2026-12-16",
@@ -417,7 +417,7 @@ window.MOA_ITEMS = {
         "인스타그램 릴스 + 스토리 + 하이라이트",
         "발표 12.28 · 미션 12.29~2027.01.04"
       ],
-      "channel": "인스타그램 릴스·스토리·하이라이트",
+      "channel": "릴스·스토리·하이라이트",
       "condition": "인스타 계정이 있는 파우더룸 앱 회원만 응모",
       "deadline": "2026-12-23",
       "applyStart": "2026-12-17",
@@ -445,7 +445,8 @@ window.MOA_ITEMS = {
         "인스타그램 사진 7장 + 영상 1개",
         "가이드에 '구매평 무통장' 문구 있음 — 신청 전 확인 필요"
       ],
-      "channel": "인스타그램 (사진 7장 + 영상 1개)",
+      "channel": "인스타",
+      "condition": "사진 7장 + 영상 1개",
       "deadline": "2026-12-30",
       "competition": {
         "capacity": 5,
@@ -470,7 +471,8 @@ window.MOA_ITEMS = {
         "모집 5명 · 신청 0명 (0:1)",
         "모집 기간 2026.12.21~12.23"
       ],
-      "channel": "클라우드리뷰 캠페인",
+      "channel": "블로그·배송형",
+      "condition": "구매평 무통장 방식",
       "deadline": "2026-12-23",
       "applyStart": "2026-12-21",
       "competition": {
@@ -495,7 +497,7 @@ window.MOA_ITEMS = {
         "모집 5명 · 신청 2명 (0.4:1)",
         "방문형 · 인천 검단구"
       ],
-      "channel": "캐시노트 캠페인",
+      "channel": "방문형",
       "deadline": "2026-12-31",
       "competition": {
         "capacity": 5,
@@ -519,7 +521,7 @@ window.MOA_ITEMS = {
         "모집 20명 · 신청 8명 (0.4:1)",
         "방문형 · 인천 검단구"
       ],
-      "channel": "블로그",
+      "channel": "블로그·방문형",
       "deadline": "2026-12-31",
       "competition": {
         "capacity": 20,
@@ -544,7 +546,7 @@ window.MOA_ITEMS = {
         "인스타그램 후기 · 방문형",
         "인천 검단구"
       ],
-      "channel": "인스타그램",
+      "channel": "인스타·방문형",
       "deadline": "2026-12-24",
       "competition": {
         "capacity": 10,
@@ -568,7 +570,7 @@ window.MOA_ITEMS = {
         "모집 3명 · 신청 10명 (3.3:1)",
         "방문형 · 인천 검단구 카페"
       ],
-      "channel": "강남맛집 캠페인",
+      "channel": "방문형",
       "deadline": "2026-12-23",
       "competition": {
         "capacity": 3,
@@ -592,7 +594,7 @@ window.MOA_ITEMS = {
         "모집 10명 · 신청 29명 (2.9:1)",
         "방문형 · 인천 검단구"
       ],
-      "channel": "강남맛집 캠페인",
+      "channel": "방문형",
       "deadline": "2026-12-23",
       "competition": {
         "capacity": 10,
@@ -616,7 +618,7 @@ window.MOA_ITEMS = {
         "모집 10명 · 신청 57명 (5.7:1)",
         "배송형 체험단"
       ],
-      "channel": "리뷰플레이스",
+      "channel": "블로그·배송형",
       "deadline": "2026-12-28",
       "competition": {
         "capacity": 10,
@@ -640,7 +642,8 @@ window.MOA_ITEMS = {
         "모집 5명 · 신청 1명 (0.2:1)",
         "수집 시점 표기 D-14 (2027.01.04 마감)"
       ],
-      "channel": "후기업 캠페인",
+      "channel": "블로그·배송형",
+      "condition": "선구매 후 페이백",
       "deadline": "2027-01-04",
       "competition": {
         "capacity": 5,
