@@ -342,7 +342,7 @@ def card_html(item: dict, as_of: date, urgent_days: int) -> str:
         parts.append(f'<p class="card-disclosure">{esc(item["disclosure"])}</p>')
     parts.append(
         '<div class="card-foot">'
-        f'<span class="card-source card-from" title="{esc(item.get("sourceName") or "")}">{esc(item.get("sourceName") or "")}</span>'
+        f'<span class="card-source card-from" title="{esc(public_source(item.get("sourceName") or ""))}">{esc(public_source(item.get("sourceName") or ""))}</span>'
         f'<a class="btn-origin{affiliate_cls}" href="{esc(item["url"])}" target="_blank" rel="{rel}" '
         f'aria-label="{esc(item["title"])} {esc(link_label(item))} (새 창)">{esc(link_label(item))} '
         '<span class="arrow" aria-hidden="true">↗</span></a>'
@@ -441,6 +441,1163 @@ def faq_html(cfg: dict, items: list) -> str:
             f"<summary>{esc(q)}</summary><p>{esc(a)}</p></details>"
         )
     return "\n".join(out)
+
+
+# ----------------------------------------------------------------------------- hub pages (전국 정리 페이지)
+# 질문별로 결론+표를 한 장에 정리한 전국 단위 허브 페이지 3종.
+#   museum-booking.html      — 박물관·과학관 예약 오픈 시간 총정리
+#   kids-weekend.html        — 전국 아이랑 가볼 만한 축제·관광지·캠핑장
+#   nationwide-benefits.html — 전국 17개 시·도 지원금·청약·정책 한눈에 보기
+# 모든 내용은 data/items.json 에서 그대로 만들어지므로 매일 아침 재빌드해도 최신 상태로 유지됩니다.
+OG_IMAGE_VERSION = "20261223-6"
+HUB_PAGES = [
+    {
+        "slug": "museum-booking",
+        "file": "museum-booking.html",
+        "nav": "박물관 예약",
+        "pill": "박물관 예약 시간표",
+        "template": "museum-booking.template.html",
+    },
+    {
+        "slug": "kids-weekend",
+        "file": "kids-weekend.html",
+        "nav": "아이랑 나들이",
+        "pill": "전국 아이랑 나들이",
+        "template": "kids-weekend.template.html",
+    },
+    {
+        "slug": "nationwide-benefits",
+        "file": "nationwide-benefits.html",
+        "nav": "지원금 모음",
+        "pill": "전국 지원금 모음",
+        "template": "nationwide-benefits.template.html",
+    },
+]
+PROVINCES = ["서울", "부산", "대구", "인천", "광주", "대전", "울산", "세종", "경기", "강원", "충북", "충남", "전북", "전남", "경북", "경남", "제주"]
+REGION_SLUG = {
+    "전국": "all", "서울": "seoul", "부산": "busan", "대구": "daegu", "인천": "incheon",
+    "광주": "gwangju", "대전": "daejeon", "울산": "ulsan", "세종": "sejong", "경기": "gyeonggi",
+    "강원": "gangwon", "충북": "chungbuk", "충남": "chungnam", "전북": "jeonbuk", "전남": "jeonnam",
+    "경북": "gyeongbuk", "경남": "gyeongnam", "제주": "jeju",
+}
+KIDS_KIND = {
+    "fest": ("겨울 축제·행사", "k-fest"),
+    "tour": ("관광지·체험", "k-tour"),
+    "camp": ("가족 캠핑장", "k-camp"),
+    "exp": ("체험단", "k-exp"),
+}
+KIDS_KIND_SHORT = {"fest": "축제", "tour": "관광지·체험", "camp": "캠핑장", "exp": "체험단"}
+CAMP_TYPES = ("일반야영장", "자동차야영장", "카라반", "글램핑")
+_DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
+
+
+def md_label(s: str) -> str:
+    d = parse_ymd(s)
+    return f"{d.month:02d}.{d.day:02d}({WEEKDAYS[d.weekday()]})"
+
+
+def public_source(name: str) -> str:
+    """화면에 보여 줄 출처 이름에서 API 식별자(gov24, KorService2 같은 괄호 표기)를 덜어낸다."""
+    return re.sub(r"\s*\([A-Za-z0-9]+\)\s*$", "", (name or "").strip()).strip()
+
+
+def booking_display_name(item: dict) -> str:
+    return re.sub(r"\s*\([^()]*\)\s*$", "", item.get("title", "")).strip()
+
+
+def faq_details_html(faqs: list) -> str:
+    out = []
+    for i, (q, a) in enumerate(faqs, 1):
+        out.append(
+            f'      <details class="faq-item"{" open" if i == 1 else ""}>'
+            f"<summary>{esc(q)}</summary><p>{esc(a)}</p></details>"
+        )
+    return "\n".join(out)
+
+
+def _link_label(item: dict) -> str:
+    if item.get("linkType") == "affiliate":
+        return "상품 보기"
+    if item.get("linkType") == "official":
+        return "공식 페이지"
+    return "원문 보기"
+
+
+def _origin_btn(item: dict, label: str | None = None) -> str:
+    lbl = label or _link_label(item)
+    rel = "noopener noreferrer nofollow" + (" sponsored" if item.get("linkType") == "affiliate" else "")
+    return (
+        f'<a class="btn-origin" href="{esc(item["url"])}" target="_blank" rel="{rel}">'
+        f'{esc(lbl)} <span class="arrow" aria-hidden="true">↗</span></a>'
+    )
+
+
+def _also_links(item: dict) -> str:
+    also = item.get("alsoSee") or []
+    if not also:
+        return ""
+    links = " · ".join(
+        f'<a href="{esc(a["url"])}" target="_blank" rel="noopener noreferrer nofollow">{esc(a["name"])} ↗</a>'
+        for a in also
+    )
+    return f'<p class="hub-card-also">참고: {links}</p>'
+
+
+# ----------------------------------------------------------------------------- 공용 머리글·꼬리글
+BRAND_SVG = (
+    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">'
+    '<path d="M12 21v-7.2" stroke="#fff" stroke-width="2" stroke-linecap="round"/>'
+    '<path d="M12 14.2c0-4.1 2.8-6.6 7-6.6 0 4.1-2.8 6.6-7 6.6Z" fill="#fff"/>'
+    '<path d="M12 16.6c0-2.9-2.1-4.9-5.4-4.9 0 2.9 2 4.9 5.4 4.9Z" fill="#fff" fill-opacity=".8"/></svg>'
+)
+THEME_SVG = (
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+    'stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+)
+
+
+def hub_header_html(cfg: dict, active_slug: str) -> str:
+    site = esc(cfg["siteName"])
+    tagline = esc(cfg.get("tagline", ""))
+    links = ['<a href="index.html">홈</a>']
+    for h in HUB_PAGES:
+        cur = ' aria-current="page"' if h["slug"] == active_slug else ""
+        links.append(f'<a href="{h["file"]}"{cur}>{esc(h["nav"])}</a>')
+    nav = "".join(links)
+    return f'''<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="{site} 홈">
+      <span class="brand-mark" aria-hidden="true">
+        {BRAND_SVG}
+      </span>
+      <span class="brand-text">
+        <strong>{site}</strong>
+        <small>{tagline}</small>
+      </span>
+    </a>
+    <div class="header-right">
+      <nav class="header-nav hub-nav" aria-label="주요 메뉴">
+        {nav}
+      </nav>
+      <button type="button" class="icon-btn theme-toggle" aria-label="다크 모드로 보기">{THEME_SVG}</button>
+    </div>
+  </div>
+</header>'''
+
+
+def hub_footer_html(cfg: dict, base: str) -> str:
+    site = esc(cfg["siteName"])
+    year = parse_ymd(cfg["asOfDate"]).year
+    email = esc(cfg.get("contactEmail", ""))
+    subject = quote(f"[{cfg['siteName']}] 제보·문의")
+    hub_links = "\n".join(f'        <li><a href="{h["file"]}">{esc(h["pill"])}</a></li>' for h in HUB_PAGES)
+    return f'''<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="index.html" aria-label="{site} 홈">
+        <span class="brand-mark" aria-hidden="true">
+          {BRAND_SVG}
+        </span>
+        <span class="brand-text"><strong>{site}</strong></span>
+      </a>
+      <p>전국 체험단·예약 오픈·지원금·청약·핫딜·아이랑 나들이 공고를 요약해 모아 두는 곳입니다. 공고의 원문은 각 플랫폼·기관에 있고, {site}는 핵심 요약과 원문 링크만 제공합니다. 중간 모음 사이트가 아닌 원본 공고·공식 기관 페이지만 연결합니다.</p>
+    </div>
+    <nav class="footer-col" aria-label="사이트 안내">
+      <h2>사이트</h2>
+      <ul>
+        <li><a href="index.html">전체 공고</a></li>
+{hub_links}
+        <li><a href="about.html">서비스 소개</a></li>
+        <li><a href="terms.html">이용약관</a></li>
+        <li><a href="privacy.html">개인정보처리방침</a></li>
+        <li><a href="safety.html">사칭 피싱 주의</a></li>
+        <li><button type="button" class="linklike" data-open-contact>제보·문의</button></li>
+      </ul>
+    </nav>
+    <div class="footer-col footer-note">
+      <h2>면책 · 출처 안내</h2>
+      <p>각 공고의 원문은 해당 플랫폼에 있으며, 본 사이트는 요약 정보와 원문 링크만 제공합니다. 공고 내용·마감일·경쟁률은 바뀔 수 있으니 신청 전에 원문을 꼭 확인하세요.</p>
+      <p style="margin-top:8px">핫딜 카테고리의 일부 링크는 <strong>쿠팡 파트너스 활동</strong>의 일환으로, 구매 시 이에 따른 일정액의 수수료를 제공받습니다. 가격은 수시로 변동됩니다.</p>
+    </div>
+  </div>
+  <div class="container">
+    <p class="footer-safety">
+      <strong>체험단 사칭 피싱 주의</strong>
+      <span>신청하지 않은 체험단 선정 문자, 배송비·보증금·수수료 선입금, 카드·신분증·인증번호 요구는 사칭일 수 있어요. {site}는 선정 안내나 입금 요청을 보내지 않습니다. <a href="safety.html">확인 방법 보기 →</a></span>
+    </p>
+  </div>
+  <div class="container footer-bottom">
+    <span>© {year} {site}. 공고 요약·원문 링크 모음.</span>
+    <nav aria-label="푸터 링크">
+      <a href="about.html">서비스 소개</a>
+      <a href="terms.html">이용약관</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="safety.html">사칭 피싱 주의</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="modal" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-title" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-card">
+    <button type="button" class="modal-close" data-close-modal aria-label="닫기">×</button>
+    <h2 id="contact-title">제보 · 문의</h2>
+    <p>{esc(cfg.get("contactGuide", ""))}</p>
+    <div class="modal-mail">
+      <span>{email}</span>
+      <button type="button" class="btn" data-copy-email="{email}">이메일 복사</button>
+    </div>
+    <div class="modal-actions">
+      <a class="btn primary" href="mailto:{email}?subject={subject}">메일 보내기</a>
+      <a class="btn" href="about.html#contact">소개·문의 페이지</a>
+    </div>
+    <p class="modal-tip">제보 예시: 공고 링크 · 지역 · 마감일 · 핵심 혜택 · (있으면) 경쟁률</p>
+  </div>
+</div>'''
+
+
+def hub_related_html(cfg: dict, active_slug: str) -> str:
+    pills = []
+    for h in HUB_PAGES:
+        if h["slug"] == active_slug:
+            continue
+        pills.append(
+            f'<a class="hub-pill" href="{h["file"]}"><span class="hub-pill-dot" aria-hidden="true"></span>'
+            f'{esc(h["pill"])}<span class="hub-pill-arrow" aria-hidden="true">→</span></a>'
+        )
+    return '<span class="related-label">다른 전국 정리 페이지</span>' + "".join(pills)
+
+
+def jsonld_hub(cfg: dict, base: str, slug: str, title: str, description: str, as_of_str: str,
+               crumb: str, faqs: list, item_list: dict) -> str:
+    site = cfg["siteName"]
+    url = f"{base}/{slug}"
+    org_id = f"{base}/#organization"
+    site_id = f"{base}/#website"
+    graph = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "Organization", "@id": org_id, "name": site, "url": f"{base}/",
+             "logo": {"@type": "ImageObject", "url": f"{base}/assets/og-cover.png"}},
+            {"@type": "WebSite", "@id": site_id, "url": f"{base}/", "name": site,
+             "alternateName": cfg.get("siteNameEn", site), "inLanguage": "ko-KR", "publisher": {"@id": org_id}},
+            {"@type": "WebPage", "@id": f"{url}#webpage", "url": url, "name": title, "description": description,
+             "inLanguage": "ko-KR", "datePublished": as_of_str, "dateModified": as_of_str,
+             "isPartOf": {"@id": site_id}, "breadcrumb": {"@id": f"{url}#breadcrumb"},
+             "primaryImageOfPage": {"@type": "ImageObject", "url": f"{base}/assets/og-cover.png?v={OG_IMAGE_VERSION}"},
+             "mainEntity": [{"@id": f"{url}#faq"}, {"@id": f"{url}#itemlist"}]},
+            {"@type": "BreadcrumbList", "@id": f"{url}#breadcrumb", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": f"{site} 홈", "item": f"{base}/"},
+                {"@type": "ListItem", "position": 2, "name": crumb, "item": url},
+            ]},
+            {"@type": "FAQPage", "@id": f"{url}#faq", "mainEntity": [
+                {"@type": "Question", "name": q,
+                 "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs
+            ]},
+            item_list,
+        ],
+    }
+    return json.dumps(graph, ensure_ascii=False, separators=(",", ":"))
+
+
+# ============================================================================= 1. 박물관·과학관 예약 오픈
+def museum_items(items: list) -> list:
+    return [i for i in items if i["category"] == "예약 오픈"]
+
+
+def _booking_sentence(item: dict) -> str:
+    r = (item.get("open_rule") or "").strip()
+    if not r:
+        return "예약 오픈 시간은 공식 페이지에서 확인해 주세요."
+    if r.endswith(("부터", "까지")):
+        return f"예약은 {r} 가능해요."
+    return f"예약은 {r}에 열려요."
+
+
+def museum_faq(cfg: dict, items: list) -> list[tuple[str, str]]:
+    as_of = cfg["asOfDate"]
+    b = museum_items(items)
+    if not b:
+        return [("박물관·과학관 예약은 언제 열려요?",
+                 "현재 등록된 예약 오픈 항목이 없어요. 전체 공고 목록에서 최신 공고를 확인해 주세요.")]
+
+    def find(key: str):
+        return next((i for i in b if key in i.get("title", "")), None)
+
+    faqs: list[tuple[str, str]] = []
+    one = " · ".join(f"{booking_display_name(i)} {i.get('open_rule', '')}".strip() for i in b)
+    faqs.append((
+        "전국 박물관·과학관 예약은 언제 열려요?",
+        f"{as_of} 기준 각 기관 공식 누리집에서 확인한 예약 오픈 시간은 이렇습니다. {one}. "
+        "기관마다 오픈 시각과 운영 회차가 다르니, 위 표에서 기관을 찾은 뒤 공식 예약 페이지에서 예약하세요.",
+    ))
+    nmk = find("국립중앙박물관")
+    if nmk:
+        faqs.append((
+            "국립중앙박물관 어린이박물관 예약 몇 시에 열려요?",
+            f"{_booking_sentence(nmk)} {nmk.get('open_rule_detail', '')} 권장 연령은 {nmk.get('age_group', '')}. "
+            f"요금은 {nmk.get('fee', '')}.",
+        ))
+    ncsc = find("국립어린이과학관")
+    if ncsc:
+        faqs.append((
+            "국립어린이과학관은 며칠 전부터 예약할 수 있나요?",
+            f"{_booking_sentence(ncsc)} {ncsc.get('open_rule_detail', '')} 권장 연령은 {ncsc.get('age_group', '')}. "
+            f"요금은 {ncsc.get('fee', '')}.",
+        ))
+    gw = find("국립과천과학관")
+    if gw:
+        faqs.append((
+            "국립과천과학관 유아체험관은 몇 시에 열려요?",
+            f"{_booking_sentence(gw)} {gw.get('open_rule_detail', '')} 권장 연령은 {gw.get('age_group', '')}. "
+            f"요금은 {gw.get('fee', '')}.",
+        ))
+    ic = find("인천어린이과학관")
+    if ic:
+        faqs.append((
+            "인천어린이과학관 예약은 며칠 전부터 열려요?",
+            f"{_booking_sentence(ic)} {ic.get('open_rule_detail', '')} 권장 연령은 {ic.get('age_group', '')}. "
+            f"요금은 {ic.get('fee', '')}.",
+        ))
+    gj = find("국립광주과학관")
+    if gj:
+        faqs.append((
+            "국립광주과학관 어린이과학관은 언제 예약할 수 있어요?",
+            f"{_booking_sentence(gj)} {gj.get('open_rule_detail', '')} 권장 연령은 {gj.get('age_group', '')}. "
+            f"요금은 {gj.get('fee', '')}.",
+        ))
+    faqs.append((
+        "취소표는 언제 풀리나요?",
+        "각 기관 공식 안내에는 취소표가 풀리는 시각이 정해져 있지 않아요. "
+        "취소표는 예약 페이지에 빈자리가 생길 때 수시로 돌아오니, 가고 싶은 날짜가 있다면 기관 예약 페이지를 자주 확인하거나 "
+        "기관에 직접 문의하는 게 가장 정확해요.",
+    ))
+    age_line = " · ".join(f"{booking_display_name(i)}: {i.get('age_group', '')}" for i in b)
+    faqs.append((
+        "아이 나이에 맞는 곳은 어디인가요?",
+        f"기관마다 권장 연령이 달라요. {age_line}. 위 표의 '권장 연령'에서 가려는 기관의 대상을 확인하세요.",
+    ))
+    faqs.append((
+        "예약 오픈 시간은 바뀔 수 있나요?",
+        f"네. 이 페이지는 {as_of} 기준으로 각 기관 공식 누리집에 안내된 내용을 정리했어요. "
+        "휴관일·운영 회차·예약 오픈 시각은 기관 공지로 바뀔 수 있으니 방문 전에 공식 예약 페이지에서 한 번 더 확인해 주세요.",
+    ))
+    return faqs
+
+
+def museum_table_html(cfg: dict, items: list) -> str:
+    b = museum_items(items)
+    rows = []
+    for i in b:
+        name = booking_display_name(i)
+        off = i.get("official_url") or i["url"]
+        label = i.get("official_url_label") or "공식 예약 페이지"
+        rows.append(
+            "        <tr>\n"
+            f'          <th scope="row"><a class="t-title" href="#inst-{esc(i["id"])}">{esc(name)}</a>'
+            f'<small>{esc(public_source(i.get("provider", "")))}</small></th>\n'
+            f'          <td data-label="지역" class="col-region">{esc(i["region"])}<small>{esc(i.get("regionDetail") or "")}</small></td>\n'
+            f'          <td data-label="예약 오픈 시간" class="t-rule">{esc(i.get("open_rule") or "공식 페이지 확인")}</td>\n'
+            f'          <td data-label="권장 연령">{esc(i.get("age_group") or "공식 안내 참고")}</td>\n'
+            f'          <td data-label="요금">{esc(i.get("fee") or "공식 안내 참고")}</td>\n'
+            f'          <td data-label="공식 예약" class="col-link"><a class="btn-origin" href="{esc(off)}" target="_blank" '
+            f'rel="noopener noreferrer nofollow">{esc(label)} <span class="arrow" aria-hidden="true">↗</span></a></td>\n'
+            "        </tr>"
+        )
+    head = (
+        '<div class="hub-table-wrap">\n'
+        '      <table class="hub-table">\n'
+        f'        <caption>전국 국공립 박물관·과학관 {len(b)}곳 예약 오픈 시간 ({esc(cfg["asOfDate"])} 기준 · 각 기관 공식 누리집 확인)</caption>\n'
+        "        <thead>\n"
+        '          <tr><th scope="col">기관명</th><th scope="col">지역</th><th scope="col">예약 오픈 시간</th>'
+        '<th scope="col">권장 연령</th><th scope="col">요금</th><th scope="col">공식 예약</th></tr>\n'
+        "        </thead>\n"
+        "        <tbody>\n"
+    )
+    return head + "\n".join(rows) + "\n        </tbody>\n      </table>\n    </div>"
+
+
+def museum_detail_html(items: list) -> str:
+    out = []
+    for i in museum_items(items):
+        name = booking_display_name(i)
+        off = i.get("official_url") or i["url"]
+        label = i.get("official_url_label") or "공식 예약 페이지"
+        also = " · ".join(
+            f'<a href="{esc(a["url"])}" target="_blank" rel="noopener noreferrer nofollow">{esc(a["name"])} ↗</a>'
+            for a in (i.get("alsoSee") or [])
+        )
+        hs = "".join(f"<li>{esc(h)}</li>" for h in (i.get("highlights") or []))
+        loc = esc(i["region"]) + (f" · {esc(i['regionDetail'])}" if i.get("regionDetail") else "")
+        detail = f'<small>{esc(i["open_rule_detail"])}</small>' if i.get("open_rule_detail") else ""
+        parts = [
+            f'      <article class="hub-detail" id="inst-{esc(i["id"])}">',
+            '        <div class="hub-detail-head">',
+            '          <div class="hub-card-top"><span class="badge badge-cat cat-book">예약 오픈</span></div>',
+            f'          <p class="provider">{esc(i.get("provider", ""))}</p>',
+            f'          <h3>{esc(name)}</h3>',
+            f'          <p class="loc">{loc}</p>',
+            "        </div>",
+            f'        <p class="hub-detail-summary">{esc(i["summary"])}</p>',
+        ]
+        if hs:
+            parts.append(f'        <ul class="hub-card-points">{hs}</ul>')
+        parts.append('        <dl class="booking-facts">')
+        parts.append(f'          <div><dt>예약 오픈</dt><dd class="rule">{esc(i.get("open_rule") or "공식 페이지에서 확인")}{detail}</dd></div>')
+        parts.append(f'          <div><dt>권장 연령</dt><dd>{esc(i.get("age_group") or "공식 안내 참고")}</dd></div>')
+        parts.append(f'          <div><dt>요금</dt><dd>{esc(i.get("fee") or "공식 안내 참고")}</dd></div>')
+        also_html = f"<small>{also}</small>" if also else ""
+        parts.append(
+            f'          <div><dt>공식 예약</dt><dd><a href="{esc(off)}" target="_blank" rel="noopener noreferrer nofollow">'
+            f"{esc(label)} ↗</a>{also_html}</dd></div>"
+        )
+        parts.append("        </dl>")
+        if i.get("note"):
+            parts.append(f'        <p class="hub-detail-note"><strong>안내</strong> {esc(i["note"])}</p>')
+        parts.append('        <div class="hub-detail-foot">')
+        parts.append(
+            f'          <span class="hub-card-from">{esc(public_source(i.get("sourceName") or ""))}'
+            f' · 확인일 {esc(i.get("checkedAt") or "")}</span>'
+        )
+        parts.append(
+            f'          <a class="btn-origin" href="{esc(off)}" target="_blank" rel="noopener noreferrer nofollow">'
+            f'{esc(label)} <span class="arrow" aria-hidden="true">↗</span></a>'
+        )
+        parts.append("        </div>")
+        parts.append("      </article>")
+        out.append("\n".join(parts))
+    return "\n".join(out)
+
+
+def cfg_checked_at(item: dict) -> str:
+    return item.get("checkedAt") or ""
+
+
+def museum_parts(cfg: dict, items: list, base: str, as_of: date) -> dict:
+    site = cfg["siteName"]
+    as_of_str = cfg["asOfDate"]
+    b = museum_items(items)
+    faqs = museum_faq(cfg, items)
+    one = " · ".join(f"{booking_display_name(i)} → {i.get('open_rule', '')}".strip() for i in b)
+    providers = []
+    for i in b:
+        p = public_source(i.get("provider", ""))
+        if p and p not in providers:
+            providers.append(p)
+    prov_txt = ", ".join(providers)
+    cat_query = quote("예약 오픈")
+    sources = (
+        "<strong>자료 안내</strong>\n"
+        f"<p>이 페이지는 {esc(prov_txt)}의 공식 누리집에서 {esc(as_of_str)} 기준으로 확인한 내용만 정리했어요. "
+        "예약 규칙·운영 회차·요금은 기관 공지로 바뀔 수 있으니 방문 전에 공식 예약 페이지에서 다시 확인하세요.</p>\n"
+        f'<p class="hub-sources-links"><a href="index.html?cat={cat_query}">전체 공고에서 \'예약 오픈\'만 보기 →</a> · '
+        '<a href="about.html">모아노트 수집·출처 원칙</a></p>'
+    )
+    meta_chips = (
+        f"<span>기준일 <b>{esc(as_of_str)}</b></span>"
+        f"<span>국공립 <b>{len(b)}곳</b></span>"
+        "<span>공식 누리집 확인</span>"
+        "<span>권장 연령·요금·예약 링크</span>"
+    )
+    title = f"박물관·과학관 예약 오픈 시간 총정리 (전국 {len(b)}곳) · {site}"
+    og_title = f"박물관·과학관 예약 오픈 시간 총정리 · {site}"
+    desc = (
+        f"{as_of_str} 기준 전국 국공립 박물관·과학관 {len(b)}곳의 예약 오픈 시간·권장 연령·요금·공식 예약 페이지를 "
+        "한 표로 정리했습니다. 국립중앙박물관 어린이박물관, 국립어린이과학관, 국립과천과학관 유아체험관, 인천어린이과학관, "
+        "국립광주과학관 어린이과학관 예약이 언제 열리는지 바로 확인하세요."
+    )
+    return {
+        "TITLE": esc(title),
+        "OG_TITLE": esc(og_title),
+        "META_DESCRIPTION": esc(desc),
+        "KEYWORDS": esc("박물관 예약, 과학관 예약, 국립중앙박물관 어린이박물관 예약, 국립어린이과학관 예약, 국립과천과학관 유아체험관, 인천어린이과학관 예약, 국립광주과학관 어린이과학관, 예약 오픈 시간, 사전예약"),
+        "JSONLD": jsonld_museum(cfg, items, base, as_of),
+        "HERO_CLASS": "hero-book",
+        "EYEBROW": "전국 박물관·과학관 · 예약 오픈 시간표",
+        "H1": "전국 박물관·과학관 예약 오픈 시간 총정리",
+        "LEAD": ("아이와 박물관·과학관에 가려면 언제부터 예약을 받는지가 제일 중요해요. "
+                 "국공립 박물관·과학관의 예약 오픈 시간과 권장 연령, 요금, 공식 예약 페이지를 각 기관 공식 누리집에서 확인해 한 표로 정리했어요."),
+        "ANSWER": f"{one}. 기관마다 오픈 시각과 운영 회차가 다르니, 가려는 곳의 공식 예약 페이지를 미리 확인해 두세요. ({as_of_str} 기준)",
+        "META_CHIPS": meta_chips,
+        "BOOKING_TABLE": museum_table_html(cfg, items),
+        "BOOKING_DETAILS": museum_detail_html(items),
+        "FAQ_HTML": faq_details_html(faqs),
+        "SOURCES": sources,
+    }
+
+
+def jsonld_museum(cfg: dict, items: list, base: str, as_of: date) -> str:
+    b = museum_items(items)
+    page_url = f"{base}/museum-booking"
+    els = []
+    for pos, i in enumerate(b, 1):
+        name = booking_display_name(i)
+        off = i.get("official_url") or i["url"]
+        props = [
+            prop("지역", i["region"] + (f" · {i['regionDetail']}" if i.get("regionDetail") else "")),
+            prop("예약 오픈 시간", i.get("open_rule") or ""),
+            prop("권장 연령", i.get("age_group") or ""),
+            prop("요금", i.get("fee") or ""),
+        ]
+        thing = {"@type": "Thing", "name": name, "description": i["summary"], "url": off, "additionalProperty": props}
+        els.append({"@type": "ListItem", "position": pos, "url": off, "name": name, "item": thing})
+    item_list = {
+        "@type": "ItemList", "@id": f"{page_url}#itemlist",
+        "name": f"전국 국공립 박물관·과학관 예약 오픈 시간 ({cfg['asOfDate']} 기준)",
+        "description": "각 기관 공식 누리집에서 확인한 예약 오픈 시간·권장 연령·요금·공식 예약 페이지",
+        "numberOfItems": len(b),
+        "itemListOrder": "https://schema.org/ItemListUnordered",
+        "itemListElement": els,
+    }
+    return jsonld_hub(
+        cfg, base, "museum-booking",
+        "전국 박물관·과학관 예약 오픈 시간 총정리",
+        f"{cfg['asOfDate']} 기준 국공립 박물관·과학관 {len(b)}곳의 예약 오픈 시간과 권장 연령, 요금, 공식 예약 페이지를 한 표로 정리했습니다.",
+        cfg["asOfDate"], "박물관·과학관 예약 오픈 시간 총정리", museum_faq(cfg, items), item_list,
+    )
+
+
+# ============================================================================= 2. 아이랑 나들이 (축제·관광지·캠핑장)
+def kids_items(items: list) -> list:
+    return [i for i in items if i["category"] == "아이랑 나들이"]
+
+
+def kids_kind(item: dict) -> str:
+    i = item.get("id", "")
+    if i.startswith("fest-"):
+        return "fest"
+    if i.startswith("tour-"):
+        return "tour"
+    if i.startswith("camp-"):
+        return "camp"
+    return "exp"
+
+
+def camp_type_label(ch: str) -> str:
+    parts = [p.strip() for p in (ch or "").split("·")]
+    keep = [p for p in parts if p in CAMP_TYPES]
+    return "·".join(keep) if keep else (ch or "야영장")
+
+
+def festival_period(item: dict):
+    """(start, end, 원문 기간 줄) — 공식 데이터의 '기간: YYYY-MM-DD ~ YYYY-MM-DD' 줄에서만 읽는다."""
+    for h in item.get("highlights") or []:
+        if h.strip().startswith("기간"):
+            dates = _DATE_RE.findall(h)
+            if dates:
+                return dates[0], (dates[1] if len(dates) > 1 else dates[0]), h.strip()
+    if item.get("deadline"):
+        return item["deadline"], item["deadline"], ""
+    return None
+
+
+def festival_period_text(item: dict) -> str:
+    p = festival_period(item)
+    if not p:
+        return ""
+    s, e, _ = p
+    return md_label(s) if s == e else f"{md_label(s)} ~ {md_label(e)}"
+
+
+def _highlight_value(item: dict, key: str) -> str:
+    for h in item.get("highlights") or []:
+        if h.strip().startswith(key):
+            return h.split(":", 1)[1].strip() if ":" in h else re.sub(rf"^{key}\s*", "", h).strip()
+    return ""
+
+
+def festival_place(item: dict) -> str:
+    return _highlight_value(item, "장소") or item.get("regionDetail") or ""
+
+
+def festival_fee(item: dict) -> str:
+    return _highlight_value(item, "요금") or item.get("condition") or ""
+
+
+def festival_time_note(period_line: str) -> str:
+    """'기간: 2026-12-17 ~ 2026-12-31 · 18:00~22:00' 에서 날짜 뒤 시간 부분만."""
+    if "·" in period_line:
+        tail = period_line.split("·", 1)[1].strip()
+        if tail:
+            return tail
+    return ""
+
+
+def festival_status(start: str, end: str, as_of: date) -> tuple[str, str] | None:
+    s, e = parse_ymd(start), parse_ymd(end)
+    if e < as_of:
+        return None
+    if s > as_of:
+        return f"개막 D-{(s - as_of).days}", "soon"
+    return "진행 중", "normal"
+
+
+def kids_active_festivals(items: list, as_of: date) -> list:
+    rows = []
+    for i in kids_items(items):
+        if kids_kind(i) != "fest":
+            continue
+        p = festival_period(i)
+        if not p:
+            continue
+        st = festival_status(p[0], p[1], as_of)
+        if not st:
+            continue
+        rows.append((parse_ymd(p[0]), parse_ymd(p[1]), st[0], st[1], i, p[2]))
+    rows.sort(key=lambda r: (r[0], r[1], r[4]["title"]))
+    return rows
+
+
+def kids_festival_table(cfg: dict, items: list, as_of: date) -> str:
+    rows = kids_active_festivals(items, as_of)
+    body = []
+    for start, end, status, cls, i, pline in rows:
+        dates = md_label(start.isoformat()) if start == end else f"{md_label(start.isoformat())} ~ {md_label(end.isoformat())}"
+        tnote = festival_time_note(pline)
+        small = f"<small>{esc(tnote)}</small>" if tnote else ""
+        body.append(
+            "        <tr>\n"
+            f'          <td data-label="기간" class="t-rule">{esc(dates)}{small}<span class="dday {cls}">{esc(status)}</span></td>\n'
+            f'          <td data-label="축제·행사"><a class="t-title" href="#item-{esc(i["id"])}">{esc(i["title"])}</a>'
+            f'<small>{esc(i["summary"])}</small></td>\n'
+            f'          <td data-label="지역" class="col-region">{esc(i["region"])}</td>\n'
+            f'          <td data-label="장소">{esc(festival_place(i))}</td>\n'
+            f'          <td data-label="요금">{esc(festival_fee(i))}</td>\n'
+            f'          <td data-label="공식 페이지" class="col-link">{_origin_btn(i, "공식 페이지")}</td>\n'
+            "        </tr>"
+        )
+    return (
+        '<div class="hub-table-wrap">\n'
+        '      <table class="hub-table">\n'
+        f'        <caption>지금 진행 중이거나 열릴 예정인 겨울 축제·행사 {len(rows)}곳 ({esc(cfg["asOfDate"])} 기준 · 한국관광공사 공식 정보)</caption>\n'
+        "        <thead>\n"
+        '          <tr><th scope="col">기간</th><th scope="col">축제·행사</th><th scope="col">지역</th>'
+        '<th scope="col">장소</th><th scope="col">요금</th><th scope="col">공식 페이지</th></tr>\n'
+        "        </thead>\n"
+        "        <tbody>\n"
+        + "\n".join(body)
+        + "\n        </tbody>\n      </table>\n    </div>"
+    )
+
+
+def kids_card_html(item: dict, as_of: date, urgent_days: int, heading: str = "h3") -> str:
+    kind = kids_kind(item)
+    klabel, kcls = KIDS_KIND[kind]
+    sub = ""
+    if kind == "tour":
+        sub = (item.get("channel") or "").strip()
+    elif kind == "camp":
+        sub = camp_type_label(item.get("channel") or "")
+    elif kind == "exp":
+        sub = channel_label(item)
+    sub_badge = f'<span class="badge badge-tag">{esc(sub)}</span>' if sub and sub != klabel else ""
+    dday = ""
+    if item.get("deadline"):
+        d = dday_info(item, as_of, urgent_days)
+        dday = f'<span class="dday {d["cls"]}">{esc(d["label"])}</span>'
+    parts = [f'<article class="hub-card" id="item-{esc(item["id"])}" data-kind="{kind}">']
+    parts.append(
+        f'<div class="hub-card-top"><span class="badge badge-region">{esc(item["region"])}</span>'
+        f'<span class="badge badge-kind {kcls}">{esc(klabel)}</span>{sub_badge}{dday}</div>'
+    )
+    parts.append(f'<p class="hub-card-provider">{esc(public_source(item.get("provider") or ""))}</p>')
+    parts.append(f'<{heading} class="hub-card-title" title="{esc(item["title"])}">{esc(item["title"])}</{heading}>')
+    parts.append(f'<p class="hub-card-summary" title="{esc(item["summary"])}">{esc(item["summary"])}</p>')
+    if kind == "fest":
+        fee = festival_fee(item)
+        facts = (
+            '<dl class="hub-facts">'
+            f'<div><dt>기간</dt><dd>{esc(festival_period_text(item) or "공식 페이지 확인")}</dd></div>'
+            f'<div><dt>요금</dt><dd title="{esc(fee)}">{esc(fee or "공식 페이지 확인")}</dd></div></dl>'
+        )
+        prog = _highlight_value(item, "프로그램")
+        pts = [prog] if prog else []
+        place = festival_place(item)
+        loc = f'<p class="hub-card-loc">{esc(place)}</p>' if place else ""
+        facts_html = facts
+    else:
+        points = list(item.get("highlights") or [])
+        if kind == "camp" and points:
+            first = points[0]
+            if any(w in first for w in CAMP_TYPES) and ":" not in first:
+                points = points[1:]
+        pts = points[:3]
+        loc = f'<p class="hub-card-loc">{esc(item["regionDetail"])}</p>' if item.get("regionDetail") else ""
+        facts_html = ""
+    if pts:
+        parts.append('<ul class="hub-card-points">' + "".join(f"<li>{esc(h)}</li>" for h in pts) + "</ul>")
+    if loc:
+        parts.append(loc)
+    if facts_html:
+        parts.append(facts_html)
+    if item.get("note"):
+        parts.append(f'<p class="hub-card-note" title="{esc(item["note"])}">{esc(item["note"])}</p>')
+    also = _also_links(item)
+    if also:
+        parts.append(also)
+    # 꼬리: 출처 + 공식 링크
+    btn_label = "고캠핑 상세" if (kind == "camp" and "gocamping.or.kr" in item.get("url", "")) else None
+    parts.append(
+        '<div class="hub-card-foot">'
+        f'<span class="hub-card-from" title="{esc(public_source(item.get("sourceName") or ""))}">'
+        f'{esc(public_source(item.get("sourceName") or ""))}</span>'
+        f"{_origin_btn(item, btn_label)}</div>"
+    )
+    parts.append("</article>")
+    return "\n".join(parts)
+
+
+def _kids_sort_key(it: dict):
+    k = kids_kind(it)
+    order = {"fest": 0, "tour": 1, "camp": 2, "exp": 3}[k]
+    if k == "fest":
+        p = festival_period(it)
+        return (order, p[0] if p else "9999-12-31", it["title"])
+    return (order, it["title"], it["id"])
+
+
+def kids_region_sections(cfg: dict, items: list, as_of: date, urgent_days: int) -> str:
+    kids = kids_items(items)
+    by_region: dict[str, list] = {}
+    for i in kids:
+        by_region.setdefault(i["region"], []).append(i)
+    out = []
+    for r in PROVINCES:
+        arr = by_region.get(r) or []
+        if not arr:
+            continue
+        arr = sorted(arr, key=_kids_sort_key)
+        kc = Counter(kids_kind(i) for i in arr)
+        bd = " · ".join(f"{KIDS_KIND_SHORT[k]} {kc[k]}" for k in ("fest", "tour", "camp", "exp") if kc[k])
+        cards = "\n".join("          " + kids_card_html(it, as_of, urgent_days, "h3") for it in arr)
+        out.append(
+            f'      <section class="hub-section hub-region" id="region-{REGION_SLUG[r]}" data-region="{esc(r)}">\n'
+            f'        <div class="hub-section-head hub-region-head">\n'
+            f'          <h2>{esc(r)} 아이랑 나들이</h2>\n'
+            f'          <span class="hub-count"><b>{len(arr)}</b>곳 · {esc(bd)}</span>\n'
+            "        </div>\n"
+            '        <div class="hub-grid">\n'
+            f"{cards}\n"
+            "        </div>\n"
+            "      </section>"
+        )
+    return "\n".join(out)
+
+
+def kids_faq(cfg: dict, items: list, as_of: date) -> list[tuple[str, str]]:
+    as_of_str = cfg["asOfDate"]
+    kids = kids_items(items)
+    kc = Counter(kids_kind(i) for i in kids)
+    fest_rows = kids_active_festivals(items, as_of)
+    feats = []
+    for start, end, status, cls, i, pline in fest_rows:
+        feats.append(i["title"])
+    feat_txt = " · ".join(feats[:6])
+    free_n = sum(1 for _, _, _, _, i, _ in fest_rows if "무료" in (festival_fee(i) or ""))
+    camp_n = kc.get("camp", 0)
+    email = cfg.get("contactEmail", "")
+    faqs: list[tuple[str, str]] = []
+    if fest_rows:
+        faqs.append((
+            "이번 겨울 아이랑 갈 만한 축제는 어디가 있어요?",
+            f"{as_of_str} 기준 진행 중이거나 열릴 예정인 겨울 축제·행사는 {len(fest_rows)}곳이에요. "
+            f"대표적으로 {feat_txt} 등이 있어요. 기간·장소·요금은 위 '겨울 축제·행사 일정' 표에서 한눈에 볼 수 있어요. "
+            "축제 일정과 프로그램은 날씨와 현장 상황에 따라 바뀔 수 있으니 방문 전에 공식 페이지나 문의처에서 확인하세요.",
+        ))
+    faqs.append((
+        "아이랑 가기 좋은 캠핑장은 어디서 찾나요?",
+        f"전국 가족 캠핑장 {camp_n}곳을 지역별로 정리했어요. 일반야영장·자동차야영장·카라반·글램핑 같은 운영 형태를 카드에 표시했고, "
+        "사이트 수와 운영 계절, 편의시설도 함께 적었어요. 운영 기간·요금·예약은 캠핑장 홈페이지나 고캠핑 상세정보에서 확인해야 해요.",
+    ))
+    faqs.append((
+        "축제 기간과 입장료는 어디서 확인해요?",
+        f"각 축제 카드와 위 표에 기간·장소·요금을 적어 두었어요. 진행 중·예정인 축제 {len(fest_rows)}곳 가운데 {free_n}곳은 무료로 안내돼 있고, "
+        "일부 프로그램은 따로 비용이 들 수 있어요. 행사 일정·프로그램은 날씨와 현장 상황에 따라 변경될 수 있으니 방문 전에 공식 페이지나 문의처에서 확인하세요.",
+    ))
+    faqs.append((
+        "캠핑장 예약은 이 페이지에서 하나요?",
+        "아니요. 모아노트에서는 예약·결제를 하지 않고, 각 시설의 공식 페이지나 고캠핑 상세정보로 가는 링크만 제공해요. "
+        "카드의 '공식 페이지' 또는 '고캠핑 상세' 버튼을 눌러 운영 기간·요금·예약 방법을 확인하세요.",
+    ))
+    faqs.append((
+        "지역별로 어떤 나들이가 있는지 한눈에 볼 수 있나요?",
+        "네. 위의 '지역 바로가기'에서 17개 시·도를 누르면 해당 지역 아이랑 나들이로 이동해요. "
+        "'유형으로 보기'에서 겨울 축제·행사, 관광지·체험, 가족 캠핑장, 체험단만 골라서 볼 수도 있어요.",
+    ))
+    faqs.append((
+        "정보가 실제와 다른데 어디에 알려요?",
+        f"{email} 로 공고 링크와 다른 점을 적어 보내 주시면 원문을 다시 확인한 뒤 바로 고쳐요.",
+    ))
+    faqs.append((
+        "이 페이지 정보는 언제 기준인가요?",
+        f"{as_of_str} 기준이에요. 한국관광공사 대한민국 구석구석·고캠핑의 공식 공개 정보와 체험단 플랫폼 원본 공고를 정리했어요. "
+        "운영 시간·요금·일정은 바뀔 수 있으니 방문 전에 각 카드의 공식 페이지에서 최신 내용을 확인하세요.",
+    ))
+    return faqs
+
+
+def kids_parts(cfg: dict, items: list, base: str, as_of: date) -> dict:
+    site = cfg["siteName"]
+    as_of_str = cfg["asOfDate"]
+    urgent_days = cfg.get("urgentDays", 7)
+    kids = kids_items(items)
+    kc = Counter(kids_kind(i) for i in kids)
+    fest_rows = kids_active_festivals(items, as_of)
+    faqs = kids_faq(cfg, items, as_of)
+    chips = []
+    for r in PROVINCES:
+        n = sum(1 for i in kids if i["region"] == r)
+        chips.append(f'<a class="jump-chip" href="#region-{REGION_SLUG[r]}">{esc(r)} <small>{n}</small></a>')
+    filters = [
+        f'<button type="button" class="fchip" data-kids-filter="all" aria-pressed="true">전체 <span class="n">{len(kids)}</span></button>',
+        f'<button type="button" class="fchip" data-kids-filter="fest" aria-pressed="false">겨울 축제·행사 <span class="n">{kc.get("fest", 0)}</span></button>',
+        f'<button type="button" class="fchip" data-kids-filter="tour" aria-pressed="false">관광지·체험 <span class="n">{kc.get("tour", 0)}</span></button>',
+        f'<button type="button" class="fchip" data-kids-filter="camp" aria-pressed="false">가족 캠핑장 <span class="n">{kc.get("camp", 0)}</span></button>',
+        f'<button type="button" class="fchip" data-kids-filter="exp" aria-pressed="false">체험단 <span class="n">{kc.get("exp", 0)}</span></button>',
+    ]
+    lead = (
+        "겨울 방학과 연말, 아이와 어디 가볼까 고민될 때 보는 전국 나들이 정리예요. "
+        "한국관광공사 공식 정보(대한민국 구석구석·고캠핑)에서 가져온 겨울 축제·행사, 관광지·체험·문화시설, 가족 캠핑장을 17개 시·도별로 모았어요."
+    )
+    answer = (
+        f"{as_of_str} 기준 전국 17개 시·도에서 아이와 함께 갈 수 있는 겨울 축제·행사 {kc.get('fest', 0)}곳, "
+        f"관광지·체험·문화시설 {kc.get('tour', 0)}곳, 가족 캠핑장 {kc.get('camp', 0)}곳, 체험단 {kc.get('exp', 0)}곳을 모았어요. "
+        "축제 일정은 맨 위 표에서, 지역별 관광지·캠핑장은 지역 바로가기에서 확인하세요."
+    )
+    meta_chips = (
+        f"<span>기준일 <b>{esc(as_of_str)}</b></span>"
+        f"<span>겨울 축제 <b>{kc.get('fest', 0)}</b></span>"
+        f"<span>관광지·체험 <b>{kc.get('tour', 0)}</b></span>"
+        f"<span>캠핑장 <b>{kc.get('camp', 0)}</b></span>"
+        f"<span>전체 <b>{len(kids)}곳</b></span>"
+    )
+    title = f"전국 아이랑 가볼 만한 축제·관광지·캠핑장 총정리 ({as_of_str} 기준) · {site}"
+    og_title = f"전국 아이랑 가볼 만한 축제·관광지·캠핑장 · {site}"
+    desc = (
+        f"{as_of_str} 기준 전국 17개 시·도 아이랑 나들이 {len(kids)}곳을 지역별로 정리했습니다. "
+        f"겨울 축제·행사 {kc.get('fest', 0)}곳, 관광지·체험·문화시설 {kc.get('tour', 0)}곳, 가족 캠핑장 {kc.get('camp', 0)}곳의 "
+        "기간·장소·요금·공식 링크를 한눈에 확인하세요."
+    )
+    sources = (
+        "<strong>자료 안내</strong>\n"
+        f"<p>이 페이지는 한국관광공사 대한민국 구석구석·고캠핑의 공식 공개 정보와 체험단 플랫폼(디너의여왕·강남맛집) 원본 공고를 "
+        f"{esc(as_of_str)} 기준으로 정리했어요. 축제 기간·운영 시간·요금은 날씨와 현장 사정에 따라 바뀔 수 있으니 방문 전에 "
+        "각 카드의 공식 페이지에서 다시 확인하세요.</p>\n"
+        f'<p class="hub-sources-links"><a href="index.html?cat={quote("아이랑 나들이")}">전체 공고에서 \'아이랑 나들이\'만 보기 →</a> · '
+        '<a href="about.html">모아노트 수집·출처 원칙</a></p>'
+    )
+    return {
+        "TITLE": esc(title),
+        "OG_TITLE": esc(og_title),
+        "META_DESCRIPTION": esc(desc),
+        "KEYWORDS": esc("아이랑 가볼만한 곳, 겨울 축제, 겨울방학 아이랑, 가족 캠핑장, 전국 축제 일정, 아이랑 나들이, 관광지, 체험, 문화시설, 17개 시도"),
+        "JSONLD": jsonld_kids(cfg, items, base, as_of),
+        "HERO_CLASS": "hero-kids",
+        "EYEBROW": "전국 아이랑 나들이 · 겨울 축제·관광지·캠핑장",
+        "H1": "전국 아이랑 가볼 만한 축제·관광지·캠핑장",
+        "LEAD": lead,
+        "ANSWER": answer,
+        "META_CHIPS": meta_chips,
+        "REGION_CHIPS": "".join(chips),
+        "KIDS_FILTER": "".join(filters),
+        "FESTIVAL_TABLE": kids_festival_table(cfg, items, as_of),
+        "FESTIVAL_COUNT": str(len(fest_rows)),
+        "REGION_SECTIONS": kids_region_sections(cfg, items, as_of, urgent_days),
+        "FAQ_HTML": faq_details_html(faqs),
+        "SOURCES": sources,
+    }
+
+
+def jsonld_kids(cfg: dict, items: list, base: str, as_of: date) -> str:
+    kids = kids_items(items)
+    page_url = f"{base}/kids-weekend"
+    els = []
+    for pos, i in enumerate(kids, 1):
+        kind = kids_kind(i)
+        klabel, _ = KIDS_KIND[kind]
+        props = [
+            prop("지역", i["region"] + (f" · {i['regionDetail']}" if i.get("regionDetail") else "")),
+            prop("유형", klabel),
+        ]
+        if kind == "fest":
+            pt = festival_period_text(i)
+            if pt:
+                props.append(prop("기간", pt))
+            place = festival_place(i)
+            if place:
+                props.append(prop("장소", place))
+            fee = festival_fee(i)
+            if fee:
+                props.append(prop("요금", fee))
+        thing = {"@type": "Thing", "name": i["title"], "description": i["summary"], "url": i["url"],
+                 "additionalProperty": props}
+        els.append({"@type": "ListItem", "position": pos, "url": i["url"], "name": i["title"], "item": thing})
+    item_list = {
+        "@type": "ItemList", "@id": f"{page_url}#itemlist",
+        "name": f"전국 아이랑 가볼 만한 축제·관광지·캠핑장 ({cfg['asOfDate']} 기준)",
+        "description": "전국 17개 시·도 아이랑 나들이 — 겨울 축제·행사, 관광지·체험·문화시설, 가족 캠핑장, 체험단",
+        "numberOfItems": len(kids),
+        "itemListOrder": "https://schema.org/ItemListUnordered",
+        "itemListElement": els,
+    }
+    return jsonld_hub(
+        cfg, base, "kids-weekend",
+        "전국 아이랑 가볼 만한 축제·관광지·캠핑장",
+        f"{cfg['asOfDate']} 기준 전국 17개 시·도 아이랑 나들이 {len(kids)}곳을 지역별로 정리한 페이지입니다.",
+        cfg["asOfDate"], "전국 아이랑 가볼 만한 축제·관광지·캠핑장", kids_faq(cfg, items, as_of), item_list,
+    )
+
+
+# ============================================================================= 3. 전국 17개 시·도 지원금·청약·정책
+def benefit_items(items: list) -> list:
+    return [i for i in items if i["category"] == "지원금·청약"]
+
+
+def benefit_kind(item: dict) -> tuple[str, str]:
+    ch = (item.get("channel") or "").strip()
+    if ch.startswith("청약홈"):
+        return ("청약 공고", "k-book")
+    if item.get("id", "").startswith("sub-"):
+        return ("정책·대출", "k-policy")
+    return ("지역 지원금", "k-sub")
+
+
+def benefits_region_order(cfg: dict, items: list) -> list[tuple[str, list]]:
+    ben = benefit_items(items)
+    out = []
+    for r in cfg["regions"]:
+        arr = [i for i in ben if i["region"] == r]
+        if not arr:
+            continue
+        arr.sort(key=lambda it: (0 if it.get("deadline") else 1, it.get("deadline") or "9999-99-99", it["id"]))
+        out.append((r, arr))
+    return out
+
+
+def benefit_card_html(item: dict, as_of: date, urgent_days: int) -> str:
+    klabel, kcls = benefit_kind(item)
+    dday = ""
+    if item.get("deadline"):
+        d = dday_info(item, as_of, urgent_days)
+        dday = f'<span class="dday {d["cls"]}">{esc(d["label"])}</span>'
+    parts = [f'<article class="hub-card" id="item-{esc(item["id"])}">']
+    parts.append(
+        f'<div class="hub-card-top"><span class="badge badge-region">{esc(item["region"])}</span>'
+        f'<span class="badge badge-kind {kcls}">{esc(klabel)}</span>{dday}</div>'
+    )
+    parts.append(f'<p class="hub-card-provider">{esc(item.get("provider") or "")}</p>')
+    parts.append(f'<h3 class="hub-card-title" title="{esc(item["title"])}">{esc(item["title"])}</h3>')
+    parts.append(f'<p class="hub-card-summary" title="{esc(item["summary"])}">{esc(item["summary"])}</p>')
+    pts = card_highlights(item)[:4]
+    if pts:
+        parts.append('<ul class="hub-card-points">' + "".join(f"<li>{esc(h)}</li>" for h in pts) + "</ul>")
+    if item.get("deadline"):
+        dl_note = f'<small>{esc(item["deadlineNote"])}</small>' if item.get("deadlineNote") else ""
+        dtxt = f'{esc(deadline_label(item["deadline"]))}{dl_note}'
+    else:
+        dtxt = esc(item.get("statusLabel") or "상시")
+    chan = item.get("channel") or "-"
+    parts.append(
+        '<dl class="hub-facts">'
+        f'<div><dt>신청 방법</dt><dd title="{esc(chan)}">{esc(chan)}</dd></div>'
+        f'<div><dt>신청 기간</dt><dd title="{esc((item.get("deadline") or "") + " " + (item.get("deadlineNote") or "") + " " + (item.get("statusLabel") or ""))}">{dtxt}</dd></div>'
+        "</dl>"
+    )
+    if item.get("note"):
+        parts.append(f'<p class="hub-card-note" title="{esc(item["note"])}">{esc(item["note"])}</p>')
+    also = _also_links(item)
+    if also:
+        parts.append(also)
+    parts.append(
+        '<div class="hub-card-foot">'
+        f'<span class="hub-card-from" title="{esc(public_source(item.get("sourceName") or ""))}">'
+        f'{esc(public_source(item.get("sourceName") or ""))}</span>'
+        f"{_origin_btn(item)}</div>"
+    )
+    parts.append("</article>")
+    return "\n".join(parts)
+
+
+def benefits_region_chips(cfg: dict, items: list) -> str:
+    order = dict((r, len(arr)) for r, arr in benefits_region_order(cfg, items))
+    chips = []
+    for r in cfg["regions"]:
+        n = order.get(r, 0)
+        label = "전국 공통" if r == "전국" else r
+        chips.append(f'<a class="jump-chip" href="#region-{REGION_SLUG[r]}">{esc(label)} <small>{n}</small></a>')
+    return "".join(chips)
+
+
+def benefits_sections(cfg: dict, items: list, as_of: date, urgent_days: int) -> str:
+    out = []
+    for r, arr in benefits_region_order(cfg, items):
+        kc = Counter(benefit_kind(i)[0] for i in arr)
+        bd = " · ".join(f"{k} {v}" for k, v in kc.items())
+        heading = "전국 공통 지원금·청약·정책" if r == "전국" else f"{r} 지원금·청약·정책"
+        cards = "\n".join("          " + benefit_card_html(it, as_of, urgent_days) for it in arr)
+        out.append(
+            f'      <section class="hub-section hub-region" id="region-{REGION_SLUG[r]}" data-region="{esc(r)}">\n'
+            f'        <div class="hub-section-head hub-region-head">\n'
+            f'          <h2>{esc(heading)}</h2>\n'
+            f'          <span class="hub-count"><b>{len(arr)}</b>건 · {esc(bd)}</span>\n'
+            "        </div>\n"
+            '        <div class="hub-grid">\n'
+            f"{cards}\n"
+            "        </div>\n"
+            "      </section>"
+        )
+    return "\n".join(out)
+
+
+def benefits_faq(cfg: dict, items: list, as_of: date) -> list[tuple[str, str]]:
+    as_of_str = cfg["asOfDate"]
+    ben = benefit_items(items)
+    nat = [i for i in ben if i["region"] == "전국"]
+    local = [i for i in ben if i["region"] != "전국"]
+    chan = Counter((i.get("channel") or "").strip() for i in ben)
+    deadline_n = sum(1 for i in ben if i.get("deadline"))
+    cheongyak = [i for i in ben if benefit_kind(i)[0] == "청약 공고"]
+    email = cfg.get("contactEmail", "")
+    top3 = " · ".join(f"{k} {v}건" for k, v in chan.most_common(3))
+    nat_examples = " · ".join(i["title"] for i in nat[:4])
+    faqs: list[tuple[str, str]] = [
+        (
+            "내 지역 지원금은 어디서 신청해요?",
+            f"지역마다 달라요. 이 페이지에 정리된 {len(ben)}건의 신청 방법을 보면 {top3} 순으로 많아요. "
+            "신청 방법과 공식 안내 링크는 각 카드에 적어 두었으니, 카드의 '신청 방법'을 먼저 보고 공식 페이지로 이동하세요. "
+            "온라인·방문 신청으로 적힌 사업은 두 방법 모두 가능하다는 뜻이에요.",
+        ),
+        (
+            "신청 전 꼭 확인할 것은 뭔가요?",
+            "거주지 요건(시·군·구), 가구 소득·연령·자녀 수 같은 대상 조건, 신청 기간(상시인지 기간 한정인지), 신청 방법과 준비 서류를 먼저 확인하세요. "
+            f"이 페이지는 {as_of_str} 기준 공식 공개 자료를 요약한 것이라, 실제 대상 조건과 지급 금액은 꼭 공식 안내 페이지나 담당 주민센터에서 다시 확인해야 해요.",
+        ),
+        (
+            "상시 신청과 기간 제한은 어떻게 구분하나요?",
+            "카드의 '신청 기간'에 '상시 신청'처럼 적힌 사업은 별도 마감일 없이 진행돼요. "
+            f"날짜가 정해진 공고는 카드 오른쪽 위에 D-day를 붙였고, 지금 기준 마감일이 있는 공고는 {deadline_n}건이에요. "
+            "상시 사업도 예산이 소진되면 일찍 끝날 수 있으니 신청 전에 공식 페이지를 확인하세요.",
+        ),
+        (
+            "청약 공고는 어디서 확인해요?",
+            f"청약 공고 {len(cheongyak)}건은 각 카드에 공고 링크를 바로 걸어 두었어요. "
+            "청약홈(applyhome.co.kr)이나 LH 청약플러스에서 공고문과 신청 자격을 확인할 수 있고, 카드의 '공식 안내' 또는 '원문 보기' 버튼을 누르면 해당 공고 페이지로 이동해요.",
+        ),
+    ]
+    if nat:
+        faqs.append((
+            "전국 공통 지원금도 있나요?",
+            f"네, 맨 위 '전국 공통'에 {len(nat)}건을 따로 모았어요. {nat_examples} 등이 있고, "
+            "전국 어디에 살아도 조건에 맞으면 해당되는 제도예요. 세부 조건은 각 카드의 공식 안내 페이지에서 확인하세요.",
+        ))
+    faqs.append((
+        "이 페이지에서 바로 신청할 수 있나요?",
+        "아니요. 모아노트에서는 신청·결제를 하지 않아요. 각 카드의 '공식 안내' 또는 '원문 보기' 버튼으로 공식 페이지에 이동한 뒤 신청하면 돼요.",
+    ))
+    faqs.append((
+        "지원금 정보가 실제와 다른데 어디에 알려요?",
+        f"카드 내용이 공식 안내와 다르거나 이미 끝난 사업이 있다면 {email} 로 알려 주세요. 원문을 다시 확인한 뒤 바로 고치고, 수정 내역을 반영해요.",
+    ))
+    faqs.append((
+        "이 페이지 정보는 언제 기준인가요?",
+        f"{as_of_str} 기준이에요. 행정안전부 대한민국 공공서비스(혜택) 정보, 청약홈 공고, 국토교통부·한국주택금융공사·보건복지부·고용노동부·농림축산식품부·행정안전부·한국도로공사 등 "
+        "공식 공개 자료를 정리했어요. 신청 전에 각 카드의 공식 안내 페이지에서 최신 내용을 확인하세요.",
+    ))
+    return faqs
+
+
+def benefits_parts(cfg: dict, items: list, base: str, as_of: date) -> dict:
+    site = cfg["siteName"]
+    as_of_str = cfg["asOfDate"]
+    urgent_days = cfg.get("urgentDays", 7)
+    ben = benefit_items(items)
+    nat = [i for i in ben if i["region"] == "전국"]
+    local = [i for i in ben if i["region"] != "전국"]
+    provs = [r for r in PROVINCES if any(i["region"] == r for i in ben)]
+    faqs = benefits_faq(cfg, items, as_of)
+    lead = (
+        "내 지역에서 받을 수 있는 지원금이 뭔지 한 번에 보기 어렵죠. "
+        f"행정안전부 대한민국 공공서비스(혜택) 정보와 청약홈·국토교통부·한국주택금융공사 등 공식 공고를 {as_of_str} 기준으로 모아서 "
+        f"{len(provs)}개 시·도별로 정리했어요. 지원금·현금성 혜택뿐 아니라 청약 공고, 정책·대출 소식도 함께 담았어요."
+    )
+    answer = (
+        f"{as_of_str} 기준 이 페이지에는 전국 공통 {len(nat)}건과 17개 시·도 지역 사업 {len(local)}건, 모두 {len(ben)}건이 실려 있어요. "
+        "시·도 이름을 누르면 해당 지역 지원금만 모아 볼 수 있고, 카드마다 신청 방법과 신청 기간, 공식 안내 링크가 붙어 있어요."
+    )
+    meta_chips = (
+        f"<span>기준일 <b>{esc(as_of_str)}</b></span>"
+        f"<span>전국 공통 <b>{len(nat)}</b></span>"
+        f"<span>17개 시·도 <b>{len(local)}</b></span>"
+        f"<span>전체 <b>{len(ben)}건</b></span>"
+    )
+    title = f"전국 17개 시·도 지원금·청약·정책 한눈에 보기 ({as_of_str} 기준) · {site}"
+    og_title = f"전국 17개 시·도 지원금·청약·정책 한눈에 보기 · {site}"
+    desc = (
+        f"{as_of_str} 기준 전국 공통 지원금·정책 {len(nat)}건과 17개 시·도 지역 지원금·청약 공고 {len(local)}건을 "
+        "지역별로 정리했습니다. 신청 방법·신청 기간·공식 안내 링크를 한 페이지에서 확인하세요."
+    )
+    sources = (
+        "<strong>자료 안내</strong>\n"
+        f"<p>이 페이지는 행정안전부 대한민국 공공서비스(혜택) 정보, 청약홈 공고, 국토교통부·한국주택금융공사·보건복지부·고용노동부·농림축산식품부·행정안전부·한국도로공사 등 "
+        f"공식 공개 자료를 {esc(as_of_str)} 기준으로 정리했어요. 대상 조건·지급 금액·신청 기간은 바뀔 수 있으니 신청 전에 "
+        "각 카드의 공식 안내 페이지나 담당 주민센터에서 다시 확인하세요.</p>\n"
+        f'<p class="hub-sources-links"><a href="index.html?cat={quote("지원금·청약")}">전체 공고에서 \'지원금·청약\'만 보기 →</a> · '
+        '<a href="about.html">모아노트 수집·출처 원칙</a></p>'
+    )
+    return {
+        "TITLE": esc(title),
+        "OG_TITLE": esc(og_title),
+        "META_DESCRIPTION": esc(desc),
+        "KEYWORDS": esc("전국 지원금, 시도 지원금, 지자체 지원금, 출산지원금, 육아 지원금, 다자녀 혜택, 청약 공고, 정책 대출, 보금자리론, 전세대출, 17개 시도"),
+        "JSONLD": jsonld_benefits(cfg, items, base, as_of),
+        "HERO_CLASS": "hero-sub",
+        "EYEBROW": "전국 17개 시·도 지원금·청약·정책",
+        "H1": "전국 17개 시·도 지원금·청약·정책 한눈에 보기",
+        "LEAD": lead,
+        "ANSWER": answer,
+        "META_CHIPS": meta_chips,
+        "REGION_CHIPS": benefits_region_chips(cfg, items),
+        "REGION_SECTIONS": benefits_sections(cfg, items, as_of, urgent_days),
+        "FAQ_HTML": faq_details_html(faqs),
+        "SOURCES": sources,
+    }
+
+
+def jsonld_benefits(cfg: dict, items: list, base: str, as_of: date) -> str:
+    page_url = f"{base}/nationwide-benefits"
+    ordered = []
+    for r, arr in benefits_region_order(cfg, items):
+        ordered.extend(arr)
+    els = []
+    for pos, i in enumerate(ordered, 1):
+        klabel, _ = benefit_kind(i)
+        period = (f"{i['deadline']} {i.get('deadlineNote') or ''}".strip() if i.get("deadline")
+                  else (i.get("statusLabel") or ""))
+        props = [
+            prop("지역", i["region"] + (f" · {i['regionDetail']}" if i.get("regionDetail") else "")),
+            prop("분야", klabel),
+            prop("신청 방법", i.get("channel") or ""),
+            prop("신청 기간", period),
+        ]
+        thing = {"@type": "Thing", "name": i["title"], "description": i["summary"], "url": i["url"],
+                 "additionalProperty": props}
+        els.append({"@type": "ListItem", "position": pos, "url": i["url"], "name": i["title"], "item": thing})
+    item_list = {
+        "@type": "ItemList", "@id": f"{page_url}#itemlist",
+        "name": f"전국 17개 시·도 지원금·청약·정책 ({cfg['asOfDate']} 기준)",
+        "description": "전국 공통 지원금·정책과 17개 시·도 지역 지원금·청약 공고를 지역별로 정리한 목록",
+        "numberOfItems": len(ordered),
+        "itemListOrder": "https://schema.org/ItemListUnordered",
+        "itemListElement": els,
+    }
+    return jsonld_hub(
+        cfg, base, "nationwide-benefits",
+        "전국 17개 시·도 지원금·청약·정책 한눈에 보기",
+        f"{cfg['asOfDate']} 기준 전국 공통 지원금·정책과 17개 시·도 지역 지원금·청약 공고 {len(ordered)}건을 지역별로 정리한 페이지입니다.",
+        cfg["asOfDate"], "전국 17개 시·도 지원금·청약·정책", benefits_faq(cfg, items, as_of), item_list,
+    )
 
 
 # ----------------------------------------------------------------------------- JSON-LD
@@ -628,6 +1785,16 @@ def llms_txt(cfg: dict, items: list, base: str, as_of: date) -> str:
     L.append("## 지역 코드 (region)")
     L.append(", ".join(f"{r}({region_counts.get(r, 0)})" for r in cfg["regions"]))
     L.append("")
+    kids_all = [i for i in items if i["category"] == "아이랑 나들이"]
+    kids_kc = Counter(kids_kind(i) for i in kids_all)
+    ben_all = benefit_items(items)
+    ben_nat = sum(1 for i in ben_all if i["region"] == "전국")
+    ben_local = len(ben_all) - ben_nat
+    L.append("## 질문별 정리 페이지 (전국 허브 — 결론+표)")
+    L.append(f"- 박물관·과학관 예약 오픈 시간 총정리: {base}/museum-booking — 전국 국공립 박물관·과학관 {len(booking)}곳의 예약 오픈 시간·권장 연령·요금·공식 예약 페이지를 표와 FAQ로 정리 (FAQPage + ItemList JSON-LD)")
+    L.append(f"- 전국 아이랑 가볼 만한 축제·관광지·캠핑장: {base}/kids-weekend — 겨울 축제·행사 {kids_kc.get('fest', 0)}곳(기간·장소·요금 표), 관광지·체험·문화시설 {kids_kc.get('tour', 0)}곳, 가족 캠핑장 {kids_kc.get('camp', 0)}곳, 체험단 {kids_kc.get('exp', 0)}곳을 17개 시·도별로 정리 (FAQPage + ItemList JSON-LD)")
+    L.append(f"- 전국 17개 시·도 지원금·청약·정책 한눈에 보기: {base}/nationwide-benefits — 전국 공통 {ben_nat}건과 17개 시·도 지역 지원금·청약·정책 {ben_local}건을 지역별 카드(신청 방법·신청 기간·공식 링크)로 정리 (FAQPage + ItemList JSON-LD)")
+    L.append("")
     L.append("## 데이터 포맷 (data/items.json)")
     L.append("최상위 객체는 `schemaVersion`, `asOfDate`, `generatedAt`, `items[]` 입니다. `items[]` 각 항목의 필드는 아래와 같습니다.")
     L.append("")
@@ -713,7 +1880,10 @@ def llms_txt(cfg: dict, items: list, base: str, as_of: date) -> str:
     L.append(f"- 이용약관(서비스 범위·금지 행위·광고·제휴 표시 원칙): {base}/terms.html")
     L.append(f"- 개인정보처리방침: {base}/privacy.html")
     L.append(f"- 체험단 사칭 피싱 주의 안내(의심 신호·직접 확인 방법·공식 신고 번호): {base}/safety.html")
-    L.append(f"- 구조화 데이터: 홈페이지 <script type=\"application/ld+json\"> 에 WebSite(search Action) + ItemList + FAQPage")
+    L.append(f"- 구조화 데이터: 홈페이지 <script type=\"application/ld+json\"> 에 WebSite(search Action) + ItemList + FAQPage. 전국 허브 3종에도 각각 WebPage + BreadcrumbList + FAQPage + ItemList")
+    L.append(f"- [전국 허브] 박물관·과학관 예약 오픈 시간 총정리: {base}/museum-booking")
+    L.append(f"- [전국 허브] 전국 아이랑 가볼 만한 축제·관광지·캠핑장: {base}/kids-weekend")
+    L.append(f"- [전국 허브] 전국 17개 시·도 지원금·청약·정책: {base}/nationwide-benefits")
     L.append("- robots.txt 는 검색·AI 크롤러를 모두 허용하며 sitemap.xml 경로를 안내합니다.")
     L.append("")
     L.append("## 체험단 사칭 피싱 주의 (안전 요약)")
@@ -753,6 +1923,9 @@ def sitemap_xml(cfg: dict, base: str) -> str:
     legal = cfg.get("legalUpdated", lastmod)
     urls = [
         (f"{base}/", "daily", "1.0", lastmod),
+        (f"{base}/museum-booking", "daily", "0.9", lastmod),
+        (f"{base}/kids-weekend", "daily", "0.9", lastmod),
+        (f"{base}/nationwide-benefits", "daily", "0.9", lastmod),
         (f"{base}/about.html", "monthly", "0.5", lastmod),
         (f"{base}/terms.html", "yearly", "0.3", legal),
         (f"{base}/privacy.html", "yearly", "0.3", lastmod),
@@ -919,6 +2092,30 @@ def main() -> None:
         sys.exit(f"safety.template.html 에 치환되지 않은 자리표시자: {sorted(set(left))}")
     (ROOT / "safety.html").write_text(tpl, encoding="utf-8")
 
+    # ---------------- 전국 정리 페이지(허브) 3종: museum-booking / kids-weekend / nationwide-benefits
+    hub_builders = {
+        "museum-booking": museum_parts,
+        "kids-weekend": kids_parts,
+        "nationwide-benefits": benefits_parts,
+    }
+    hub_files = []
+    for h in HUB_PAGES:
+        tpl = (TOOLS / h["template"]).read_text(encoding="utf-8")
+        repl_h = dict(common)
+        repl_h["HUB_HEADER"] = hub_header_html(cfg, h["slug"])
+        repl_h["HUB_FOOTER"] = hub_footer_html(cfg, base)
+        repl_h["RELATED_HUBS"] = hub_related_html(cfg, h["slug"])
+        repl_h["CANONICAL"] = f"{base}/{h['slug']}"
+        repl_h["OG_IMAGE"] = f"{base}/assets/og-cover.png?v={OG_IMAGE_VERSION}"
+        repl_h.update(hub_builders[h["slug"]](cfg, items, base, as_of))
+        for k, v in repl_h.items():
+            tpl = tpl.replace("{{" + k + "}}", v)
+        left = re.findall(r"\{\{[A-Z_]+\}\}", tpl)
+        if left:
+            sys.exit(f"{h['template']} 에 치환되지 않은 자리표시자: {sorted(set(left))}")
+        (ROOT / h["file"]).write_text(tpl, encoding="utf-8")
+        hub_files.append(h["file"])
+
     # ---------------- data/items.js, robots, sitemap, llms
     (ROOT / "data" / "items.js").write_text(items_js(doc), encoding="utf-8")
     (ROOT / "robots.txt").write_text(robots_txt(base), encoding="utf-8")
@@ -929,6 +2126,7 @@ def main() -> None:
     print(f"빌드 완료: {cfg['siteName']} · 기준일 {cfg['asOfDate']} · 공고 {total}건 (마감 임박 {urgent}건)")
     print(f"- baseUrl: {base}")
     print(f"- index.html / about.html / privacy.html / terms.html / safety.html / data/items.js / robots.txt / sitemap.xml" + ("" if args.no_llms else " / llms.txt"))
+    print("- " + " / ".join(hub_files) + " (전국 정리 페이지 3종)")
 
 
 if __name__ == "__main__":

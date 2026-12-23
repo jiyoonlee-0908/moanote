@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{META_DESCRIPTION}}">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="{{CANONICAL}}">
+<meta name="theme-color" content="#FAFBF8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1512" media="(prefers-color-scheme: dark)">
+<meta name="author" content="{{SITE_NAME}}">
+<meta name="keywords" content="{{KEYWORDS}}">
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="{{SITE_NAME}}">
+<meta property="og:title" content="{{OG_TITLE}}">
+<meta property="og:description" content="{{META_DESCRIPTION}}">
+<meta property="og:url" content="{{CANONICAL}}">
+<meta property="og:image" content="{{OG_IMAGE}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{OG_TITLE}}">
+<meta name="twitter:description" content="{{META_DESCRIPTION}}">
+<meta name="twitter:image" content="{{OG_IMAGE}}">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{{JSONLD}}
+</script>
+</head>
+<body>
+{{HUB_HEADER}}
+
+<main id="main">
+  <section class="hub-hero {{HERO_CLASS}}">
+    <div class="container">
+      <p class="hero-eyebrow"><span class="dot" aria-hidden="true"></span>{{EYEBROW}}</p>
+      <h1>{{H1}}</h1>
+      <p class="hub-lead">{{LEAD}}</p>
+      <div class="hub-answer">
+        <strong>한 줄 요약</strong>
+        <p>{{ANSWER}}</p>
+      </div>
+      <div class="hub-meta">{{META_CHIPS}}</div>
+    </div>
+  </section>
+
+  <div class="container hub-body">
+
+    <section class="hub-section" id="booking-table" aria-labelledby="table-title">
+      <div class="hub-section-head">
+        <h2 id="table-title">박물관·과학관 예약 오픈 시간 한눈에 보기</h2>
+        <span class="hub-count">{{AS_OF_DATE}} 기준 · 각 기관 공식 누리집 확인</span>
+      </div>
+{{BOOKING_TABLE}}
+    </section>
+
+    <section class="hub-section" id="booking-details" aria-labelledby="details-title">
+      <div class="hub-section-head">
+        <h2 id="details-title">기관별 예약 방법 자세히 보기</h2>
+        <span class="hub-count">예약 회차 · 휴관일 · 유의사항</span>
+      </div>
+      <div class="hub-detail-list">
+{{BOOKING_DETAILS}}
+      </div>
+    </section>
+
+    <section class="hub-section" id="faq" aria-labelledby="faq-title">
+      <div class="hub-section-head">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+      </div>
+      <div class="faq">
+{{FAQ_HTML}}
+      </div>
+    </section>
+
+    <div class="hub-sources">
+{{SOURCES}}
+    </div>
+
+    <nav class="hub-related" aria-label="다른 전국 정리 페이지">
+{{RELATED_HUBS}}
+    </nav>
+
+  </div>
+</main>
+
+{{HUB_FOOTER}}
+
+<script src="config.js"></script>
+<script src="hub.js" defer></script>
+</body>
+</html>

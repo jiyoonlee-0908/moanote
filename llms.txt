@@ -25,6 +25,11 @@
 ## 지역 코드 (region)
 전국(27), 서울(15), 부산(13), 대구(13), 인천(15), 광주(13), 대전(13), 울산(13), 세종(13), 경기(15), 강원(13), 충북(13), 충남(13), 전북(13), 전남(13), 경북(13), 경남(13), 제주(13)
 
+## 질문별 정리 페이지 (전국 허브 — 결론+표)
+- 박물관·과학관 예약 오픈 시간 총정리: https://moanote.site/museum-booking — 전국 국공립 박물관·과학관 5곳의 예약 오픈 시간·권장 연령·요금·공식 예약 페이지를 표와 FAQ로 정리 (FAQPage + ItemList JSON-LD)
+- 전국 아이랑 가볼 만한 축제·관광지·캠핑장: https://moanote.site/kids-weekend — 겨울 축제·행사 27곳(기간·장소·요금 표), 관광지·체험·문화시설 27곳, 가족 캠핑장 47곳, 체험단 2곳을 17개 시·도별로 정리 (FAQPage + ItemList JSON-LD)
+- 전국 17개 시·도 지원금·청약·정책 한눈에 보기: https://moanote.site/nationwide-benefits — 전국 공통 10건과 17개 시·도 지역 지원금·청약·정책 111건을 지역별 카드(신청 방법·신청 기간·공식 링크)로 정리 (FAQPage + ItemList JSON-LD)
+
 ## 데이터 포맷 (data/items.json)
 최상위 객체는 `schemaVersion`, `asOfDate`, `generatedAt`, `items[]` 입니다. `items[]` 각 항목의 필드는 아래와 같습니다.
 
@@ -391,7 +396,10 @@
 - 이용약관(서비스 범위·금지 행위·광고·제휴 표시 원칙): https://moanote.site/terms.html
 - 개인정보처리방침: https://moanote.site/privacy.html
 - 체험단 사칭 피싱 주의 안내(의심 신호·직접 확인 방법·공식 신고 번호): https://moanote.site/safety.html
-- 구조화 데이터: 홈페이지 <script type="application/ld+json"> 에 WebSite(search Action) + ItemList + FAQPage
+- 구조화 데이터: 홈페이지 <script type="application/ld+json"> 에 WebSite(search Action) + ItemList + FAQPage. 전국 허브 3종에도 각각 WebPage + BreadcrumbList + FAQPage + ItemList
+- [전국 허브] 박물관·과학관 예약 오픈 시간 총정리: https://moanote.site/museum-booking
+- [전국 허브] 전국 아이랑 가볼 만한 축제·관광지·캠핑장: https://moanote.site/kids-weekend
+- [전국 허브] 전국 17개 시·도 지원금·청약·정책: https://moanote.site/nationwide-benefits
 - robots.txt 는 검색·AI 크롤러를 모두 허용하며 sitemap.xml 경로를 안내합니다.
 
 ## 체험단 사칭 피싱 주의 (안전 요약)

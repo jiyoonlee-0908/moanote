@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{META_DESCRIPTION}}">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="{{CANONICAL}}">
+<meta name="theme-color" content="#FAFBF8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1512" media="(prefers-color-scheme: dark)">
+<meta name="author" content="{{SITE_NAME}}">
+<meta name="keywords" content="{{KEYWORDS}}">
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="{{SITE_NAME}}">
+<meta property="og:title" content="{{OG_TITLE}}">
+<meta property="og:description" content="{{META_DESCRIPTION}}">
+<meta property="og:url" content="{{CANONICAL}}">
+<meta property="og:image" content="{{OG_IMAGE}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{OG_TITLE}}">
+<meta name="twitter:description" content="{{META_DESCRIPTION}}">
+<meta name="twitter:image" content="{{OG_IMAGE}}">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<noscript><style>.hub-filter { display: none !important; }</style></noscript>
+<script type="application/ld+json">
+{{JSONLD}}
+</script>
+</head>
+<body>
+{{HUB_HEADER}}
+
+<main id="main">
+  <section class="hub-hero {{HERO_CLASS}}">
+    <div class="container">
+      <p class="hero-eyebrow"><span class="dot" aria-hidden="true"></span>{{EYEBROW}}</p>
+      <h1>{{H1}}</h1>
+      <p class="hub-lead">{{LEAD}}</p>
+      <div class="hub-answer">
+        <strong>한 줄 요약</strong>
+        <p>{{ANSWER}}</p>
+      </div>
+      <div class="hub-meta">{{META_CHIPS}}</div>
+    </div>
+  </section>
+
+  <div class="container hub-body">
+
+    <div class="hub-jump">
+      <span class="filter-label">지역 바로가기</span>
+      <div class="jump-chips">
+{{REGION_CHIPS}}
+      </div>
+      <span class="filter-label">유형으로 보기</span>
+      <div class="hub-filter" role="group" aria-label="유형으로 보기" id="kids-filter">
+{{KIDS_FILTER}}
+      </div>
+    </div>
+
+    <section class="hub-section" id="winter-festivals" aria-labelledby="festival-title">
+      <div class="hub-section-head">
+        <h2 id="festival-title">겨울 축제·행사 일정</h2>
+        <span class="hub-count">진행 중·개막 예정 {{FESTIVAL_COUNT}}곳 · {{AS_OF_DATE}} 기준</span>
+      </div>
+{{FESTIVAL_TABLE}}
+    </section>
+
+    <div class="hub-section-head" id="regions" style="margin-top:2px">
+      <h2>지역별 아이랑 나들이</h2>
+      <span class="hub-count">17개 시·도 · 축제 · 관광지·체험 · 가족 캠핑장 · 체험단</span>
+    </div>
+{{REGION_SECTIONS}}
+
+    <section class="hub-section" id="faq" aria-labelledby="faq-title">
+      <div class="hub-section-head">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+      </div>
+      <div class="faq">
+{{FAQ_HTML}}
+      </div>
+    </section>
+
+    <div class="hub-sources">
+{{SOURCES}}
+    </div>
+
+    <nav class="hub-related" aria-label="다른 전국 정리 페이지">
+{{RELATED_HUBS}}
+    </nav>
+
+  </div>
+</main>
+
+{{HUB_FOOTER}}
+
+<script src="config.js"></script>
+<script src="hub.js" defer></script>
+</body>
+</html>

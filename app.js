@@ -76,6 +76,9 @@
     }
     return { cls: "none", label: item.statusLabel || "상시" };
   }
+  function publicSource(name) {
+    return String(name == null ? "" : name).replace(/\s*\([A-Za-z0-9]+\)\s*$/, "").trim();
+  }
   function catClass(cat) {
     return {
       "체험단": "cat-exp",
@@ -364,7 +367,7 @@
       (item.note ? '<p class="card-note" title="' + esc(item.note) + '"><span class="note-label">안내</span><span class="note-text">' + esc(item.note) + "</span></p>" : "") +
       (item.disclosure ? '<p class="card-disclosure">' + esc(item.disclosure) + "</p>" : "") +
       '<div class="card-foot">' +
-        '<span class="card-source card-from" title="' + esc(item.sourceName || "") + '">' + esc(item.sourceName || "") + "</span>" +
+        '<span class="card-source card-from" title="' + esc(publicSource(item.sourceName)) + '">' + esc(publicSource(item.sourceName)) + "</span>" +
         '<a class="btn-origin' + (item.linkType === "affiliate" ? " affiliate" : "") + '" href="' + esc(item.url) + '" target="_blank" rel="' + rel + '" aria-label="' + esc(item.title) + " " + esc(linkLabel(item)) + ' (새 창)">' + esc(linkLabel(item)) + ' <span class="arrow" aria-hidden="true">↗</span></a>' +
       "</div>" +
       "</article>";
