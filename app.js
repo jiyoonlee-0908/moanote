@@ -1,0 +1,734 @@
+/* =====================================================================
+   모아노트 (MoaNote) — app.js
+   data/items.json 기반으로 지역·카테고리·검색·정렬·D-day·보기 방식 전환.
+   JS가 꺼져 있어도 index.html 에 미리 렌더링된 목록이 그대로 보입니다.
+   외부 라이브러리 없음 · 의존성 없음.
+   ===================================================================== */
+(function () {
+  "use strict";
+
+  var CFG = Object.assign(
+    {
+      siteName: "모아노트",
+      asOfDate: "",
+      contactEmail: "",
+      urgentDays: 7,
+      defaultSort: "deadline",
+      categories: [{ id: "전체", label: "전체" }],
+      regions: ["전국"],
+      ads: { enabled: false, showPlaceholders: false, client: "", slots: {} }
+    },
+    window.MOA_CONFIG || {}
+  );
+
+  var state = {
+    category: "전체",
+    region: "전국",
+    includeNational: true,
+    sort: CFG.defaultSort || "deadline",
+    q: "",
+    view: "card"
+  };
+
+  var ITEMS = [];
+  var META = { asOfDate: CFG.asOfDate || "" };
+  var loaded = false;
+
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  /* ---------- helpers ---------- */
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+  function parseYmd(s) {
+    var p = String(s).split("-").map(Number);
+    return new Date(p[0], p[1] - 1, p[2]);
+  }
+  function startOfDay(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function todayMidnight() { return startOfDay(new Date()); }
+  function daysUntil(deadline) {
+    var diff = parseYmd(deadline) - todayMidnight();
+    return Math.round(diff / 86400000);
+  }
+  var WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
+  function deadlineLabel(deadline) {
+    var d = parseYmd(deadline);
+    var mm = String(d.getMonth() + 1).padStart(2, "0");
+    var dd = String(d.getDate()).padStart(2, "0");
+    return mm + "." + dd + "(" + WEEKDAYS[d.getDay()] + ")";
+  }
+  function ddayInfo(item) {
+    if (item.deadline) {
+      var d = daysUntil(item.deadline);
+      if (d < 0) return { cls: "ended", label: "마감", ended: true };
+      if (d === 0) return { cls: "urgent", label: "D-DAY" };
+      if (d <= 2) return { cls: "urgent", label: "D-" + d };
+      if (d <= (CFG.urgentDays || 7)) return { cls: "soon", label: "D-" + d };
+      return { cls: "normal", label: "D-" + d };
+    }
+    return { cls: "none", label: item.statusLabel || "상시" };
+  }
+  function catClass(cat) {
+    return {
+      "체험단": "cat-exp",
+      "예약 오픈": "cat-book",
+      "지원금·청약": "cat-sub",
+      "핫딜": "cat-deal",
+      "아이랑 나들이": "cat-kids"
+    }[cat] || "";
+  }
+  function linkLabel(item) {
+    if (item.category === "예약 오픈") return "공식 페이지";
+    if (item.linkType === "affiliate") return "상품 보기";
+    return "원문 보기";
+  }
+  function ratioInfo(comp) {
+    if (!comp || !comp.capacity) return null;
+    if (comp.applicants == null) {
+      return { text: comp.capacity + "명 모집", sub: "신청자 비공개", cls: "mid" };
+    }
+    var r = comp.applicants / comp.capacity;
+    var txt;
+    if (r >= 1) txt = String(Math.round(r * 10) / 10);
+    else txt = String(Number(r.toFixed(2)));
+    var cls = r < 1 ? "low" : r < 5 ? "mid" : "high";
+    return { text: txt + ":1", sub: comp.applicants + "/" + comp.capacity + "명", cls: cls };
+  }
+  function itemById(id) {
+    for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].id === id) return ITEMS[i];
+    return null;
+  }
+  function categoriesOf(item) {
+    var list = [item.category];
+    if (Array.isArray(item.tags)) {
+      item.tags.forEach(function (t) { if (list.indexOf(t) === -1) list.push(t); });
+    }
+    return list;
+  }
+  function matchesCategory(item, cat) {
+    return cat === "전체" || categoriesOf(item).indexOf(cat) !== -1;
+  }
+  function haystack(item) {
+    return [
+      item.title, item.provider, item.summary, (item.highlights || []).join(" "),
+      item.region, item.regionDetail, item.channel, item.condition, item.note,
+      (item.tags || []).join(" "), item.open_rule, item.age_group, item.fee, item.sourceName
+    ].filter(Boolean).join(" ").toLowerCase();
+  }
+
+  /* ---------- filtering / sorting ---------- */
+  function filteredItems() {
+    var q = state.q.trim().toLowerCase();
+    var list = ITEMS.filter(function (item) {
+      if (!matchesCategory(item, state.category)) return false;
+      if (state.region !== "전국") {
+        var inRegion = item.region === state.region;
+        var national = state.includeNational && item.region === "전국";
+        if (!inRegion && !national) return false;
+      }
+      if (q && haystack(item).indexOf(q) === -1) return false;
+      return true;
+    });
+    return sortItems(list);
+  }
+  function cmpListed(a, b) {
+    var la = a.listedAt || "", lb = b.listedAt || "";
+    if (la !== lb) return lb < la ? -1 : 1;
+    return 0;
+  }
+  function cmpDeadline(a, b) {
+    var da = a.deadline ? daysUntil(a.deadline) : null;
+    var db = b.deadline ? daysUntil(b.deadline) : null;
+    if (da === null && db === null) return cmpListed(a, b);
+    if (da === null) return 1;
+    if (db === null) return -1;
+    var ka = da < 0 ? 1000000 - da : da;
+    var kb = db < 0 ? 1000000 - db : db;
+    if (ka !== kb) return ka - kb;
+    return cmpListed(a, b);
+  }
+  function sortItems(list) {
+    var copy = list.slice();
+    if (state.sort === "latest") {
+      copy.sort(function (a, b) { return cmpListed(a, b) || cmpDeadline(a, b); });
+    } else {
+      copy.sort(cmpDeadline);
+    }
+    return copy;
+  }
+
+  /* ---------- rendering: filter controls ---------- */
+  function renderCategoryTabs() {
+    var wrap = $("#category-tabs");
+    if (!wrap) return;
+    wrap.innerHTML = CFG.categories.map(function (c) {
+      var n = c.id === "전체" ? ITEMS.length : ITEMS.filter(function (i) { return matchesCategory(i, c.id); }).length;
+      var active = state.category === c.id;
+      return '<button type="button" class="tab" role="tab" data-cat="' + esc(c.id) + '" aria-selected="' + (active ? "true" : "false") + '"' + (active ? ' tabindex="0"' : ' tabindex="-1"') + '>' +
+        esc(c.label) + ' <span class="count">' + n + "</span></button>";
+    }).join("");
+  }
+
+  function renderRegionChips() {
+    var wrap = $("#region-chips");
+    if (!wrap) return;
+    wrap.innerHTML = CFG.regions.map(function (r) {
+      var n = r === "전국" ? ITEMS.length : ITEMS.filter(function (i) { return i.region === r; }).length;
+      var active = state.region === r;
+      return '<button type="button" class="chip" data-region="' + esc(r) + '" aria-pressed="' + (active ? "true" : "false") + '">' +
+        esc(r) + ' <span class="n' + (n === 0 ? " zero" : "") + '">' + n + "</span></button>";
+    }).join("");
+    var sw = $("#national-switch-wrap");
+    if (sw) sw.hidden = state.region === "전국";
+  }
+
+  function renderActiveFilters() {
+    var el = $("#active-filters");
+    if (!el) return;
+    var pills = [];
+    if (state.category !== "전체") pills.push('<span class="pill">분류 · ' + esc(state.category) + "</span>");
+    if (state.region !== "전국") pills.push('<span class="pill">지역 · ' + esc(state.region) + (state.includeNational ? " + 전국" : "") + "</span>");
+    if (state.q.trim()) pills.push('<span class="pill">검색 · "' + esc(state.q.trim()) + '"</span>');
+    pills.push('<span class="pill">' + (state.sort === "latest" ? "최신순" : "마감임박순") + "</span>");
+    el.innerHTML = pills.join("");
+    var resetBtn = $("#reset-filters");
+    if (resetBtn) resetBtn.hidden = pills.length <= 1;
+  }
+
+  /* ---------- rendering: cards ---------- */
+  function pointsHtml(item) {
+    if (!item.highlights || !item.highlights.length) return "";
+    return '<ul class="card-points">' + item.highlights.map(function (h) { return "<li>" + esc(h) + "</li>"; }).join("") + "</ul>";
+  }
+
+  function factsHtml(item) {
+    var d = ddayInfo(item);
+    var r = ratioInfo(item.competition);
+    var deadlineCell = item.deadline
+      ? '<time datetime="' + esc(item.deadline) + '">' + esc(deadlineLabel(item.deadline)) + "</time>" + (item.deadlineNote ? "<small>" + esc(item.deadlineNote) + "</small>" : "")
+      : esc(item.statusLabel || "상시");
+    var ratioCell = r
+      ? '<strong class="ratio ' + r.cls + '">' + esc(r.text) + "</strong><small>" + esc(r.sub) + "</small>"
+      : "—";
+    return '<dl class="card-facts">' +
+      "<div><dt>채널</dt><dd>" + esc(item.channel || "—") + (item.condition ? "<small>" + esc(item.condition) + "</small>" : "") + "</dd></div>" +
+      "<div><dt>경쟁률</dt><dd>" + ratioCell + "</dd></div>" +
+      "<div><dt>마감</dt><dd>" + deadlineCell + "</dd></div>" +
+      "</dl>";
+  }
+
+  function bookingFactsHtml(item) {
+    var also = (item.alsoSee || []).map(function (a) {
+      return '<a href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer nofollow">' + esc(a.name) + " ↗</a>";
+    }).join(" · ");
+    return '<dl class="booking-facts">' +
+      '<div><dt>예약 오픈 규칙</dt><dd class="rule">' + esc(item.open_rule || "공식 페이지에서 확인") +
+        (item.open_rule_detail ? "<small>" + esc(item.open_rule_detail) + "</small>" : "") + "</dd></div>" +
+      "<div><dt>권장 연령</dt><dd>" + esc(item.age_group || "공식 안내 참고") + "</dd></div>" +
+      "<div><dt>요금</dt><dd>" + esc(item.fee || "공식 안내 참고") + "</dd></div>" +
+      '<div><dt>공식 예약</dt><dd><a href="' + esc(item.official_url || item.url) + '" target="_blank" rel="noopener noreferrer nofollow">' + esc(item.official_url_label || "공식 예약 페이지") + " ↗</a>" +
+        (also ? "<small>" + also + "</small>" : "") + "</dd></div>" +
+      "</dl>";
+  }
+
+  function cardHtml(item) {
+    var d = ddayInfo(item);
+    var extraTags = (item.tags || []).filter(function (t) { return t !== item.category; })
+      .map(function (t) { return '<span class="badge badge-tag">' + esc(t) + "</span>"; }).join("");
+    var also = (item.category !== "예약 오픈" && item.alsoSee && item.alsoSee.length)
+      ? '<p class="card-source">참고: ' + item.alsoSee.map(function (a) {
+          return '<a href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer nofollow">' + esc(a.name) + " ↗</a>";
+        }).join(" · ") + "</p>"
+      : "";
+    var rel = "noopener noreferrer nofollow" + (item.linkType === "affiliate" ? " sponsored" : "");
+    return '<article class="card' + (d.ended ? " is-ended" : "") + '" id="item-' + esc(item.id) + '" data-id="' + esc(item.id) + '">' +
+      '<div class="card-badges">' +
+        '<span class="badge badge-region">' + esc(item.region) + "</span>" +
+        '<span class="badge badge-cat ' + catClass(item.category) + '">' + esc(item.category) + "</span>" +
+        extraTags +
+        '<span class="dday ' + d.cls + '">' + esc(d.label) + "</span>" +
+      "</div>" +
+      '<div><p class="card-provider">' + esc(item.provider) + "</p>" +
+      '<h3 class="card-title">' + esc(item.title) + "</h3></div>" +
+      '<p class="card-summary">' + esc(item.summary) + "</p>" +
+      pointsHtml(item) +
+      (item.category === "예약 오픈" ? bookingFactsHtml(item) : factsHtml(item)) +
+      (item.regionDetail ? '<p class="card-source">위치 · ' + esc(item.regionDetail) + "</p>" : "") +
+      also +
+      (item.note ? '<p class="card-note">' + esc(item.note) + "</p>" : "") +
+      (item.disclosure ? '<p class="card-disclosure">' + esc(item.disclosure) + "</p>" : "") +
+      '<div class="card-foot">' +
+        '<span class="card-source">' + esc(item.sourceName || "") + "</span>" +
+        '<a class="btn-origin' + (item.linkType === "affiliate" ? " affiliate" : "") + '" href="' + esc(item.url) + '" target="_blank" rel="' + rel + '" aria-label="' + esc(item.title) + " " + esc(linkLabel(item)) + ' (새 창)">' + esc(linkLabel(item)) + ' <span class="arrow" aria-hidden="true">↗</span></a>' +
+      "</div>" +
+      "</article>";
+  }
+
+  /* ---------- rendering: table ---------- */
+  function tableHtml(items) {
+    var rows = items.map(function (item) {
+      var d = ddayInfo(item);
+      var r = ratioInfo(item.competition);
+      var dl = item.deadline ? deadlineLabel(item.deadline) : (item.statusLabel || "상시");
+      var subLines = "";
+      if (item.category === "예약 오픈") {
+        subLines = '<span class="t-sub"><b>오픈</b> ' + esc(item.open_rule || "공식 확인") + "</span>" +
+          '<span class="t-sub"><b>연령</b> ' + esc(item.age_group || "-") + "</span>" +
+          '<span class="t-sub"><b>요금</b> ' + esc(item.fee || "-") + "</span>";
+      }
+      var metaBits = [];
+      if (item.channel) metaBits.push(esc(item.channel));
+      if (item.condition) metaBits.push(esc(item.condition));
+      var rel = "noopener noreferrer nofollow" + (item.linkType === "affiliate" ? " sponsored" : "");
+      return '<tr class="' + (d.ended ? "is-ended" : "") + '" id="row-' + esc(item.id) + '">' +
+        '<td><span class="dday ' + d.cls + '">' + esc(d.label) + '</span><span class="t-meta" style="display:block;margin-top:4px">' + esc(dl) + "</span></td>" +
+        '<td><span class="badge badge-cat ' + catClass(item.category) + '">' + esc(item.category) + "</span></td>" +
+        "<td>" + esc(item.region) + (item.regionDetail ? '<span class="t-meta" style="display:block">' + esc(item.regionDetail) + "</span>" : "") + "</td>" +
+        "<td><span class=\"t-provider\">" + esc(item.provider) + '</span><a class="t-title" href="#item-' + esc(item.id) + '" data-jump="' + esc(item.id) + '">' + esc(item.title) + "</a>" +
+          '<span class="t-summary">' + esc(item.summary) + "</span>" + subLines + "</td>" +
+        '<td class="t-meta">' + metaBits.join("<br>") + "</td>" +
+        '<td class="t-meta">' + (r ? '<strong class="ratio ' + r.cls + '">' + esc(r.text) + "</strong><br>" + esc(r.sub) : "—") + "</td>" +
+        '<td class="col-link"><a class="btn-origin' + (item.linkType === "affiliate" ? " affiliate" : "") + '" href="' + esc(item.url) + '" target="_blank" rel="' + rel + '">' + esc(linkLabel(item)) + ' ↗</a></td>' +
+        "</tr>";
+    }).join("");
+    return '<table class="data-table"><caption>표 보기 — 카드의 공고를 한 줄씩 비교할 수 있어요. (가로로 스크롤할 수 있습니다)</caption>' +
+      "<thead><tr><th>마감</th><th>분류</th><th>지역</th><th>공고 · 핵심 혜택</th><th>채널 · 조건</th><th>경쟁률</th><th>원문</th></tr></thead>" +
+      "<tbody>" + rows + "</tbody></table>";
+  }
+
+  /* ---------- main render ---------- */
+  function render() {
+    if (!loaded) return;
+    var items = filteredItems();
+    var listEl = $("#item-list");
+    var tableEl = $("#table-view");
+    var emptyEl = $("#empty-state");
+    var noteEl = $("#region-note");
+    var summaryEl = $("#result-summary");
+    var adMid = $("#ad-mid");
+
+    var natBox = $("#include-national");
+    if (natBox) natBox.checked = state.includeNational;
+    renderCategoryTabs();
+    renderRegionChips();
+    renderActiveFilters();
+
+    /* summary text */
+    var desc = [];
+    if (state.category !== "전체") desc.push(state.category);
+    if (state.region !== "전국") desc.push(state.region + (state.includeNational ? " + 전국" : ""));
+    if (state.q.trim()) desc.push('"' + state.q.trim() + '"');
+    if (summaryEl) {
+      summaryEl.innerHTML = "조건에 맞는 공고 <strong>" + items.length + "</strong>건" +
+        (desc.length ? " · " + esc(desc.join(" · ")) : " · 전체") +
+        ' <span class="t-meta">(데이터 기준일 ' + esc(META.asOfDate || CFG.asOfDate || "") + ")</span>";
+    }
+
+    /* region note: no local posts for selected region */
+    if (noteEl) {
+      var localCount = state.region === "전국" ? null : ITEMS.filter(function (i) {
+        return i.region === state.region && matchesCategory(i, state.category) && (!state.q.trim() || haystack(i).indexOf(state.q.trim().toLowerCase()) !== -1);
+      }).length;
+      if (localCount === 0) {
+        var natCount = items.length;
+        if (state.includeNational) {
+          noteEl.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>' +
+            "<div><strong>" + esc(state.region) + "</strong> 지역 전용 공고는 아직 없어요. 지금은 <strong>전국 공고 " + natCount + "건</strong>을 함께 보여드리고 있어요. 지역 공고는 자동 수집으로 차차 채워질 예정이에요.</div>";
+          noteEl.hidden = false;
+        } else {
+          noteEl.hidden = true;
+        }
+      } else {
+        noteEl.hidden = true;
+      }
+    }
+
+    /* list / table / empty */
+    var hasItems = items.length > 0;
+    if (emptyEl) emptyEl.hidden = hasItems;
+    if (listEl) listEl.hidden = !hasItems || state.view !== "card";
+    if (tableEl) tableEl.hidden = !hasItems || state.view !== "table";
+
+    if (hasItems) {
+      if (state.view === "card") {
+        listEl.innerHTML = items.map(cardHtml).join("");
+        if (adMid) {
+          var cards = $$(".card", listEl);
+          if (cards.length > 8) cards[7].after(adMid);
+          else listEl.after(adMid);
+        }
+        /* deep-link highlight when ?item= or #item-... */
+        highlightFromHash();
+      } else {
+        tableEl.innerHTML = tableHtml(items);
+        if (adMid && tableEl.parentNode) tableEl.after(adMid);
+        $$("[data-jump]", tableEl).forEach(function (a) {
+          a.addEventListener("click", function (ev) {
+            ev.preventDefault();
+            var id = a.getAttribute("data-jump");
+            setView("card");
+            var card = document.getElementById("item-" + id);
+            if (card) {
+              card.scrollIntoView({ behavior: "smooth", block: "start" });
+              card.classList.add("is-flash");
+              setTimeout(function () { card.classList.remove("is-flash"); }, 1600);
+            }
+          });
+        });
+      }
+    } else if (emptyEl) {
+      var isRegionOnly = state.region !== "전국" && !state.includeNational && state.category === "전체" && !state.q.trim();
+      emptyEl.innerHTML =
+        '<div class="emoji" aria-hidden="true">🗒️</div>' +
+        "<h3>" + (isRegionOnly ? esc(state.region) + " 지역 전용 공고는 아직 없어요" : "조건에 맞는 공고가 없어요") + "</h3>" +
+        "<p>" + (isRegionOnly
+          ? "지역 공고는 자동 수집으로 확장할 수 있게 준비하고 있어요. 지금은 전국 공고를 함께 보거나 전체 목록을 볼 수 있어요."
+          : "검색어를 줄이거나 다른 지역·카테고리를 선택해 보세요. 새 공고는 계속 추가됩니다.") + "</p>" +
+        '<div class="empty-actions">' +
+          '<button type="button" class="btn primary" data-action="reset">전체 공고 보기</button>' +
+          (state.region !== "전국" && !state.includeNational ? '<button type="button" class="btn" data-action="include-national">전국 공고 포함해서 보기</button>' : "") +
+          (state.q.trim() ? '<button type="button" class="btn" data-action="clear-q">검색어 지우기</button>' : "") +
+        "</div>";
+    }
+
+    /* empty state buttons */
+    if (emptyEl) {
+      $$("[data-action]", emptyEl).forEach(function (b) {
+        b.addEventListener("click", function () {
+          var act = b.getAttribute("data-action");
+          if (act === "reset") resetAll();
+          if (act === "include-national") { state.includeNational = true; syncAndRender(); }
+          if (act === "clear-q") { state.q = ""; var inp = $("#search-input"); if (inp) inp.value = ""; syncAndRender(); }
+        });
+      });
+    }
+    syncUrl();
+  }
+
+  function highlightFromHash() {
+    var id = null;
+    if (location.hash.indexOf("#item-") === 0) id = location.hash.slice(6);
+    var sp = new URLSearchParams(location.search);
+    if (sp.get("item")) id = sp.get("item");
+    if (!id) return;
+    var el = document.getElementById("item-" + id);
+    if (el) {
+      el.classList.add("is-flash");
+      setTimeout(function () { el.classList.remove("is-flash"); }, 1800);
+    }
+  }
+
+  function syncUrl() {
+    try {
+      var p = new URLSearchParams();
+      if (state.category !== "전체") p.set("cat", state.category);
+      if (state.region !== "전국") p.set("region", state.region);
+      if (!state.includeNational) p.set("national", "0");
+      if (state.sort !== (CFG.defaultSort || "deadline")) p.set("sort", state.sort);
+      if (state.q.trim()) p.set("q", state.q.trim());
+      if (state.view !== "card") p.set("view", state.view);
+      var qs = p.toString();
+      var next = location.pathname + (qs ? "?" + qs : "") + location.hash;
+      history.replaceState(null, "", next);
+    } catch (e) { /* ignore (e.g. sandboxed file://) */ }
+  }
+
+  function syncAndRender() { render(); }
+
+  function resetAll() {
+    state.category = "전체";
+    state.region = "전국";
+    state.includeNational = true;
+    state.sort = CFG.defaultSort || "deadline";
+    state.q = "";
+    var inp = $("#search-input"); if (inp) inp.value = "";
+    var sel = $("#sort-select"); if (sel) sel.value = state.sort;
+    syncAndRender();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function setView(v) {
+    state.view = v === "table" ? "table" : "card";
+    $$("[data-view]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-view") === state.view ? "true" : "false"); });
+    render();
+  }
+
+  /* ---------- static fallback ---------- */
+  function renderStaticFallback() {
+    /* JS는 켜졌지만 데이터 로드에 실패한 경우: pre-rendered HTML을 그대로 두고 필터만 숨김 */
+    var panel = $(".panel");
+    if (panel) {
+      var msg = document.createElement("p");
+      msg.className = "t-meta";
+      msg.textContent = "목록을 불러오지 못해 기본 목록을 표시하고 있어요. 새로고침해 주세요.";
+      panel.prepend(msg);
+    }
+  }
+
+  /* ---------- events ---------- */
+  function bindEvents() {
+    /* search (debounced) */
+    var input = $("#search-input");
+    var timer = null;
+    if (input) {
+      input.addEventListener("input", function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          state.q = input.value || "";
+          syncAndRender();
+        }, 140);
+      });
+      input.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape" && input.value) { input.value = ""; state.q = ""; syncAndRender(); }
+      });
+      var clearBtn = $("#search-clear");
+      if (clearBtn) clearBtn.addEventListener("click", function () {
+        input.value = ""; state.q = ""; syncAndRender(); input.focus();
+      });
+    }
+    function updateClear() {
+      var c = $("#search-clear");
+      if (c && input) c.hidden = !input.value;
+    }
+    if (input) input.addEventListener("input", updateClear);
+    updateClear();
+
+    /* category tabs */
+    var tabs = $("#category-tabs");
+    if (tabs) tabs.addEventListener("click", function (ev) {
+      var btn = ev.target.closest("[data-cat]");
+      if (!btn) return;
+      state.category = btn.getAttribute("data-cat");
+      syncAndRender();
+    });
+    if (tabs) tabs.addEventListener("keydown", function (ev) {
+      var btns = $$(".tab", tabs);
+      var idx = btns.indexOf(document.activeElement);
+      if (idx === -1) return;
+      var next = null;
+      if (ev.key === "ArrowRight") next = btns[(idx + 1) % btns.length];
+      if (ev.key === "ArrowLeft") next = btns[(idx - 1 + btns.length) % btns.length];
+      if (next) { ev.preventDefault(); next.focus(); next.click(); }
+    });
+
+    /* region chips */
+    var chips = $("#region-chips");
+    if (chips) chips.addEventListener("click", function (ev) {
+      var btn = ev.target.closest("[data-region]");
+      if (!btn) return;
+      state.region = btn.getAttribute("data-region");
+      syncAndRender();
+    });
+
+    /* national switch */
+    var nat = $("#include-national");
+    if (nat) nat.addEventListener("change", function () {
+      state.includeNational = !!nat.checked;
+      syncAndRender();
+    });
+
+    /* sort */
+    var sortSel = $("#sort-select");
+    if (sortSel) sortSel.addEventListener("change", function () {
+      state.sort = sortSel.value;
+      syncAndRender();
+    });
+
+    /* view toggle */
+    $$("[data-view]").forEach(function (b) {
+      b.addEventListener("click", function () { setView(b.getAttribute("data-view")); });
+    });
+
+    /* reset */
+    var resetBtn = $("#reset-filters");
+    if (resetBtn) resetBtn.addEventListener("click", resetAll);
+
+    /* header "전체 공고" links etc. */
+    document.addEventListener("click", function (ev) {
+      var a = ev.target.closest("[data-scroll-list]");
+      if (a) {
+        ev.preventDefault();
+        var target = $("#list-top");
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  }
+
+  /* ---------- contact modal ---------- */
+  function initModal() {
+    var modal = $("#contact-modal");
+    if (!modal) return;
+    var lastFocus = null;
+    function open() {
+      lastFocus = document.activeElement;
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+      var close = $(".modal-close", modal);
+      if (close) close.focus();
+    }
+    function close() {
+      modal.hidden = true;
+      document.body.style.overflow = "";
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    $$("[data-open-contact]").forEach(function (b) {
+      b.addEventListener("click", function (ev) { ev.preventDefault(); open(); });
+    });
+    $$("[data-close-modal]", modal).forEach(function (b) { b.addEventListener("click", close); });
+    document.addEventListener("keydown", function (ev) {
+      if (modal.hidden) return;
+      if (ev.key === "Escape") close();
+      if (ev.key === "Tab") {
+        var f = $$('a[href], button:not([disabled]), textarea, input, select', modal).filter(function (el) { return el.offsetParent !== null; });
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
+        else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+      }
+    });
+    var copyBtn = $("[data-copy-email]", modal);
+    if (copyBtn) copyBtn.addEventListener("click", function () {
+      var email = copyBtn.getAttribute("data-copy-email");
+      var done = function () {
+        var old = copyBtn.textContent;
+        copyBtn.textContent = "복사됐어요 ✓";
+        setTimeout(function () { copyBtn.textContent = old; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(done).catch(function () {});
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = email; document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
+  }
+
+  /* ---------- theme ---------- */
+  function initTheme() {
+    var KEY = "moa-theme";
+    var stored = null;
+    try { stored = localStorage.getItem(KEY); } catch (e) {}
+    var mql = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+    function isDark() {
+      if (stored === "dark") return true;
+      if (stored === "light") return false;
+      return !!(mql && mql.matches);
+    }
+    function apply() {
+      if (stored === "dark" || stored === "light") document.documentElement.setAttribute("data-theme", stored);
+      else document.documentElement.removeAttribute("data-theme");
+      $$(".theme-toggle").forEach(function (b) {
+        b.setAttribute("aria-label", isDark() ? "라이트 모드로 보기" : "다크 모드로 보기");
+        b.setAttribute("title", isDark() ? "라이트 모드로 보기" : "다크 모드로 보기");
+        b.innerHTML = isDark()
+          ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
+          : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      });
+    }
+    $$(".theme-toggle").forEach(function (b) {
+      b.addEventListener("click", function () {
+        stored = isDark() ? "light" : "dark";
+        try { localStorage.setItem(KEY, stored); } catch (e) {}
+        apply();
+      });
+    });
+    if (mql && mql.addEventListener) mql.addEventListener("change", function () { if (!stored) apply(); });
+    apply();
+  }
+
+  /* ---------- ads ---------- */
+  function initAds() {
+    var ads = CFG.ads || {};
+    var slots = $$("[data-ad-slot]");
+    if (!slots.length) return;
+    if (ads.enabled && ads.client) {
+      if (!document.querySelector("script[data-adsense]")) {
+        var s = document.createElement("script");
+        s.async = true;
+        s.dataset.adsense = "1";
+        s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(ads.client);
+        s.crossOrigin = "anonymous";
+        document.head.appendChild(s);
+      }
+      slots.forEach(function (el) {
+        el.hidden = false;
+        el.innerHTML = "";
+        var ins = document.createElement("ins");
+        ins.className = "adsbygoogle";
+        ins.style.display = "block";
+        ins.style.width = "100%";
+        ins.setAttribute("data-ad-client", ads.client);
+        var sid = ads.slots && ads.slots[el.getAttribute("data-ad-slot")];
+        if (sid) ins.setAttribute("data-ad-slot", sid);
+        ins.setAttribute("data-ad-format", "auto");
+        ins.setAttribute("data-full-width-responsive", "true");
+        el.appendChild(ins);
+        try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+      });
+    } else if (ads.showPlaceholders) {
+      slots.forEach(function (el) {
+        el.hidden = false;
+        el.innerHTML = '<span class="ad-label">광고 영역 미리보기 · ' + esc(el.getAttribute("data-ad-slot")) + "</span>";
+      });
+    }
+  }
+
+  /* ---------- data load ---------- */
+  function readUrlState() {
+    try {
+      var sp = new URLSearchParams(location.search);
+      var cat = sp.get("cat");
+      if (cat && CFG.categories.some(function (c) { return c.id === cat; })) state.category = cat;
+      var region = sp.get("region");
+      if (region && CFG.regions.indexOf(region) !== -1) state.region = region;
+      if (sp.get("national") === "0") state.includeNational = false;
+      var sort = sp.get("sort");
+      if (sort === "latest" || sort === "deadline") state.sort = sort;
+      var q = sp.get("q");
+      if (q) state.q = q;
+      if (sp.get("view") === "table") state.view = "table";
+    } catch (e) {}
+  }
+
+  function loadData(cb) {
+    var embedded = window.MOA_ITEMS || null;
+    var isHttp = location.protocol === "http:" || location.protocol === "https:";
+    if (!isHttp && embedded) { cb(embedded); return; }
+    if (!window.fetch) { cb(embedded); return; }
+    fetch("data/items.json", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (data) { cb(data); })
+      .catch(function () { cb(embedded); });
+  }
+
+  function boot(data) {
+    if (!data || !Array.isArray(data.items)) { renderStaticFallback(); return; }
+    ITEMS = data.items;
+    META = { asOfDate: data.asOfDate || CFG.asOfDate || "" };
+    loaded = true;
+
+    var inp = $("#search-input"); if (inp && state.q) inp.value = state.q;
+    var sel = $("#sort-select"); if (sel) sel.value = state.sort;
+    var nat = $("#include-national"); if (nat) nat.checked = state.includeNational;
+    $$("[data-view]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-view") === state.view ? "true" : "false"); });
+
+    bindEvents();
+    render();
+  }
+
+  function start() {
+    initTheme();
+    initModal();
+    initAds();
+    readUrlState();
+    loadData(boot);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
