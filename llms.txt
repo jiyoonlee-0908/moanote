@@ -7,9 +7,9 @@
 - 기준일: 2026-12-21 (KST) · 마감 D-day는 오늘 날짜 기준 자동 계산
 - 총 공고: 40건 (마감 임박 17건 = 7일 내 마감)
 - 언어: 한국어 (ko-KR)
-- 홈: https://moanote.pages.dev/
-- 소개: https://moanote.pages.dev/about.html · 개인정보처리방침: https://moanote.pages.dev/privacy.html · 사이트맵: https://moanote.pages.dev/sitemap.xml
-- 기계 판독용 데이터: https://moanote.pages.dev/data/items.json (전체 항목 JSON)
+- 홈: https://moanote.dayinj.workers.dev/
+- 소개: https://moanote.dayinj.workers.dev/about.html · 개인정보처리방침: https://moanote.dayinj.workers.dev/privacy.html · 사이트맵: https://moanote.dayinj.workers.dev/sitemap.xml
+- 기계 판독용 데이터: https://moanote.dayinj.workers.dev/data/items.json (전체 항목 JSON)
 - 문의·제보: 2gyooon@gmail.com
 - 정렬: 마감임박순(deadline) / 최신순(listedAt) · 지역 필터: 전국 + 17개 시·도
 
@@ -85,7 +85,7 @@
 - official_url: https://www.museum.go.kr/CHILD/contents/C0102000000.do
 - open_rule_source: https://www.museum.go.kr/CHILD/contents/C0105000000.do
 - checkedAt: 2026-12-21
-- 앵커: https://moanote.pages.dev/#item-booking-nmk-childrens-museum
+- 앵커: https://moanote.dayinj.workers.dev/#item-booking-nmk-childrens-museum
 
 #### 국립어린이과학관 (서울 종로) (서울)
 - open_rule: 관람일 14일 전 00:00
@@ -95,7 +95,7 @@
 - official_url: https://www.sciencecenter.go.kr/csc/reserve/reserve-guide
 - open_rule_source: https://www.sciencecenter.go.kr/csc/reserve/reserve-guide
 - checkedAt: 2026-12-21
-- 앵커: https://moanote.pages.dev/#item-booking-ncsc
+- 앵커: https://moanote.dayinj.workers.dev/#item-booking-ncsc
 
 #### 국립과천과학관 유아체험관 (경기 과천) (경기)
 - open_rule: 관람일 3일 전 21:00
@@ -105,7 +105,7 @@
 - official_url: https://www.sciencecenter.go.kr/gnsm/reservation/personal-services/program-detail/PR260930174543577623?exposureTargetList=INDIVIDUAL&programType=MULTITICKET
 - open_rule_source: https://www.sciencecenter.go.kr/gnsm/reservation/personal-services/program-detail/PR260930174543577623?exposureTargetList=INDIVIDUAL&programType=MULTITICKET
 - checkedAt: 2026-12-21
-- 앵커: https://moanote.pages.dev/#item-booking-gwacheon-toddler
+- 앵커: https://moanote.dayinj.workers.dev/#item-booking-gwacheon-toddler
 
 #### 인천어린이과학관 (인천 미추홀) (인천)
 - open_rule: 관람 희망일 14일 전부터 당일 각 회차 시작 전까지
@@ -115,7 +115,7 @@
 - official_url: https://www.insiseol.or.kr/culture/icsmuseum/exhibition/reservation.jsp
 - open_rule_source: https://www.insiseol.or.kr/culture/icsmuseum/exhibition/reservation.jsp
 - checkedAt: 2026-12-21
-- 앵커: https://moanote.pages.dev/#item-booking-incheon-childrens-science
+- 앵커: https://moanote.dayinj.workers.dev/#item-booking-incheon-childrens-science
 
 #### 국립광주과학관 어린이과학관 (광주 북구) (광주)
 - open_rule: 온라인 매표소 사전 예매 — 최대 30일 앞까지
@@ -125,56 +125,56 @@
 - official_url: https://www.sciencecenter.or.kr/kor/menu/sub.do?menuId=17_262
 - open_rule_source: https://www.sciencecenter.or.kr/kor/board/index.do?bid=notice&menuId=20_64_65&mode=view&wid=1081803
 - checkedAt: 2026-12-21
-- 앵커: https://moanote.pages.dev/#item-booking-gwangju-science
+- 앵커: https://moanote.dayinj.workers.dev/#item-booking-gwangju-science
 
 ## 전체 공고 목록 (마감임박순 · 기준일 2026-12-21)
 | # | 마감 | 분류 | 지역 | 제목 | 핵심 혜택 | 채널 | 경쟁률 | 원문 | 앵커 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 2026-12-22 (D-1) | 체험단 | 전국 | 바로타민 kids 츄정 체험단 2기 | 바로타민 kids 츄정 60정 1개 (2만 원 상당) · 자부담 없음 | 인스타그램 후기 | 15명 모집 | https://www.threads.com/@ourpharm_official | https://moanote.pages.dev/#item-exp-ourpharm-kids |
-| 2 | 2026-12-22 (D-1) | 지원금·청약 | 경기 | 시흥 은계 에피트 (조합원 취소분) 2회차 | 39·48·59B 각 1세대 총 3세대 · 3억 977만~4억 4,600만 원 · 2027년 1월 입주(준공 완료) | 청약홈 (PC·모바일) | - | https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000635&pblancNo=2026000635 | https://moanote.pages.dev/#item-sub-siheung-eungye-epit |
-| 3 | 2026-12-23 (D-2) | 체험단 | 전국 | 1++ 갈비살 200g 체험단 | 1++ 갈비살 200g 1팩 (33,900원 상당) | 클라우드리뷰 캠페인 | 0:1 | https://www.cloudreview.co.kr/campaign/detail/264492 | https://moanote.pages.dev/#item-exp-cloudreview-galbisal |
-| 4 | 2026-12-23 (D-2) | 체험단 | 인천 | [인천 검단] 카페, 호정리 | 음료 2잔 (2인) | 강남맛집 캠페인 | 3.3:1 | https://enjoeat.com/campaign/c/16728673 | https://moanote.pages.dev/#item-exp-gangnam-hojungri |
-| 5 | 2026-12-23 (D-2) | 체험단 | 인천 | [인천 검단] 경기양평해장국 | 4만 원 상당 | 강남맛집 캠페인 | 2.9:1 | https://enjoeat.com/campaign/c/16757542 | https://moanote.pages.dev/#item-exp-gangnam-yangpyeong |
-| 6 | 2026-12-23 (D-2) | 체험단 | 전국 | 키즈텐 어린이 철분제 포도맛 30포 | 키즈텐 어린이 철분제 포도맛 1박스 (30포) | 블로그 | 1.4:1 | https://www.dagguu.com/s/i20261221-p38.html | https://moanote.pages.dev/#item-exp-revu-kidsten |
-| 7 | 2026-12-23 (D-2) | 체험단 | 전국 | 한율 쑥떡팩폼 인스타그램 릴스 체험단 80명 | 한율 어린쑥 클렌징 흡착 팩폼 + 올리브영 쇼핑 큐레이터 제품 링크 발급(수익 창출 가능) | 인스타그램 릴스·스토리·하이라이트 | 80명 모집 | https://www.powderroom.co.kr/event/87912363 | https://moanote.pages.dev/#item-exp-powderroom-hanyul |
-| 8 | 2026-12-23 (D-2) | 체험단 | 전국 | 컬렉타 동물·공룡 피규어 2027 서포터즈 (1차) | 스탠다드 피규어 5종 · 미니피규어+플레이세트 · 상상도감 야생동물 세트 체험 | 인스타그램·블로그·맘카페 | - | https://litt.ly/collecta | https://moanote.pages.dev/#item-exp-collecta-2027 |
-| 9 | 2026-12-24 (D-3) | 체험단 | 인천 | [인천 검단] 라와마라탕 | 3만 원 상당 (인스타그램 후기) | 인스타그램 | 0.2:1 | https://enjoeat.com/campaign/c/16595755 | https://moanote.pages.dev/#item-exp-popomon-rawa |
-| 10 | 2026-12-24 (D-3) | 체험단 | 인천 | 심심상인 검단본점 | 4만 원 식사권 (백반·한정식) | 블로그 | 0.95:1 | https://enjoeat.com/campaign/c/15518623 | https://moanote.pages.dev/#item-exp-reviewnote-simsim |
-| 11 | 2026-12-24 (D-3) | 지원금·청약 | 경기 | 남한산성입구역 한신더휴 아르크엘 | 일반분양 140세대(특별 68·일반 72) · 1억 9,540만~14억 9,330만 원 · 8호선 남한산성입구역 도보권 | 청약홈 (인터넷) | - | https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000610&pblancNo=2026000610 | https://moanote.pages.dev/#item-sub-namhansanseong-arc-thehue |
-| 12 | 2026-12-25 (D-4) | 체험단 | 인천 | 진심카스테라 검단점 | 원하는 카스테라 1개 + 음료 2개 | 블로그 | 0.75:1 | https://enjoeat.com/campaign/c/15955624 | https://moanote.pages.dev/#item-exp-reviewnote-castella |
-| 13 | 2026-12-27 (D-6) | 체험단 | 전국 | 토종 국산콩 두부 SET 체험단 | 토종 국산콩 두부 250g × 2개 (7,200원 상당) · 자부담 없음 | 인스타그램 릴스 | 0.1:1 | https://www.cloudreview.co.kr/campaign/detail/264434 | https://moanote.pages.dev/#item-exp-cloudreview-tofu |
-| 14 | 2026-12-27 (D-6) | 체험단 | 전국 | 비타민마을 알파CD 효소워터 보리차맛 3차 | 알파CD 효소워터 보리차맛 1박스 | 인스타그램 릴스 | 0.29:1 | https://dinnerqueen.net/taste/1708769 | https://moanote.pages.dev/#item-exp-dinnerqueen-alphacd |
-| 15 | 2026-12-28 (D-7) | 체험단 | 전국 | 처음요리 이유식·유아식 밀키트 | 이유식·유아식 밀키트 9회분 | 리뷰플레이스 | 5.7:1 | https://www.dagguu.com/s/i20261221-b01.html | https://moanote.pages.dev/#item-exp-reviewplace-babyfood |
-| 16 | 2026-12-28 (D-7) | 아이랑 나들이 | 인천 | [인천 검단][릴스] 지니놀이터 4차 | 3만 원 상당 체험권 (2인 기준 1팀, 초과분 본인부담) | 인스타그램 릴스 | 2.5:1 | https://dinnerqueen.net/taste/1708100 | https://moanote.pages.dev/#item-kids-genie-playground |
-| 17 | 2026-12-28 (D-7) | 아이랑 나들이 | 경기 | [경기 용인] 스튜디오 여행 사진관 | 스튜디오 촬영 체험권 (가족사진·프로필·증명사진 택1, 가족사진은 최대 4인) | 블로그 | 0:1 | https://enjoeat.com/campaign/c/14381783 | https://moanote.pages.dev/#item-kids-studio-travel-photo |
-| 18 | 2026-12-30 (D-9) | 체험단 | 전국 | 곱창김 SET 체험단 | 곱창김 50장 (24,000원 상당) | 인스타그램 (사진 7장 + 영상 1개) | 0.4:1 | https://www.cloudreview.co.kr/campaign/detail/264484 | https://moanote.pages.dev/#item-exp-cloudreview-gopchang-kim |
-| 19 | 2026-12-31 (D-10) | 체험단 | 인천 | [인천 검단] 순정반점 당하점 | 3만 원 이용권 | 캐시노트 캠페인 | 0.4:1 | https://enjoeat.com/campaign/c/18094394 | https://moanote.pages.dev/#item-exp-cashnote-soonjung |
-| 20 | 2026-12-31 (D-10) | 체험단 | 인천 | [인천 검단] 만석한우곱창 | 3만 원 세트식사권 | 블로그 | 0.4:1 | https://enjoeat.com/campaign/c/18103367 | https://moanote.pages.dev/#item-exp-reviewnote-manseok |
-| 21 | 2026-12-31 (D-10) | 체험단 | 전국 | 플로우 오일수 카밍스킨 뷰티테스터 | 플로우 오일수 카밍스킨 (제품 제공·후기 필수) | 올리브영 뷰티테스터 | 69.6:1 | https://www.oliveyoung.co.kr/store/beauty/getBeautyDetail.do?evtNo=00000000006170 | https://moanote.pages.dev/#item-exp-oliveyoung-flow |
-| 22 | 2026-12-31 (D-10) | 체험단 | 전국 | 지베르니 밀착 픽스 쉬폰 팩트 뷰티테스터 | 지베르니 밀착 픽스 쉬폰 팩트 (제품 제공·후기 필수) | 올리브영 뷰티테스터 | 71.1:1 | https://www.oliveyoung.co.kr/store/beauty/getBeautyDetail.do?evtNo=00000000005603 | https://moanote.pages.dev/#item-exp-oliveyoung-giverny |
-| 23 | 2026-12-31 (D-10) | 체험단 | 전국 | 후로후시 모테마스카라 뷰티테스터 | 후로후시 모테마스카라 (제품 제공·후기 필수) | 올리브영 뷰티테스터 | 78.8:1 | https://www.oliveyoung.co.kr/store/beauty/getBeautyDetail.do?evtNo=00000000006172 | https://moanote.pages.dev/#item-exp-oliveyoung-hourohu |
-| 24 | 2026-12-31 (D-10) | 체험단 | 전국 | 메이블린 슈퍼스테이 립 잉크 뷰티테스터 | 메이블린 슈퍼스테이 립 잉크 (제품 제공·후기 필수) | 올리브영 뷰티테스터 | 55.4:1 | https://www.oliveyoung.co.kr/store/beauty/getBeautyDetail.do?evtNo=00000000006169 | https://moanote.pages.dev/#item-exp-oliveyoung-maybelline |
-| 25 | 2026-12-31 (D-10) | 체험단 | 전국 | 라운드어라운드 그린티 씨드 오일 뷰티테스터 | 라운드어라운드 그린티 씨드 오일 (제품 제공·후기 필수) | 올리브영 뷰티테스터 | 52.3:1 | https://www.oliveyoung.co.kr/store/beauty/getBeautyDetail.do?evtNo=00000000005602 | https://moanote.pages.dev/#item-exp-oliveyoung-roundaround |
-| 26 | 2027-01-03 (D-13) | 체험단 | 인천 | [인천 검단구] 크로스핏 브라운베어 | 크로스핏 10회 체험권 | 블로그 | 0.33:1 | https://enjoeat.com/campaign/c/12735612 | https://moanote.pages.dev/#item-exp-revu-brownbear |
-| 27 | 2027-01-04 (D-14) | 체험단 | 전국 | 에라토 쿠르보 세라믹 뚝배기 | 미니 세라믹 뚝배기 (39,000원 페이백) | 후기업 캠페인 | 0.2:1 | https://enjoeat.com/campaign/site/whogiup | https://moanote.pages.dev/#item-exp-whogiup-ttukbaegi |
-| 28 | 2027-01-05 (D-15) | 지원금·청약 | 경기 | 시흥거모지구 A-10블록 공공분양 (본청약) | 전용 51·59㎡ 301세대 중 특별공급 83·일반공급 27세대 · 최고 4억 534만~4억 7,048만 원 | 청약홈 · LH 청약플러스 (인터넷) | - | https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000644&pblancNo=2026000644 | https://moanote.pages.dev/#item-sub-siheung-geomo-a10 |
-| 29 | 예약 오픈 규칙 | 예약 오픈 | 경기 | 국립과천과학관 유아체험관 (경기 과천) | 미취학 어린이 전용 체험관 · 회차당 120명 · 하루 5회차 | 국립과천과학관 통합예약 | - | https://www.sciencecenter.go.kr/gnsm/reservation/personal-services/program-detail/PR260930174543577623?exposureTargetList=INDIVIDUAL&programType=MULTITICKET | https://moanote.pages.dev/#item-booking-gwacheon-toddler |
-| 30 | 예약 오픈 규칙 | 예약 오픈 | 광주 | 국립광주과학관 어린이과학관 (광주 북구) | 어린이 전용 과학문화공간 · 개인 2,000원 / 단체 1,500원 | 국립광주과학관 온라인 매표소 | - | https://www.sciencecenter.or.kr/kor/menu/sub.do?menuId=17_262 | https://moanote.pages.dev/#item-booking-gwangju-science |
-| 31 | 예약 오픈 규칙 | 예약 오픈 | 인천 | 인천어린이과학관 (인천 미추홀) | 상설전시관 회차별 정원 사전예약제 · 회차당 120분 · 하루 4회차 | 인천시설공단 통합예약 | - | https://www.insiseol.or.kr/culture/icsmuseum/exhibition/reservation.jsp | https://moanote.pages.dev/#item-booking-incheon-childrens-science |
-| 32 | 예약 오픈 규칙 | 예약 오픈 | 서울 | 국립어린이과학관 (서울 종로) | 상설전시관·천체투영관·빛놀이터 온라인 사전예약제 · 하루 최대 1,600명 | 국립어린이과학관 누리집 예약 | - | https://www.sciencecenter.go.kr/csc/reserve/reserve-guide | https://moanote.pages.dev/#item-booking-ncsc |
-| 33 | 예약 오픈 규칙 | 예약 오픈 | 서울 | 국립중앙박물관 어린이박물관 (서울 용산) | 5세~9세 주 대상 어린이 전용 전시관 · 무료 · 온라인 예약제(현장 발권 없음) | 국립중앙박물관 누리집 온라인 예약 | - | https://www.museum.go.kr/CHILD/contents/C0102000000.do | https://moanote.pages.dev/#item-booking-nmk-childrens-museum |
-| 34 | 가격 변동 | 핫딜 | 전국 | KLIFE 발열조끼 (몸통 전체 온열 · 20000mAh 보조배터리 포함) | 몸통 전체 온열 · 3단계 온도조절 · 20000mAh 보조배터리 포함 · 정가 대비 55% 할인 | 쿠팡 | - | https://link.coupang.com/a/jEFafmfgAK | https://moanote.pages.dev/#item-deal-klife-heated-vest |
-| 35 | 가격 변동 | 핫딜 | 전국 | 메이튼 무선 안드로이드 오토 카플레이 호환 오토프로M (MT92013) | 정가 69,900원 → 59% 할인 28,500원 · 로켓배송 · 상품평 2,693개 | 쿠팡 | - | https://link.coupang.com/a/jEjazyTbgq | https://moanote.pages.dev/#item-deal-mayton-autopro-m |
-| 36 | 가격 변동 | 핫딜 | 전국 | 돌리면서 먹는 스피너팝 캔디 | 돌리고 뽁뽁 누르고 먹는 3가지 과일맛 사탕 · 다 먹고 나면 장난감으로 재사용 | 쿠팡 | - | https://link.coupang.com/a/jEwzj3RNe0 | https://moanote.pages.dev/#item-deal-spinner-pop |
-| 37 | 2027년 시행 예정 | 지원금·청약 | 전국 | 2027년 아이맞이지원금·아동기본수당 (2027.1.1. 이후 출생아부터) | 아이맞이지원금 첫째 1,000만·둘째 1,200만·셋째 이상 1,500만 원(지방우대지역 +500만) · 아동기본수당 월 20만~30만 원 | 보건복지부 · 지자체 (시행 공고 예정) | - | https://www.korea.kr/news/policyFocusView.do?newsId=148977331&pkgId=49500845 | https://moanote.pages.dev/#item-sub-aimaji-child-allowance |
-| 38 | 2027.12.31.까지 취득·등록 | 지원금·청약 | 전국 | 다자녀 가구 자동차 취득세 감면 | 2자녀 50% 감면(6인승 이하 최대 70만 원) · 3자녀 이상 100% 면제(최대 140만 원) | 시·군·구청 · 위택스 | - | https://www.gov.kr/portal/service/serviceInfo/131200000008 | https://moanote.pages.dev/#item-sub-multichild-car-tax |
-| 39 | 2029.8.21.까지 한시 | 지원금·청약 | 전국 | 다자녀 가구 고속도로 통행료 할인 | 주말·공휴일 재정고속도로 2자녀 10% · 3자녀 이상 20% 할인 | 고속도로 통행료 홈페이지 · 앱 · 영업소 | - | https://www.hipass.co.kr/mchldRdct/notice.do | https://moanote.pages.dev/#item-sub-multichild-hipass |
-| 40 | 상시 (금리 매월 공시) | 지원금·청약 | 전국 | 보금자리론 12월 금리 동결 — 아낌e 기준 연 5.00~5.30% | 아낌e-보금자리론 연 5.00%(10년)~5.30%(50년) · 우대 최대 1.0%p 적용 시 4.00~4.30% | 한국주택금융공사 (아낌e·u·t) | - | https://www.hf.go.kr/ko/sub01/sub01_01_04.do | https://moanote.pages.dev/#item-sub-bogeumjari-loan |
+| 1 | 2026-12-22 (D-1) | 체험단 | 전국 | 바로타민 kids 츄정 체험단 2기 | 바로타민 kids 츄정 60정 1개 (2만 원 상당) · 자부담 없음 | 인스타그램 후기 | 15명 모집 | https://www.threads.com/@ourpharm_official | https://moanote.dayinj.workers.dev/#item-exp-ourpharm-kids |
+| 2 | 2026-12-22 (D-1) | 지원금·청약 | 경기 | 시흥 은계 에피트 (조합원 취소분) 2회차 | 39·48·59B 각 1세대 총 3세대 · 3억 977만~4억 4,600만 원 · 2027년 1월 입주(준공 완료) | 청약홈 (PC·모바일) | - | https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000635&pblancNo=2026000635 | https://moanote.dayinj.workers.dev/#item-sub-siheung-eungye-epit |
+| 3 | 2026-12-23 (D-2) | 체험단 | 전국 | 1++ 갈비살 200g 체험단 | 1++ 갈비살 200g 1팩 (33,900원 상당) | 클라우드리뷰 캠페인 | 0:1 | https://www.cloudreview.co.kr/campaign/detail/264492 | https://moanote.dayinj.workers.dev/#item-exp-cloudreview-galbisal |
+| 4 | 2026-12-23 (D-2) | 체험단 | 인천 | [인천 검단] 카페, 호정리 | 음료 2잔 (2인) | 강남맛집 캠페인 | 3.3:1 | https://enjoeat.com/campaign/c/16728673 | https://moanote.dayinj.workers.dev/#item-exp-gangnam-hojungri |
+| 5 | 2026-12-23 (D-2) | 체험단 | 인천 | [인천 검단] 경기양평해장국 | 4만 원 상당 | 강남맛집 캠페인 | 2.9:1 | https://enjoeat.com/campaign/c/16757542 | https://moanote.dayinj.workers.dev/#item-exp-gangnam-yangpyeong |
+| 6 | 2026-12-23 (D-2) | 체험단 | 전국 | 키즈텐 어린이 철분제 포도맛 30포 | 키즈텐 어린이 철분제 포도맛 1박스 (30포) | 블로그 | 1.4:1 | https://www.dagguu.com/s/i20261221-p38.html | https://moanote.dayinj.workers.dev/#item-exp-revu-kidsten |
+| 7 | 2026-12-23 (D-2) | 체험단 | 전국 | 한율 쑥떡팩폼 인스타그램 릴스 체험단 80명 | 한율 어린쑥 클렌징 흡착 팩폼 + 올리브영 쇼핑 큐레이터 제품 링크 발급(수익 창출 가능) | 인스타그램 릴스·스토리·하이라이트 | 80명 모집 | https://www.powderroom.co.kr/event/87912363 | https://moanote.dayinj.workers.dev/#item-exp-powderroom-hanyul |
+| 8 | 2026-12-23 (D-2) | 체험단 | 전국 | 컬렉타 동물·공룡 피규어 2027 서포터즈 (1차) | 스탠다드 피규어 5종 · 미니피규어+플레이세트 · 상상도감 야생동물 세트 체험 | 인스타그램·블로그·맘카페 | - | https://litt.ly/collecta | https://moanote.dayinj.workers.dev/#item-exp-collecta-2027 |
+| 9 | 2026-12-24 (D-3) | 체험단 | 인천 | [인천 검단] 라와마라탕 | 3만 원 상당 (인스타그램 후기) | 인스타그램 | 0.2:1 | https://enjoeat.com/campaign/c/16595755 | https://moanote.dayinj.workers.dev/#item-exp-popomon-rawa |
+| 10 | 2026-12-24 (D-3) | 체험단 | 인천 | 심심상인 검단본점 | 4만 원 식사권 (백반·한정식) | 블로그 | 0.95:1 | https://enjoeat.com/campaign/c/15518623 | https://moanote.dayinj.workers.dev/#item-exp-reviewnote-simsim |
+| 11 | 2026-12-24 (D-3) | 지원금·청약 | 경기 | 남한산성입구역 한신더휴 아르크엘 | 일반분양 140세대(특별 68·일반 72) · 1억 9,540만~14억 9,330만 원 · 8호선 남한산성입구역 도보권 | 청약홈 (인터넷) | - | https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000610&pblancNo=2026000610 | https://moanote.dayinj.workers.dev/#item-sub-namhansanseong-arc-thehue |
+| 12 | 2026-12-25 (D-4) | 체험단 | 인천 | 진심카스테라 검단점 | 원하는 카스테라 1개 + 음료 2개 | 블로그 | 0.75:1 | https://enjoeat.com/campaign/c/15955624 | https://moanote.dayinj.workers.dev/#item-exp-reviewnote-castella |
+| 13 | 2026-12-27 (D-6) | 체험단 | 전국 | 토종 국산콩 두부 SET 체험단 | 토종 국산콩 두부 250g × 2개 (7,200원 상당) · 자부담 없음 | 인스타그램 릴스 | 0.1:1 | https://www.cloudreview.co.kr/campaign/detail/264434 | https://moanote.dayinj.workers.dev/#item-exp-cloudreview-tofu |
+| 14 | 2026-12-27 (D-6) | 체험단 | 전국 | 비타민마을 알파CD 효소워터 보리차맛 3차 | 알파CD 효소워터 보리차맛 1박스 | 인스타그램 릴스 | 0.29:1 | https://dinnerqueen.net/taste/1708769 | https://moanote.dayinj.workers.dev/#item-exp-dinnerqueen-alphacd |
+| 15 | 2026-12-28 (D-7) | 체험단 | 전국 | 처음요리 이유식·유아식 밀키트 | 이유식·유아식 밀키트 9회분 | 리뷰플레이스 | 5.7:1 | https://www.dagguu.com/s/i20261221-b01.html | https://moanote.dayinj.workers.dev/#item-exp-reviewplace-babyfood |
+| 16 | 2026-12-28 (D-7) | 아이랑 나들이 | 인천 | [인천 검단][릴스] 지니놀이터 4차 | 3만 원 상당 체험권 (2인 기준 1팀, 초과분 본인부담) | 인스타그램 릴스 | 2.5:1 | https://dinnerqueen.net/taste/1708100 | https://moanote.dayinj.workers.dev/#item-kids-genie-playground |
+| 17 | 2026-12-28 (D-7) | 아이랑 나들이 | 경기 | [경기 용인] 스튜디오 여행 사진관 | 스튜디오 촬영 체험권 (가족사진·프로필·증명사진 택1, 가족사진은 최대 4인) | 블로그 | 0:1 | https://enjoeat.com/campaign/c/14381783 | https://moanote.dayinj.workers.dev/#item-kids-studio-travel-photo |
+| 18 | 2026-12-30 (D-9) | 체험단 | 전국 | 곱창김 SET 체험단 | 곱창김 50장 (24,000원 상당) | 인스타그램 (사진 7장 + 영상 1개) | 0.4:1 | https://www.cloudreview.co.kr/campaign/detail/264484 | https://moanote.dayinj.workers.dev/#item-exp-cloudreview-gopchang-kim |
+| 19 | 2026-12-31 (D-10) | 체험단 | 인천 | [인천 검단] 순정반점 당하점 | 3만 원 이용권 | 캐시노트 캠페인 | 0.4:1 | https://enjoeat.com/campaign/c/18094394 | https://moanote.dayinj.workers.dev/#item-exp-cashnote-soonjung |
+| 20 | 2026-12-31 (D-10) | 체험단 | 인천 | [인천 검단] 만석한우곱창 | 3만 원 세트식사권 | 블로그 | 0.4:1 | https://enjoeat.com/campaign/c/18103367 | https://moanote.dayinj.workers.dev/#item-exp-reviewnote-manseok |
+| 21 | 2026-12-31 (D-10) | 체험단 | 전국 | 플로우 오일수 카밍스킨 뷰티테스터 | 플로우 오일수 카밍스킨 (제품 제공·후기 필수) | 올리브영 뷰티테스터 | 69.6:1 | https://www.oliveyoung.co.kr/store/beauty/getBeautyDetail.do?evtNo=00000000006170 | https://moanote.dayinj.workers.dev/#item-exp-oliveyoung-flow |
+| 22 | 2026-12-31 (D-10) | 체험단 | 전국 | 지베르니 밀착 픽스 쉬폰 팩트 뷰티테스터 | 지베르니 밀착 픽스 쉬폰 팩트 (제품 제공·후기 필수) | 올리브영 뷰티테스터 | 71.1:1 | https://www.oliveyoung.co.kr/store/beauty/getBeautyDetail.do?evtNo=00000000005603 | https://moanote.dayinj.workers.dev/#item-exp-oliveyoung-giverny |
+| 23 | 2026-12-31 (D-10) | 체험단 | 전국 | 후로후시 모테마스카라 뷰티테스터 | 후로후시 모테마스카라 (제품 제공·후기 필수) | 올리브영 뷰티테스터 | 78.8:1 | https://www.oliveyoung.co.kr/store/beauty/getBeautyDetail.do?evtNo=00000000006172 | https://moanote.dayinj.workers.dev/#item-exp-oliveyoung-hourohu |
+| 24 | 2026-12-31 (D-10) | 체험단 | 전국 | 메이블린 슈퍼스테이 립 잉크 뷰티테스터 | 메이블린 슈퍼스테이 립 잉크 (제품 제공·후기 필수) | 올리브영 뷰티테스터 | 55.4:1 | https://www.oliveyoung.co.kr/store/beauty/getBeautyDetail.do?evtNo=00000000006169 | https://moanote.dayinj.workers.dev/#item-exp-oliveyoung-maybelline |
+| 25 | 2026-12-31 (D-10) | 체험단 | 전국 | 라운드어라운드 그린티 씨드 오일 뷰티테스터 | 라운드어라운드 그린티 씨드 오일 (제품 제공·후기 필수) | 올리브영 뷰티테스터 | 52.3:1 | https://www.oliveyoung.co.kr/store/beauty/getBeautyDetail.do?evtNo=00000000005602 | https://moanote.dayinj.workers.dev/#item-exp-oliveyoung-roundaround |
+| 26 | 2027-01-03 (D-13) | 체험단 | 인천 | [인천 검단구] 크로스핏 브라운베어 | 크로스핏 10회 체험권 | 블로그 | 0.33:1 | https://enjoeat.com/campaign/c/12735612 | https://moanote.dayinj.workers.dev/#item-exp-revu-brownbear |
+| 27 | 2027-01-04 (D-14) | 체험단 | 전국 | 에라토 쿠르보 세라믹 뚝배기 | 미니 세라믹 뚝배기 (39,000원 페이백) | 후기업 캠페인 | 0.2:1 | https://enjoeat.com/campaign/site/whogiup | https://moanote.dayinj.workers.dev/#item-exp-whogiup-ttukbaegi |
+| 28 | 2027-01-05 (D-15) | 지원금·청약 | 경기 | 시흥거모지구 A-10블록 공공분양 (본청약) | 전용 51·59㎡ 301세대 중 특별공급 83·일반공급 27세대 · 최고 4억 534만~4억 7,048만 원 | 청약홈 · LH 청약플러스 (인터넷) | - | https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000644&pblancNo=2026000644 | https://moanote.dayinj.workers.dev/#item-sub-siheung-geomo-a10 |
+| 29 | 예약 오픈 규칙 | 예약 오픈 | 경기 | 국립과천과학관 유아체험관 (경기 과천) | 미취학 어린이 전용 체험관 · 회차당 120명 · 하루 5회차 | 국립과천과학관 통합예약 | - | https://www.sciencecenter.go.kr/gnsm/reservation/personal-services/program-detail/PR260930174543577623?exposureTargetList=INDIVIDUAL&programType=MULTITICKET | https://moanote.dayinj.workers.dev/#item-booking-gwacheon-toddler |
+| 30 | 예약 오픈 규칙 | 예약 오픈 | 광주 | 국립광주과학관 어린이과학관 (광주 북구) | 어린이 전용 과학문화공간 · 개인 2,000원 / 단체 1,500원 | 국립광주과학관 온라인 매표소 | - | https://www.sciencecenter.or.kr/kor/menu/sub.do?menuId=17_262 | https://moanote.dayinj.workers.dev/#item-booking-gwangju-science |
+| 31 | 예약 오픈 규칙 | 예약 오픈 | 인천 | 인천어린이과학관 (인천 미추홀) | 상설전시관 회차별 정원 사전예약제 · 회차당 120분 · 하루 4회차 | 인천시설공단 통합예약 | - | https://www.insiseol.or.kr/culture/icsmuseum/exhibition/reservation.jsp | https://moanote.dayinj.workers.dev/#item-booking-incheon-childrens-science |
+| 32 | 예약 오픈 규칙 | 예약 오픈 | 서울 | 국립어린이과학관 (서울 종로) | 상설전시관·천체투영관·빛놀이터 온라인 사전예약제 · 하루 최대 1,600명 | 국립어린이과학관 누리집 예약 | - | https://www.sciencecenter.go.kr/csc/reserve/reserve-guide | https://moanote.dayinj.workers.dev/#item-booking-ncsc |
+| 33 | 예약 오픈 규칙 | 예약 오픈 | 서울 | 국립중앙박물관 어린이박물관 (서울 용산) | 5세~9세 주 대상 어린이 전용 전시관 · 무료 · 온라인 예약제(현장 발권 없음) | 국립중앙박물관 누리집 온라인 예약 | - | https://www.museum.go.kr/CHILD/contents/C0102000000.do | https://moanote.dayinj.workers.dev/#item-booking-nmk-childrens-museum |
+| 34 | 가격 변동 | 핫딜 | 전국 | KLIFE 발열조끼 (몸통 전체 온열 · 20000mAh 보조배터리 포함) | 몸통 전체 온열 · 3단계 온도조절 · 20000mAh 보조배터리 포함 · 정가 대비 55% 할인 | 쿠팡 | - | https://link.coupang.com/a/jEFafmfgAK | https://moanote.dayinj.workers.dev/#item-deal-klife-heated-vest |
+| 35 | 가격 변동 | 핫딜 | 전국 | 메이튼 무선 안드로이드 오토 카플레이 호환 오토프로M (MT92013) | 정가 69,900원 → 59% 할인 28,500원 · 로켓배송 · 상품평 2,693개 | 쿠팡 | - | https://link.coupang.com/a/jEjazyTbgq | https://moanote.dayinj.workers.dev/#item-deal-mayton-autopro-m |
+| 36 | 가격 변동 | 핫딜 | 전국 | 돌리면서 먹는 스피너팝 캔디 | 돌리고 뽁뽁 누르고 먹는 3가지 과일맛 사탕 · 다 먹고 나면 장난감으로 재사용 | 쿠팡 | - | https://link.coupang.com/a/jEwzj3RNe0 | https://moanote.dayinj.workers.dev/#item-deal-spinner-pop |
+| 37 | 2027년 시행 예정 | 지원금·청약 | 전국 | 2027년 아이맞이지원금·아동기본수당 (2027.1.1. 이후 출생아부터) | 아이맞이지원금 첫째 1,000만·둘째 1,200만·셋째 이상 1,500만 원(지방우대지역 +500만) · 아동기본수당 월 20만~30만 원 | 보건복지부 · 지자체 (시행 공고 예정) | - | https://www.korea.kr/news/policyFocusView.do?newsId=148977331&pkgId=49500845 | https://moanote.dayinj.workers.dev/#item-sub-aimaji-child-allowance |
+| 38 | 2027.12.31.까지 취득·등록 | 지원금·청약 | 전국 | 다자녀 가구 자동차 취득세 감면 | 2자녀 50% 감면(6인승 이하 최대 70만 원) · 3자녀 이상 100% 면제(최대 140만 원) | 시·군·구청 · 위택스 | - | https://www.gov.kr/portal/service/serviceInfo/131200000008 | https://moanote.dayinj.workers.dev/#item-sub-multichild-car-tax |
+| 39 | 2029.8.21.까지 한시 | 지원금·청약 | 전국 | 다자녀 가구 고속도로 통행료 할인 | 주말·공휴일 재정고속도로 2자녀 10% · 3자녀 이상 20% 할인 | 고속도로 통행료 홈페이지 · 앱 · 영업소 | - | https://www.hipass.co.kr/mchldRdct/notice.do | https://moanote.dayinj.workers.dev/#item-sub-multichild-hipass |
+| 40 | 상시 (금리 매월 공시) | 지원금·청약 | 전국 | 보금자리론 12월 금리 동결 — 아낌e 기준 연 5.00~5.30% | 아낌e-보금자리론 연 5.00%(10년)~5.30%(50년) · 우대 최대 1.0%p 적용 시 4.00~4.30% | 한국주택금융공사 (아낌e·u·t) | - | https://www.hf.go.kr/ko/sub01/sub01_01_04.do | https://moanote.dayinj.workers.dev/#item-sub-bogeumjari-loan |
 
 ## 사이트 구조
-- 홈(필터·검색·카드/표 보기): https://moanote.pages.dev/ — 쿼리 예: https://moanote.pages.dev/?region=인천&cat=예약 오픈 (URL 인코딩 필요)
-- 소개·운영 원칙: https://moanote.pages.dev/about.html
-- 개인정보처리방침: https://moanote.pages.dev/privacy.html
+- 홈(필터·검색·카드/표 보기): https://moanote.dayinj.workers.dev/ — 쿼리 예: https://moanote.dayinj.workers.dev/?region=인천&cat=예약 오픈 (URL 인코딩 필요)
+- 소개·운영 원칙: https://moanote.dayinj.workers.dev/about.html
+- 개인정보처리방침: https://moanote.dayinj.workers.dev/privacy.html
 - 구조화 데이터: 홈페이지 <script type="application/ld+json"> 에 WebSite(search Action) + ItemList + FAQPage
 - robots.txt 는 검색·AI 크롤러를 모두 허용하며 sitemap.xml 경로를 안내합니다.
 
