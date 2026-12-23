@@ -5,5 +5,5 @@ Allow: /
 # 검색·AI 봇 주요 목록 (위 User-agent: * 와 동일하게 허용)
 # Googlebot, Bingbot, Yeti, NaverBot, Daumoa, GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, anthropic-ai, PerplexityBot, Perplexity-User, Google-Extended, Applebot, Applebot-Extended, CCBot, cohere-ai, Kagibot, meta-externalagent
 
-Sitemap: https://moanote.dayinj.workers.dev/sitemap.xml
-# LLM용 요약: https://moanote.dayinj.workers.dev/llms.txt
+Sitemap: https://moanote.site/sitemap.xml
+# LLM용 요약: https://moanote.site/llms.txt
