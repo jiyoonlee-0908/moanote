@@ -355,7 +355,7 @@ def cover_html(item: dict, cat_key: str | None = None, label: str | None = None)
         credit = item.get("imageCredit") or "한국관광공사"
         photo = (
             '<span class="cover-photo">'
-            f'<img class="cover-img" src="{esc(item["image"])}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.remove()">'
+            f'<img class="cover-img" src="{esc(item["image"])}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()">'
             f'<span class="cover-credit">사진: {esc(credit)}</span>'
             '</span>'
         )

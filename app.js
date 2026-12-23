@@ -437,7 +437,7 @@
       '<span class="cover-kind">' + esc(spec[1]) + '</span></span>';
     var photo = "";
     if (item.image) {
-      photo = '<span class="cover-photo"><img class="cover-img" src="' + esc(item.image) + '" alt="" loading="lazy" decoding="async" onerror="this.parentNode.remove()">' +
+      photo = '<span class="cover-photo"><img class="cover-img" src="' + esc(item.image) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()">' +
         '<span class="cover-credit">사진: ' + esc(item.imageCredit || "한국관광공사") + '</span></span>';
     }
     return '<div class="card-cover" data-cover>' + fb + photo + saveBtnHtml(item) + '</div>';

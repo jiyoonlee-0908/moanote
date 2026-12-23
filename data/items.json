@@ -30,7 +30,9 @@
    "sourceName": "클라우드리뷰 캠페인",
    "listedAt": "2026-12-21",
    "checkedAt": "2026-12-21",
-   "note": "클라우드리뷰 회원 로그인 후 신청 · 제품 활용 요리 과정·완성 사진/영상 필수"
+   "note": "클라우드리뷰 회원 로그인 후 신청 · 제품 활용 요리 과정·완성 사진/영상 필수",
+   "image": "https://api.cloudreview.co.kr/campaign/46196/main_image/336ac2affce1380df6cb97a8d41f59ef.jpg",
+   "imageCredit": "클라우드리뷰"
   },
   {
    "id": "exp-dinnerqueen-alphacd",
@@ -59,7 +61,9 @@
    "sourceName": "디너의여왕",
    "listedAt": "2026-12-21",
    "checkedAt": "2026-12-21",
-   "note": "디너의여왕 로그인 후 신청 · 타 플랫폼 동일 제품 중복 지원 불가"
+   "note": "디너의여왕 로그인 후 신청 · 타 플랫폼 동일 제품 중복 지원 불가",
+   "image": "https://dq-files.gcdn.ntruss.com/sales/01a1e34f-42d4-75f6-a422-b0776838b674.jpg",
+   "imageCredit": "디너의여왕"
   },
   {
    "id": "exp-collecta-2027",
@@ -89,7 +93,9 @@
    ],
    "sourceName": "컬렉타 코리아 인스타그램(@collecta_korea)",
    "listedAt": "2026-12-15",
-   "checkedAt": "2026-12-21"
+   "checkedAt": "2026-12-21",
+   "image": "https://cdn.litt.ly/images/ycXvSy23QdoPwuyrMA5ISxmxg9AvvHSp",
+   "imageCredit": "컬렉타 코리아"
   },
   {
    "id": "exp-reviewnote-castella",
@@ -115,7 +121,9 @@
    "sourceName": "리뷰노트 캠페인",
    "listedAt": "2026-12-21",
    "checkedAt": "2026-12-23",
-   "note": "리뷰노트 로그인 후 신청"
+   "note": "리뷰노트 로그인 후 신청",
+   "image": "https://firebasestorage.googleapis.com/v0/b/reviewnote-e92d9.appspot.com/o/campaigns%2F747487ca-1a54-4733-a9f1-32e26cf6ec20?alt=media",
+   "imageCredit": "리뷰노트"
   },
   {
    "id": "exp-reviewnote-simsim",
@@ -140,7 +148,9 @@
    "linkType": "origin",
    "sourceName": "리뷰노트 캠페인",
    "listedAt": "2026-12-21",
-   "checkedAt": "2026-12-23"
+   "checkedAt": "2026-12-23",
+   "image": "https://firebasestorage.googleapis.com/v0/b/reviewnote-e92d9.appspot.com/o/campaigns%2F9a69b611-805a-4146-82a0-364fae7919dd?alt=media",
+   "imageCredit": "리뷰노트"
   },
   {
    "id": "exp-revu-kidsten",
@@ -167,7 +177,9 @@
    "sourceName": "레뷰 캠페인",
    "listedAt": "2026-12-21",
    "checkedAt": "2026-12-23",
-   "note": "레뷰 로그인 후 신청 (로그인하면 해당 공고로 이동)"
+   "note": "레뷰 로그인 후 신청 (로그인하면 해당 공고로 이동)",
+   "image": "https://files.weble.net/campaign/data/1456600/thumb200.jpg",
+   "imageCredit": "레뷰"
   },
   {
    "id": "exp-revu-brownbear",
@@ -193,7 +205,9 @@
    "sourceName": "레뷰 캠페인",
    "listedAt": "2026-12-21",
    "checkedAt": "2026-12-23",
-   "note": "레뷰 로그인 후 신청 (로그인하면 해당 공고로 이동)"
+   "note": "레뷰 로그인 후 신청 (로그인하면 해당 공고로 이동)",
+   "image": "https://files.weble.net/campaign/data/1456485/thumb200.jpg",
+   "imageCredit": "레뷰"
   },
   {
    "id": "kids-genie-playground",
@@ -289,7 +303,9 @@
    "linkType": "origin",
    "sourceName": "올리브영 공식 뷰티테스터",
    "listedAt": "2026-12-16",
-   "checkedAt": "2026-12-21"
+   "checkedAt": "2026-12-21",
+   "image": "https://image.oliveyoung.co.kr/uploads/images//event/9200528497686457192.jpg",
+   "imageCredit": "올리브영"
   },
   {
    "id": "exp-oliveyoung-maybelline",
@@ -317,7 +333,9 @@
    "linkType": "origin",
    "sourceName": "올리브영 공식 뷰티테스터 (evtNo 6169)",
    "listedAt": "2026-12-16",
-   "checkedAt": "2026-12-21"
+   "checkedAt": "2026-12-21",
+   "image": "https://image.oliveyoung.co.kr/uploads/images//event/3853583132668944508.jpg",
+   "imageCredit": "올리브영"
   },
   {
    "id": "exp-oliveyoung-flow",
@@ -345,7 +363,9 @@
    "linkType": "origin",
    "sourceName": "올리브영 공식 뷰티테스터 (evtNo 6170)",
    "listedAt": "2026-12-16",
-   "checkedAt": "2026-12-21"
+   "checkedAt": "2026-12-21",
+   "image": "https://image.oliveyoung.co.kr/uploads/images//event/6838093186310146233.jpg",
+   "imageCredit": "올리브영"
   },
   {
    "id": "exp-oliveyoung-giverny",
@@ -373,7 +393,9 @@
    "linkType": "origin",
    "sourceName": "올리브영 공식 뷰티테스터 (evtNo 5603)",
    "listedAt": "2026-12-16",
-   "checkedAt": "2026-12-21"
+   "checkedAt": "2026-12-21",
+   "image": "https://image.oliveyoung.co.kr/uploads/images//event/3863931618225412952.jpg",
+   "imageCredit": "올리브영"
   },
   {
    "id": "exp-oliveyoung-hourohu",
@@ -401,7 +423,9 @@
    "linkType": "origin",
    "sourceName": "올리브영 공식 뷰티테스터 (evtNo 6172)",
    "listedAt": "2026-12-16",
-   "checkedAt": "2026-12-21"
+   "checkedAt": "2026-12-21",
+   "image": "https://image.oliveyoung.co.kr/uploads/images//event/4155421711676562638.jpg",
+   "imageCredit": "올리브영"
   },
   {
    "id": "exp-powderroom-hanyul",
@@ -429,7 +453,9 @@
    "linkType": "origin",
    "sourceName": "파우더룸 이벤트",
    "listedAt": "2026-12-17",
-   "checkedAt": "2026-12-21"
+   "checkedAt": "2026-12-21",
+   "image": "https://image-prd.powderroom.co.kr/event/20261210/a06ef751-b2cc-42da-901d-ae31b87aa104.jpg?quality=100&type=w&w=1200&anilimit=100",
+   "imageCredit": "파우더룸"
   },
   {
    "id": "exp-cloudreview-gopchang-kim",
@@ -456,7 +482,9 @@
    "sourceName": "클라우드리뷰 캠페인",
    "listedAt": "2026-12-21",
    "checkedAt": "2026-12-21",
-   "note": "가이드에 '구매평 무통장' 문구가 있어 자부담 여부를 확인한 뒤 신청하세요."
+   "note": "가이드에 '구매평 무통장' 문구가 있어 자부담 여부를 확인한 뒤 신청하세요.",
+   "image": "https://api.cloudreview.co.kr/campaign/70659/main_image/4d4343edb9aa5028749898144340df7a.jpg",
+   "imageCredit": "클라우드리뷰"
   },
   {
    "id": "exp-cloudreview-galbisal",
@@ -482,7 +510,9 @@
    "linkType": "origin",
    "sourceName": "클라우드리뷰 캠페인",
    "listedAt": "2026-12-21",
-   "checkedAt": "2026-12-21"
+   "checkedAt": "2026-12-21",
+   "image": "https://api.cloudreview.co.kr/campaign/59763/main_image/5f0ccb72e7858246c80937ee0f14c2a9.jpg",
+   "imageCredit": "클라우드리뷰"
   },
   {
    "id": "exp-cashnote-soonjung",
@@ -506,7 +536,9 @@
    "linkType": "origin",
    "sourceName": "캐시노트 우리가게 체험단",
    "listedAt": "2026-12-21",
-   "checkedAt": "2026-12-23"
+   "checkedAt": "2026-12-23",
+   "image": "https://influence-assets.cashnote.kr/advertiser/d3265aa6-bf21-4742-896d-e042c06fe2d3.jpg?q=75&t=contain&w=1000",
+   "imageCredit": "캐시노트"
   },
   {
    "id": "exp-reviewnote-manseok",
@@ -530,7 +562,9 @@
    "linkType": "origin",
    "sourceName": "리뷰노트 캠페인",
    "listedAt": "2026-12-21",
-   "checkedAt": "2026-12-23"
+   "checkedAt": "2026-12-23",
+   "image": "https://firebasestorage.googleapis.com/v0/b/reviewnote-e92d9.appspot.com/o/campaigns%2F2141a11c-38ef-4fb6-b435-f8bf5ef73ace?alt=media",
+   "imageCredit": "리뷰노트"
   },
   {
    "id": "exp-popomon-rawa",
@@ -555,7 +589,9 @@
    "linkType": "origin",
    "sourceName": "포포몬 캠페인",
    "listedAt": "2026-12-21",
-   "checkedAt": "2026-12-23"
+   "checkedAt": "2026-12-23",
+   "image": "https://d17jwiodubhsh2.cloudfront.net/UPLOAD/CAMPAIGN_THUMB/20261217_093144_PI3bezp_188507.jpg",
+   "imageCredit": "포포몬"
   },
   {
    "id": "exp-gangnam-hojungri",
@@ -579,7 +615,9 @@
    "linkType": "origin",
    "sourceName": "강남맛집 캠페인",
    "listedAt": "2026-12-21",
-   "checkedAt": "2026-12-23"
+   "checkedAt": "2026-12-23",
+   "image": "https://gangnam-review.net/data/file/cmp/2026/12/16/thumb-cmp_2391173-deaeefb233846a09d09f0a791936445f3bf72dd7_760x.png",
+   "imageCredit": "강남맛집"
   },
   {
    "id": "exp-gangnam-yangpyeong",
@@ -603,7 +641,9 @@
    "linkType": "origin",
    "sourceName": "강남맛집 캠페인",
    "listedAt": "2026-12-21",
-   "checkedAt": "2026-12-23"
+   "checkedAt": "2026-12-23",
+   "image": "https://gangnam-review.net/data/file/cmp/2026/12/16/thumb-cmp_2391899-5550b85160b1d600fb94b5db70e918095f046584_760x.jpg",
+   "imageCredit": "강남맛집"
   },
   {
    "id": "exp-reviewplace-babyfood",
@@ -627,7 +667,9 @@
    "linkType": "origin",
    "sourceName": "리뷰플레이스 캠페인",
    "listedAt": "2026-12-21",
-   "checkedAt": "2026-12-23"
+   "checkedAt": "2026-12-23",
+   "image": "https://cdn.cdnreviewplace.co.kr/data/file/product/2026/12/01/thumb-324443_0_fdf4cac6c9ab6b61_420x420.jpg",
+   "imageCredit": "리뷰플레이스"
   },
   {
    "id": "exp-whogiup-ttukbaegi",
@@ -652,7 +694,9 @@
    "linkType": "origin",
    "sourceName": "후기업 캠페인",
    "listedAt": "2026-12-21",
-   "checkedAt": "2026-12-23"
+   "checkedAt": "2026-12-23",
+   "image": "https://s.whogiup.com/admin_upload/jkzmjPOu003PDo2V52XuItUXY3yN9zZoPCpc4qTm.png",
+   "imageCredit": "후기업"
   },
   {
    "id": "booking-nmk-childrens-museum",
@@ -683,7 +727,9 @@
    "sourceName": "국립중앙박물관 어린이박물관 공식 누리집",
    "listedAt": "2026-12-21",
    "checkedAt": "2026-12-21",
-   "note": "예약 오픈 시각·운영 회차는 공식 공지로 바뀔 수 있어 방문 전 예약 페이지에서 다시 확인하세요."
+   "note": "예약 오픈 시각·운영 회차는 공식 공지로 바뀔 수 있어 방문 전 예약 페이지에서 다시 확인하세요.",
+   "image": "https://www.museum.go.kr/afile/previewOriginal/fileMng_CHILD26090447263w3UyJ?siteCode=CHILD",
+   "imageCredit": "국립중앙박물관"
   },
   {
    "id": "booking-ncsc",
@@ -719,7 +765,9 @@
    ],
    "sourceName": "국립어린이과학관 공식 누리집",
    "listedAt": "2026-12-21",
-   "checkedAt": "2026-12-21"
+   "checkedAt": "2026-12-21",
+   "image": "https://access.visitkorea.or.kr/bfvk_img/call?cmd=VIEW&id=0ee16fc6-8b35-4b0c-9583-284fcd416f20&v=19044548",
+   "imageCredit": "한국관광공사"
   },
   {
    "id": "booking-gwacheon-toddler",
@@ -749,7 +797,9 @@
    "linkType": "official",
    "sourceName": "국립과천과학관 통합예약",
    "listedAt": "2026-12-21",
-   "checkedAt": "2026-12-21"
+   "checkedAt": "2026-12-21",
+   "image": "https://access.visitkorea.or.kr/bfvk_img/call?cmd=VIEW&id=105186ef-6fbf-4cf4-969b-cf746f375e3d&v=18212656",
+   "imageCredit": "한국관광공사"
   },
   {
    "id": "booking-incheon-childrens-science",
@@ -786,7 +836,9 @@
    ],
    "sourceName": "인천시설공단 어린이과학관 공식 누리집",
    "listedAt": "2026-12-21",
-   "checkedAt": "2026-12-21"
+   "checkedAt": "2026-12-21",
+   "image": "https://www.insiseol.or.kr/culture/icsmuseum/img/main/visual.gif",
+   "imageCredit": "인천어린이과학관"
   },
   {
    "id": "booking-gwangju-science",
@@ -822,7 +874,9 @@
    ],
    "sourceName": "국립광주과학관 공식 누리집",
    "listedAt": "2026-12-21",
-   "checkedAt": "2026-12-21"
+   "checkedAt": "2026-12-21",
+   "image": "https://access.visitkorea.or.kr/bfvk_img/call?cmd=VIEW&id=0d49a98b-06b7-4e47-9392-2ad331bd327f&v=18170645",
+   "imageCredit": "한국관광공사"
   },
   {
    "id": "sub-siheung-geomo-a10",
@@ -1274,7 +1328,9 @@
    "disclosure": "쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
    "sourceName": "쿠팡 상품 9050459517 (2026-12-21 확인)",
    "listedAt": "2026-12-21",
-   "checkedAt": "2026-12-21"
+   "checkedAt": "2026-12-21",
+   "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/800x800ex/image/retail/images/331101153807987-bdb14fb0-a846-41d4-85a7-4cac75c71e1e.jpg",
+   "imageCredit": "쿠팡"
   },
   {
    "id": "deal-klife-heated-vest",
@@ -1298,7 +1354,9 @@
    "disclosure": "쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
    "sourceName": "쿠팡 상품 9138901263 (2026-12-21 확인)",
    "listedAt": "2026-12-21",
-   "checkedAt": "2026-12-21"
+   "checkedAt": "2026-12-21",
+   "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/e0e7/2dd83bb16211d4a0bdbfbef63f9f8ebdf541bb55dd5a336ba8cc06e73a01.png",
+   "imageCredit": "쿠팡"
   },
   {
    "id": "deal-spinner-pop",
@@ -1322,7 +1380,9 @@
    "disclosure": "쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
    "sourceName": "쿠팡 파트너스 링크 (2026-12-21 확인)",
    "listedAt": "2026-12-21",
-   "checkedAt": "2026-12-21"
+   "checkedAt": "2026-12-21",
+   "image": "https://daldaldome.com/web/product/big/202508/11a0680baeaf0911fa0dddc22841c282.jpg",
+   "imageCredit": "달달몰"
   },
   {
    "id": "gov24-611000000116",
