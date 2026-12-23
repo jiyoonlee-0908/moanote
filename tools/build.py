@@ -41,9 +41,12 @@ TOOLS = ROOT / "tools"
 CAT_CLASS = {
     "체험단": "cat-exp",
     "예약 오픈": "cat-book",
-    "지원금·청약": "cat-sub",
+    "지원금": "cat-sub",
+    "청약": "cat-housing",
     "핫딜": "cat-deal",
     "아이랑 나들이": "cat-kids",
+    # data/items.json 원본 분류(지원금·청약)도 그대로 받아 둔다.
+    "지원금·청약": "cat-sub",
 }
 WEEKDAYS = ["월", "화", "수", "목", "금", "토", "일"]
 STATIC_CARD_LIMIT = 24  # 첫 화면에 정적으로 넣는 카드 수 (app.js "더 보기"와 동일)
@@ -205,8 +208,32 @@ def card_highlights(item: dict) -> list:
     return out
 
 
+def is_cheongyak(item: dict) -> bool:
+    """청약홈에 올라온 실제 주택 청약·분양 공고만 청약으로 본다.
+    (보금자리론·다자녀 감면·전세대출 등 정책·대출은 지원금에 남는다)"""
+    if item.get("category") == "청약":
+        return True
+    ch = (item.get("channel") or "").strip()
+    src = (item.get("sourceName") or "").strip()
+    return ch.startswith("청약홈") or src.startswith("청약홈")
+
+
+def tab_of(item: dict) -> str:
+    """홈 카테고리 탭에서 보여 줄 분류. data/items.json 의 '지원금·청약'을 지원금/청약으로 나눈다."""
+    cat = item.get("category") or ""
+    if cat == "청약":
+        return "청약"
+    if cat == "지원금·청약":
+        return "청약" if is_cheongyak(item) else "지원금"
+    return cat
+
+
+def tab_class(item: dict) -> str:
+    return CAT_CLASS.get(tab_of(item)) or CAT_CLASS.get(item.get("category", ""), "")
+
+
 def categories_of(item: dict) -> list:
-    out = [item["category"]]
+    out = [tab_of(item)]
     for t in item.get("tags", []) or []:
         if t not in out:
             out.append(t)
@@ -214,7 +241,16 @@ def categories_of(item: dict) -> list:
 
 
 def matches_category(item: dict, cat: str) -> bool:
-    return cat == "전체" or cat in categories_of(item)
+    if cat == "전체":
+        # 전체에서는 청약을 숨긴다. 청약은 '청약' 탭을 눌렀을 때만 보인다.
+        return not is_cheongyak(item)
+    if cat == "청약":
+        return is_cheongyak(item)
+    if cat == "지원금":
+        return item.get("category") in ("지원금·청약", "지원금") and not is_cheongyak(item)
+    if cat == "지원금·청약":
+        return item.get("category") == "지원금·청약"
+    return cat in categories_of(item)
 
 
 def link_label(item: dict) -> str:
@@ -249,7 +285,7 @@ def noscript_list_html(items: list, as_of: date, urgent_days: int) -> str:
         d = dday_info(it, as_of, urgent_days)
         status = f"{it['deadline']} ({d['label']})" if it.get("deadline") else (it.get("statusLabel") or "상시")
         rows.append(
-            f'        <li><span class="ns-meta">[{esc(it["region"])}·{esc(it["category"])}]</span> '
+            f'        <li><span class="ns-meta">[{esc(it["region"])}·{esc(tab_of(it))}]</span> '
             f'<a href="{esc(it["url"])}" target="_blank" rel="noopener noreferrer nofollow">{esc(it["title"])}</a> '
             f'<span class="ns-meta">— {esc(it["provider"])} · {esc(status)}</span></li>'
         )
@@ -321,7 +357,7 @@ def card_html(item: dict, as_of: date, urgent_days: int) -> str:
         f'<article class="card{" is-ended" if d.get("ended") else ""}" id="item-{esc(item["id"])}" data-id="{esc(item["id"])}">',
         '<div class="card-badges">'
         f'<span class="badge badge-region">{esc(item["region"])}</span>'
-        f'<span class="badge badge-cat {CAT_CLASS.get(item["category"], "")}">{esc(item["category"])}</span>'
+        f'<span class="badge badge-cat {tab_class(item)}">{esc(tab_of(item))}</span>'
         f"{tags}"
         f'<span class="dday {d["cls"]}">{esc(d["label"])}</span>'
         "</div>",
@@ -356,7 +392,7 @@ def category_tabs_html(cfg: dict, items: list) -> str:
     out = []
     for c in cfg["categories"]:
         cid = c["id"]
-        n = len(items) if cid == "전체" else sum(1 for i in items if matches_category(i, cid))
+        n = sum(1 for i in items if matches_category(i, cid))
         active = cid == "전체"
         out.append(
             f'    <button type="button" class="tab" role="tab" data-cat="{esc(cid)}" '
@@ -368,8 +404,9 @@ def category_tabs_html(cfg: dict, items: list) -> str:
 
 def region_chips_html(cfg: dict, items: list) -> str:
     out = []
+    pool = [i for i in items if not is_cheongyak(i)]
     for r in cfg["regions"]:
-        n = len(items) if r == "전국" else sum(1 for i in items if i["region"] == r)
+        n = len(pool) if r == "전국" else sum(1 for i in pool if i["region"] == r)
         active = r == "전국"
         zero = " zero" if n == 0 else ""
         out.append(
@@ -385,7 +422,8 @@ def category_guide_html(cfg: dict, items: list) -> str:
     kickers = {
         "체험단": "REVIEW",
         "예약 오픈": "BOOKING",
-        "지원금·청약": "BENEFIT",
+        "지원금": "BENEFIT",
+        "청약": "HOUSING",
         "핫딜": "DEAL",
         "아이랑 나들이": "KIDS",
     }
@@ -427,6 +465,12 @@ def faq_list(cfg: dict, items: list) -> list[tuple[str, str]]:
             "핫딜 카테고리의 일부 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다. 구매 가격에는 영향이 없으며, 가격은 수시로 변동됩니다.",
         ),
         (
+            "청약 공고는 어디서 보나요?",
+            f"아파트 청약·분양 공고 {sum(1 for i in items if is_cheongyak(i))}건은 홈의 '청약' 탭을 눌렀을 때만 보여요. "
+            "'전체' 목록에는 지원금·체험단·핫딜처럼 다른 공고와 섞이지 않도록 청약을 빼 두었어요. "
+            "'청약' 정리 페이지에서도 접수 일정과 분양가를 한눈에 볼 수 있어요.",
+        ),
+        (
             "공고 제보나 오류 수정은 어떻게 하나요?",
             f"{cfg.get('contactEmail', '')} 로 공고 링크·지역·마감일·핵심 혜택을 적어 보내 주시면 확인 후 반영합니다.",
         ),
@@ -444,33 +488,41 @@ def faq_html(cfg: dict, items: list) -> str:
 
 
 # ----------------------------------------------------------------------------- hub pages (전국 정리 페이지)
-# 질문별로 결론+표를 한 장에 정리한 전국 단위 허브 페이지 3종.
-#   museum-booking.html      — 박물관·과학관 예약 오픈 시간 총정리
-#   kids-weekend.html        — 전국 아이랑 가볼 만한 축제·관광지·캠핑장
-#   nationwide-benefits.html — 전국 17개 시·도 지원금·청약·정책 한눈에 보기
+# 질문별로 결론+표를 한 장에 정리한 전국 단위 허브 페이지 4종.
+#   museum-booking.html        — 박물관·과학관 예약 오픈 시간 총정리
+#   kids-weekend.html          — 전국 아이랑 가볼 만한 축제·관광지·캠핑장
+#   nationwide-benefits.html   — 전국 17개 시·도 지원금·정책·대출 한눈에 보기
+#   housing-subscriptions.html — 전국 청약·분양 공고 모음 (청약홈 공고)
 # 모든 내용은 data/items.json 에서 그대로 만들어지므로 매일 아침 재빌드해도 최신 상태로 유지됩니다.
 OG_IMAGE_VERSION = "20261223-6"
 HUB_PAGES = [
     {
         "slug": "museum-booking",
         "file": "museum-booking.html",
-        "nav": "박물관 예약",
+        "nav": "박물관 예약 시간표",
         "pill": "박물관 예약 시간표",
         "template": "museum-booking.template.html",
     },
     {
         "slug": "kids-weekend",
         "file": "kids-weekend.html",
-        "nav": "아이랑 나들이",
+        "nav": "전국 아이랑 나들이",
         "pill": "전국 아이랑 나들이",
         "template": "kids-weekend.template.html",
     },
     {
         "slug": "nationwide-benefits",
         "file": "nationwide-benefits.html",
-        "nav": "지원금 모음",
-        "pill": "전국 지원금 모음",
+        "nav": "지원금",
+        "pill": "지원금",
         "template": "nationwide-benefits.template.html",
+    },
+    {
+        "slug": "housing-subscriptions",
+        "file": "housing-subscriptions.html",
+        "nav": "청약",
+        "pill": "청약",
+        "template": "housing-subscriptions.template.html",
     },
 ]
 PROVINCES = ["서울", "부산", "대구", "인천", "광주", "대전", "울산", "세종", "경기", "강원", "충북", "충남", "전북", "전남", "경북", "경남", "제주"]
@@ -1350,15 +1402,21 @@ def jsonld_kids(cfg: dict, items: list, base: str, as_of: date) -> str:
     )
 
 
-# ============================================================================= 3. 전국 17개 시·도 지원금·청약·정책
+# ============================================================================= 3. 전국 17개 시·도 지원금·정책·대출 (청약 제외)
 def benefit_items(items: list) -> list:
-    return [i for i in items if i["category"] == "지원금·청약"]
+    """지원금·정책·대출만. 청약홈 공고(청약)는 /housing-subscriptions 로 따로 보낸다."""
+    return [i for i in items if i.get("category") in ("지원금·청약", "지원금") and not is_cheongyak(i)]
+
+
+def housing_items(items: list) -> list:
+    """청약홈에 올라온 실제 주택 청약·분양 공고만."""
+    return [i for i in items if is_cheongyak(i)]
 
 
 def benefit_kind(item: dict) -> tuple[str, str]:
     ch = (item.get("channel") or "").strip()
-    if ch.startswith("청약홈"):
-        return ("청약 공고", "k-book")
+    if is_cheongyak(item):
+        return ("청약 공고", "k-house")
     if item.get("id", "").startswith("sub-"):
         return ("정책·대출", "k-policy")
     return ("지역 지원금", "k-sub")
@@ -1435,7 +1493,7 @@ def benefits_sections(cfg: dict, items: list, as_of: date, urgent_days: int) -> 
     for r, arr in benefits_region_order(cfg, items):
         kc = Counter(benefit_kind(i)[0] for i in arr)
         bd = " · ".join(f"{k} {v}" for k, v in kc.items())
-        heading = "전국 공통 지원금·청약·정책" if r == "전국" else f"{r} 지원금·청약·정책"
+        heading = "전국 공통 지원금·정책·대출" if r == "전국" else f"{r} 지원금·정책·대출"
         cards = "\n".join("          " + benefit_card_html(it, as_of, urgent_days) for it in arr)
         out.append(
             f'      <section class="hub-section hub-region" id="region-{REGION_SLUG[r]}" data-region="{esc(r)}">\n'
@@ -1458,7 +1516,7 @@ def benefits_faq(cfg: dict, items: list, as_of: date) -> list[tuple[str, str]]:
     local = [i for i in ben if i["region"] != "전국"]
     chan = Counter((i.get("channel") or "").strip() for i in ben)
     deadline_n = sum(1 for i in ben if i.get("deadline"))
-    cheongyak = [i for i in ben if benefit_kind(i)[0] == "청약 공고"]
+    policy_n = sum(1 for i in ben if benefit_kind(i)[0] == "정책·대출")
     email = cfg.get("contactEmail", "")
     top3 = " · ".join(f"{k} {v}건" for k, v in chan.most_common(3))
     nat_examples = " · ".join(i["title"] for i in nat[:4])
@@ -1481,9 +1539,15 @@ def benefits_faq(cfg: dict, items: list, as_of: date) -> list[tuple[str, str]]:
             "상시 사업도 예산이 소진되면 일찍 끝날 수 있으니 신청 전에 공식 페이지를 확인하세요.",
         ),
         (
-            "청약 공고는 어디서 확인해요?",
-            f"청약 공고 {len(cheongyak)}건은 각 카드에 공고 링크를 바로 걸어 두었어요. "
-            "청약홈(applyhome.co.kr)이나 LH 청약플러스에서 공고문과 신청 자격을 확인할 수 있고, 카드의 '공식 안내' 또는 '원문 보기' 버튼을 누르면 해당 공고 페이지로 이동해요.",
+            "정책·대출 소식도 있나요?",
+            f"네. 이 페이지에는 정책·대출 소식 {policy_n}건을 함께 담았어요. "
+            "보금자리론 금리, 버팀목 전세대출, 주거급여, 다자녀 감면, 각종 수당처럼 전국 공통으로 해당되는 제도는 맨 위 '전국 공통'에 모아 두었어요. "
+            "각 카드의 공식 안내 페이지에서 신청 조건과 방법을 확인하세요.",
+        ),
+        (
+            "아파트 청약 공고는 어디서 보나요?",
+            "청약홈에 올라온 아파트 청약·분양 공고는 이 페이지가 아니라 별도의 '청약' 정리 페이지에서 따로 모아 보여드려요. "
+            "홈에서도 '전체' 목록에는 청약이 섞이지 않고, '청약' 탭을 눌렀을 때만 볼 수 있어요.",
         ),
     ]
     if nat:
@@ -1502,7 +1566,7 @@ def benefits_faq(cfg: dict, items: list, as_of: date) -> list[tuple[str, str]]:
     ))
     faqs.append((
         "이 페이지 정보는 언제 기준인가요?",
-        f"{as_of_str} 기준이에요. 행정안전부 대한민국 공공서비스(혜택) 정보, 청약홈 공고, 국토교통부·한국주택금융공사·보건복지부·고용노동부·농림축산식품부·행정안전부·한국도로공사 등 "
+        f"{as_of_str} 기준이에요. 행정안전부 대한민국 공공서비스(혜택) 정보, 국토교통부·한국주택금융공사·보건복지부·고용노동부·농림축산식품부·한국도로공사 등 "
         "공식 공개 자료를 정리했어요. 신청 전에 각 카드의 공식 안내 페이지에서 최신 내용을 확인하세요.",
     ))
     return faqs
@@ -1519,8 +1583,8 @@ def benefits_parts(cfg: dict, items: list, base: str, as_of: date) -> dict:
     faqs = benefits_faq(cfg, items, as_of)
     lead = (
         "내 지역에서 받을 수 있는 지원금이 뭔지 한 번에 보기 어렵죠. "
-        f"행정안전부 대한민국 공공서비스(혜택) 정보와 청약홈·국토교통부·한국주택금융공사 등 공식 공고를 {as_of_str} 기준으로 모아서 "
-        f"{len(provs)}개 시·도별로 정리했어요. 지원금·현금성 혜택뿐 아니라 청약 공고, 정책·대출 소식도 함께 담았어요."
+        f"행정안전부 대한민국 공공서비스(혜택) 정보와 국토교통부·한국주택금융공사 등 공식 공고를 {as_of_str} 기준으로 모아서 "
+        f"{len(provs)}개 시·도별로 정리했어요. 지원금·현금성 혜택과 정책·대출 소식을 함께 담았고, 아파트 청약 공고는 '청약' 페이지에 따로 모아 두었어요."
     )
     answer = (
         f"{as_of_str} 기준 이 페이지에는 전국 공통 {len(nat)}건과 17개 시·도 지역 사업 {len(local)}건, 모두 {len(ben)}건이 실려 있어요. "
@@ -1532,29 +1596,30 @@ def benefits_parts(cfg: dict, items: list, base: str, as_of: date) -> dict:
         f"<span>17개 시·도 <b>{len(local)}</b></span>"
         f"<span>전체 <b>{len(ben)}건</b></span>"
     )
-    title = f"전국 17개 시·도 지원금·청약·정책 한눈에 보기 ({as_of_str} 기준) · {site}"
-    og_title = f"전국 17개 시·도 지원금·청약·정책 한눈에 보기 · {site}"
+    title = f"전국 17개 시·도 지원금·정책·대출 한눈에 보기 ({as_of_str} 기준) · {site}"
+    og_title = f"전국 17개 시·도 지원금·정책·대출 한눈에 보기 · {site}"
     desc = (
-        f"{as_of_str} 기준 전국 공통 지원금·정책 {len(nat)}건과 17개 시·도 지역 지원금·청약 공고 {len(local)}건을 "
+        f"{as_of_str} 기준 전국 공통 지원금·정책 {len(nat)}건과 17개 시·도 지역 지원금·정책·대출 {len(local)}건을 "
         "지역별로 정리했습니다. 신청 방법·신청 기간·공식 안내 링크를 한 페이지에서 확인하세요."
     )
     sources = (
         "<strong>자료 안내</strong>\n"
-        f"<p>이 페이지는 행정안전부 대한민국 공공서비스(혜택) 정보, 청약홈 공고, 국토교통부·한국주택금융공사·보건복지부·고용노동부·농림축산식품부·행정안전부·한국도로공사 등 "
+        f"<p>이 페이지는 행정안전부 대한민국 공공서비스(혜택) 정보, 국토교통부·한국주택금융공사·보건복지부·고용노동부·농림축산식품부·한국도로공사 등 "
         f"공식 공개 자료를 {esc(as_of_str)} 기준으로 정리했어요. 대상 조건·지급 금액·신청 기간은 바뀔 수 있으니 신청 전에 "
         "각 카드의 공식 안내 페이지나 담당 주민센터에서 다시 확인하세요.</p>\n"
-        f'<p class="hub-sources-links"><a href="index.html?cat={quote("지원금·청약")}">전체 공고에서 \'지원금·청약\'만 보기 →</a> · '
+        f'<p class="hub-sources-links"><a href="index.html?cat={quote("지원금")}">전체 공고에서 \'지원금\'만 보기 →</a> · '
+        '<a href="housing-subscriptions.html">청약 공고 모아 보기 →</a> · '
         '<a href="about.html">모아노트 수집·출처 원칙</a></p>'
     )
     return {
         "TITLE": esc(title),
         "OG_TITLE": esc(og_title),
         "META_DESCRIPTION": esc(desc),
-        "KEYWORDS": esc("전국 지원금, 시도 지원금, 지자체 지원금, 출산지원금, 육아 지원금, 다자녀 혜택, 청약 공고, 정책 대출, 보금자리론, 전세대출, 17개 시도"),
+        "KEYWORDS": esc("전국 지원금, 시도 지원금, 지자체 지원금, 출산지원금, 육아 지원금, 다자녀 혜택, 정책 대출, 보금자리론, 전세대출, 17개 시도"),
         "JSONLD": jsonld_benefits(cfg, items, base, as_of),
         "HERO_CLASS": "hero-sub",
-        "EYEBROW": "전국 17개 시·도 지원금·청약·정책",
-        "H1": "전국 17개 시·도 지원금·청약·정책 한눈에 보기",
+        "EYEBROW": "전국 17개 시·도 · 지원금·정책·대출",
+        "H1": "전국 17개 시·도 지원금·정책·대출 한눈에 보기",
         "LEAD": lead,
         "ANSWER": answer,
         "META_CHIPS": meta_chips,
@@ -1586,17 +1651,304 @@ def jsonld_benefits(cfg: dict, items: list, base: str, as_of: date) -> str:
         els.append({"@type": "ListItem", "position": pos, "url": i["url"], "name": i["title"], "item": thing})
     item_list = {
         "@type": "ItemList", "@id": f"{page_url}#itemlist",
-        "name": f"전국 17개 시·도 지원금·청약·정책 ({cfg['asOfDate']} 기준)",
-        "description": "전국 공통 지원금·정책과 17개 시·도 지역 지원금·청약 공고를 지역별로 정리한 목록",
+        "name": f"전국 17개 시·도 지원금·정책·대출 ({cfg['asOfDate']} 기준)",
+        "description": "전국 공통 지원금·정책과 17개 시·도 지역 지원금·정책·대출을 지역별로 정리한 목록",
         "numberOfItems": len(ordered),
         "itemListOrder": "https://schema.org/ItemListUnordered",
         "itemListElement": els,
     }
     return jsonld_hub(
         cfg, base, "nationwide-benefits",
-        "전국 17개 시·도 지원금·청약·정책 한눈에 보기",
-        f"{cfg['asOfDate']} 기준 전국 공통 지원금·정책과 17개 시·도 지역 지원금·청약 공고 {len(ordered)}건을 지역별로 정리한 페이지입니다.",
-        cfg["asOfDate"], "전국 17개 시·도 지원금·청약·정책", benefits_faq(cfg, items, as_of), item_list,
+        "전국 17개 시·도 지원금·정책·대출 한눈에 보기",
+        f"{cfg['asOfDate']} 기준 전국 공통 지원금·정책과 17개 시·도 지역 지원금·정책·대출 {len(ordered)}건을 지역별로 정리한 페이지입니다.",
+        cfg["asOfDate"], "전국 17개 시·도 지원금·정책·대출", benefits_faq(cfg, items, as_of), item_list,
+    )
+
+
+# ============================================================================= 4. 전국 청약·분양 공고 모음 (청약홈)
+def _housing_sorted(items: list) -> list:
+    hs = housing_items(items)
+    return sorted(hs, key=lambda it: (0 if it.get("deadline") else 1, it.get("deadline") or "9999-99-99", it["id"]))
+
+
+def _housing_regions(hs: list) -> list[tuple[str, list]]:
+    out = []
+    for r in PROVINCES:
+        arr = [i for i in hs if i["region"] == r]
+        if arr:
+            out.append((r, arr))
+    return out
+
+
+def housing_table_html(cfg: dict, items: list, as_of: date) -> str:
+    hs = _housing_sorted(items)
+    urgent_days = cfg.get("urgentDays", 7)
+    rows = []
+    for i in hs:
+        if i.get("deadline"):
+            d = dday_info(i, as_of, urgent_days)
+            dl = f'{esc(deadline_label(i["deadline"]))}<span class="dday {d["cls"]}">{esc(d["label"])}</span>'
+            if i.get("deadlineNote"):
+                dl += f'<small>{esc(i["deadlineNote"])}</small>'
+        else:
+            dl = esc(i.get("statusLabel") or "공고문 확인")
+        rows.append(
+            "        <tr>\n"
+            f'          <td data-label="접수 마감" class="t-rule">{dl}</td>\n'
+            f'          <td data-label="공고"><a class="t-title" href="#item-{esc(i["id"])}">{esc(i["title"])}</a>'
+            f'<small>{esc(public_source(i.get("provider") or ""))}</small></td>\n'
+            f'          <td data-label="지역" class="col-region">{esc(i["region"])}<small>{esc(i.get("regionDetail") or "")}</small></td>\n'
+            f'          <td data-label="공급·분양가">{esc(i["summary"])}</td>\n'
+            f'          <td data-label="청약홈 공고" class="col-link">{_origin_btn(i, "청약홈 공고 보기")}</td>\n'
+            "        </tr>"
+        )
+    return (
+        '<div class="hub-table-wrap">\n'
+        '      <table class="hub-table">\n'
+        f'        <caption>전국 청약·분양 공고 {len(hs)}건 접수 일정 ({esc(cfg["asOfDate"])} 기준 · 청약홈 공고)</caption>\n'
+        "        <thead>\n"
+        '          <tr><th scope="col">접수 마감</th><th scope="col">공고</th><th scope="col">지역</th>'
+        '<th scope="col">공급·분양가</th><th scope="col">청약홈 공고</th></tr>\n'
+        "        </thead>\n"
+        "        <tbody>\n"
+        + "\n".join(rows)
+        + "\n        </tbody>\n      </table>\n    </div>"
+    )
+
+
+def housing_card_html(item: dict, as_of: date, urgent_days: int) -> str:
+    dday = ""
+    if item.get("deadline"):
+        d = dday_info(item, as_of, urgent_days)
+        dday = f'<span class="dday {d["cls"]}">{esc(d["label"])}</span>'
+    parts = [f'<article class="hub-card" id="item-{esc(item["id"])}">']
+    parts.append(
+        f'<div class="hub-card-top"><span class="badge badge-region">{esc(item["region"])}</span>'
+        f'<span class="badge badge-kind k-house">청약 공고</span>{dday}</div>'
+    )
+    parts.append(f'<p class="hub-card-provider">{esc(public_source(item.get("provider") or ""))}</p>')
+    parts.append(f'<h3 class="hub-card-title" title="{esc(item["title"])}">{esc(item["title"])}</h3>')
+    parts.append(f'<p class="hub-card-summary" title="{esc(item["summary"])}">{esc(item["summary"])}</p>')
+    pts = list(item.get("highlights") or [])[:4]
+    if pts:
+        parts.append('<ul class="hub-card-points">' + "".join(f"<li>{esc(h)}</li>" for h in pts) + "</ul>")
+    if item.get("deadline"):
+        dl_note = f'<small>{esc(item["deadlineNote"])}</small>' if item.get("deadlineNote") else ""
+        dtxt = f'{esc(deadline_label(item["deadline"]))}{dl_note}'
+    else:
+        dtxt = esc(item.get("statusLabel") or "공고문 확인")
+    ann = md_label(item["announceDate"]) if item.get("announceDate") else "공고문 확인"
+    cond = item.get("condition") or "청약홈 공고문에서 확인"
+    parts.append(
+        '<dl class="hub-facts">'
+        f'<div><dt>접수 마감</dt><dd>{dtxt}</dd></div>'
+        f'<div><dt>당첨자 발표</dt><dd>{esc(ann)}</dd></div>'
+        f'<div class="wide"><dt>청약 자격</dt><dd>{esc(cond)}</dd></div>'
+        "</dl>"
+    )
+    if item.get("note"):
+        parts.append(f'<p class="hub-card-note" title="{esc(item["note"])}">{esc(item["note"])}</p>')
+    also = _also_links(item)
+    if also:
+        parts.append(also)
+    parts.append(
+        '<div class="hub-card-foot">'
+        f'<span class="hub-card-from" title="{esc(public_source(item.get("sourceName") or ""))}">'
+        f'{esc(public_source(item.get("sourceName") or ""))}</span>'
+        f'{_origin_btn(item, "청약홈 공고 보기")}</div>'
+    )
+    parts.append("</article>")
+    return "\n".join(parts)
+
+
+def housing_region_chips(items: list) -> str:
+    hs = _housing_sorted(items)
+    chips = []
+    for r, arr in _housing_regions(hs):
+        chips.append(f'<a class="jump-chip" href="#region-{REGION_SLUG[r]}">{esc(r)} <small>{len(arr)}</small></a>')
+    return "".join(chips)
+
+
+def housing_sections(cfg: dict, items: list, as_of: date, urgent_days: int) -> str:
+    hs = _housing_sorted(items)
+    out = []
+    for r, arr in _housing_regions(hs):
+        cards = "\n".join("          " + housing_card_html(it, as_of, urgent_days) for it in arr)
+        out.append(
+            f'      <section class="hub-section hub-region" id="region-{REGION_SLUG[r]}" data-region="{esc(r)}">\n'
+            f'        <div class="hub-section-head hub-region-head">\n'
+            f'          <h2>{esc(r)} 청약·분양 공고</h2>\n'
+            f'          <span class="hub-count"><b>{len(arr)}</b>건 · 청약홈 공고 · 접수 마감순</span>\n'
+            "        </div>\n"
+            '        <div class="hub-grid">\n'
+            f"{cards}\n"
+            "        </div>\n"
+            "      </section>"
+        )
+    return "\n".join(out)
+
+
+def housing_faq(cfg: dict, items: list, as_of: date) -> list[tuple[str, str]]:
+    as_of_str = cfg["asOfDate"]
+    hs = _housing_sorted(items)
+    n = len(hs)
+    email = cfg.get("contactEmail", "")
+    if not n:
+        return [
+            ("청약·분양 공고는 어디서 확인하나요?",
+             "지금 등록된 청약 공고가 없어요. 새 공고는 청약홈에 올라오는 대로 매일 아침 확인해 반영해요."),
+            ("이 페이지 정보는 언제 기준인가요?", f"{as_of_str} 기준이에요."),
+        ]
+    names = " · ".join(i["title"] for i in hs)
+    soon = hs[0]
+    if soon.get("deadline"):
+        sd = dday_info(soon, as_of, cfg.get("urgentDays", 7))
+        soon_txt = f"{soon['title']} — {deadline_label(soon['deadline'])} 접수 마감({sd['label']})"
+    else:
+        soon_txt = f"{soon['title']}"
+    rc = Counter(i["region"] for i in hs)
+    reg_txt = " · ".join(f"{r} {rc[r]}건" for r in PROVINCES if rc.get(r))
+    faqs: list[tuple[str, str]] = [
+        (
+            "지금 신청할 수 있는 청약·분양 공고는 몇 건인가요?",
+            f"{as_of_str} 기준 청약홈에 올라온 전국 청약·분양 공고는 {n}건이에요. {reg_txt}으로 나뉘어 있고, {names}이에요. "
+            f"가장 가까운 마감은 {soon_txt}이에요. 접수 일정은 공고마다 다르니 위 표에서 접수 마감일을 먼저 확인하세요.",
+        ),
+        (
+            "청약 신청은 어디서 하나요?",
+            "모든 공고는 청약홈(applyhome.co.kr)에서 인터넷으로 접수해요. 각 카드의 '청약홈 공고 보기' 버튼을 누르면 해당 공고 페이지로 바로 이동해 "
+            "공고문·청약 자격·유의사항을 확인할 수 있어요. LH가 공급하는 공공분양은 LH 청약플러스 공고문도 함께 확인하면 편해요.",
+        ),
+        (
+            "특별공급과 일반공급은 어떻게 다른가요?",
+            "특별공급은 신혼부부·다자녀·생애최초·신생아·기관추천 등 자격 요건에 맞는 분이 먼저 신청하는 물량이에요. "
+            "일반공급은 자격을 갖춘 무주택 세대가 청약통장 가입 기간·납입 횟수와 가점으로 경쟁해요. "
+            "공급 세대 수는 각 공고 카드에 정리해 두었고, 세부 자격은 청약홈 공고문에서 확인하세요.",
+        ),
+        (
+            "청약 일정은 어떤 순서로 진행되나요?",
+            "보통 특별공급 → 1순위 → 2순위 순서로 접수하고, 당첨자 발표 → 서류 제출 → 계약 순서로 이어져요. "
+            "카드의 '접수 마감'과 '당첨자 발표'를 확인해 두면 일정을 놓치지 않아요. 공고별 정확한 날짜는 청약홈 공고문을 기준으로 확인하세요.",
+        ),
+        (
+            "청약 자격과 거주지 요건은 어디서 확인하나요?",
+            "공고마다 해당 지역 거주 기간, 청약통장 가입 기간·예치금, 소득·자산 기준이 달라요. "
+            "카드의 '청약 자격'에 핵심 요약을 적어 두었지만, 본인 자격에 맞는지는 꼭 청약홈 공고문 원문에서 확인하세요.",
+        ),
+        (
+            "분양가와 공급 세대는 어떻게 확인하나요?",
+            "각 카드 요약과 위 표에 공급 세대(특별·일반)와 분양가 범위를 적어 두었어요. "
+            "같은 단지라도 층·타입별 분양가가 다를 수 있으니 청약홈 공고문의 분양가 표를 확인하세요.",
+        ),
+        (
+            "정보가 실제와 다른데 어디에 알려요?",
+            f"공고 내용이 청약홈 공고문과 다르거나 이미 마감된 공고가 있다면 {email} 로 알려 주세요. 원문을 다시 확인한 뒤 바로 고쳐요.",
+        ),
+        (
+            "이 페이지 정보는 언제 기준인가요?",
+            f"{as_of_str} 기준이에요. 청약홈 공고와 LH 청약플러스 공고문을 정리했어요. "
+            "접수 일정·분양가·자격 요건은 바뀔 수 있으니 신청 전에 각 카드의 청약홈 공고문에서 최신 내용을 확인하세요.",
+        ),
+    ]
+    return faqs
+
+
+def housing_parts(cfg: dict, items: list, base: str, as_of: date) -> dict:
+    site = cfg["siteName"]
+    as_of_str = cfg["asOfDate"]
+    urgent_days = cfg.get("urgentDays", 7)
+    hs = _housing_sorted(items)
+    n = len(hs)
+    rc = Counter(i["region"] for i in hs)
+    reg_txt = " · ".join(f"{r} {rc[r]}건" for r in PROVINCES if rc.get(r)) or "전국"
+    if hs and hs[0].get("deadline"):
+        soon = hs[0]
+        sd = dday_info(soon, as_of, urgent_days)
+        soon_txt = f"{soon['title']} — {deadline_label(soon['deadline'])} 접수 마감({sd['label']})"
+    elif hs:
+        soon_txt = hs[0]["title"]
+    else:
+        soon_txt = "등록된 공고 없음"
+    region_n = len([r for r in PROVINCES if rc.get(r)])
+    lead = (
+        "청약 공고는 청약홈에 올라오는 공식 공고가 기준이에요. "
+        "청약홈에 올라온 전국 청약·분양 공고를 모아서 접수 마감, 공급 세대, 분양가, 당첨자 발표일을 카드로 정리했어요. "
+        "관심 있는 단지는 카드의 '청약홈 공고 보기'를 눌러 공고문 원문을 바로 확인하세요."
+    )
+    answer = (
+        f"{as_of_str} 기준 청약홈에 올라온 청약·분양 공고는 {n}건이에요. {reg_txt}이고, 가장 가까운 마감은 {soon_txt}이에요. "
+        "모든 공고는 청약홈 공식 공고 페이지로 바로 연결돼요."
+    )
+    meta_chips = (
+        f"<span>기준일 <b>{esc(as_of_str)}</b></span>"
+        f"<span>청약·분양 공고 <b>{n}건</b></span>"
+        f"<span>지역 <b>{region_n}개 시·도</b></span>"
+        "<span>청약홈 공식 공고</span>"
+    )
+    title = f"전국 청약·분양 공고 모음 ({as_of_str} 기준) · {site}"
+    og_title = f"전국 청약·분양 공고 모음 · {site}"
+    desc = (
+        f"{as_of_str} 기준 청약홈에 올라온 전국 청약·분양 공고 {n}건을 지역별로 정리했습니다. "
+        "접수 마감·공급 세대·분양가·당첨자 발표일과 청약홈 공식 공고 링크를 한눈에 확인하세요."
+    )
+    sources = (
+        "<strong>자료 안내</strong>\n"
+        f"<p>이 페이지는 청약홈에 올라온 공고와 LH 청약플러스 공고문을 {esc(as_of_str)} 기준으로 정리했어요. "
+        "접수 일정·분양가·자격 요건은 바뀔 수 있으니 신청 전에 각 카드의 청약홈 공고문에서 다시 확인하세요.</p>\n"
+        f'<p class="hub-sources-links"><a href="index.html?cat={quote("청약")}">전체 공고에서 \'청약\'만 보기 →</a> · '
+        '<a href="nationwide-benefits.html">지원금·정책·대출 모아 보기 →</a> · '
+        '<a href="about.html">모아노트 수집·출처 원칙</a></p>'
+    )
+    return {
+        "TITLE": esc(title),
+        "OG_TITLE": esc(og_title),
+        "META_DESCRIPTION": esc(desc),
+        "KEYWORDS": esc("청약 공고, 청약 일정, 아파트 청약, 분양 공고, 청약홈, 공공분양, 특별공급, 일반공급, 경기 청약, 인천 청약"),
+        "JSONLD": jsonld_housing(cfg, items, base, as_of),
+        "HERO_CLASS": "hero-housing",
+        "EYEBROW": "전국 청약·분양 · 청약홈 공고 모음",
+        "H1": "전국 청약·분양 공고 모음",
+        "LEAD": lead,
+        "ANSWER": answer,
+        "META_CHIPS": meta_chips,
+        "REGION_CHIPS": housing_region_chips(items),
+        "HOUSING_TABLE": housing_table_html(cfg, items, as_of),
+        "REGION_SECTIONS": housing_sections(cfg, items, as_of, urgent_days),
+        "FAQ_HTML": faq_details_html(housing_faq(cfg, items, as_of)),
+        "SOURCES": sources,
+    }
+
+
+def jsonld_housing(cfg: dict, items: list, base: str, as_of: date) -> str:
+    hs = _housing_sorted(items)
+    page_url = f"{base}/housing-subscriptions"
+    els = []
+    for pos, i in enumerate(hs, 1):
+        period = (f"{i['deadline']} {i.get('deadlineNote') or ''}".strip() if i.get("deadline")
+                  else (i.get("statusLabel") or ""))
+        props = [
+            prop("지역", i["region"] + (f" · {i['regionDetail']}" if i.get("regionDetail") else "")),
+            prop("분야", "청약 공고"),
+            prop("접수 마감", period),
+            prop("당첨자 발표", i.get("announceDate") or ""),
+            prop("청약 자격", i.get("condition") or ""),
+        ]
+        thing = {"@type": "Thing", "name": i["title"], "description": i["summary"], "url": i["url"],
+                 "additionalProperty": props}
+        els.append({"@type": "ListItem", "position": pos, "url": i["url"], "name": i["title"], "item": thing})
+    item_list = {
+        "@type": "ItemList", "@id": f"{page_url}#itemlist",
+        "name": f"전국 청약·분양 공고 ({cfg['asOfDate']} 기준)",
+        "description": "청약홈에 올라온 전국 청약·분양 공고 — 접수 일정·공급 세대·분양가·당첨자 발표",
+        "numberOfItems": len(hs),
+        "itemListOrder": "https://schema.org/ItemListUnordered",
+        "itemListElement": els,
+    }
+    return jsonld_hub(
+        cfg, base, "housing-subscriptions",
+        "전국 청약·분양 공고 모음",
+        f"{cfg['asOfDate']} 기준 청약홈에 올라온 전국 청약·분양 공고 {len(hs)}건을 지역별로 정리한 페이지입니다.",
+        cfg["asOfDate"], "전국 청약·분양 공고 모음", housing_faq(cfg, items, as_of), item_list,
     )
 
 
@@ -1626,10 +1978,12 @@ def jsonld_index(cfg: dict, items: list, base: str, as_of: date) -> str:
         },
     }
     elements = []
-    for pos, it in enumerate(sort_for_static(items, as_of), 1):
+    # 홈 '전체' 목록과 같게 청약 공고는 뺀다 (청약은 /housing-subscriptions 쪽 ItemList에 담는다).
+    home_items = [it for it in items if not is_cheongyak(it)]
+    for pos, it in enumerate(sort_for_static(home_items, as_of), 1):
         props = [
             prop("지역", it["region"] + (f" · {it['regionDetail']}" if it.get("regionDetail") else "")),
-            prop("분류", it["category"]),
+            prop("분류", tab_of(it)),
             prop("핵심 혜택", it["summary"]),
         ]
         if channel_label(it):
@@ -1656,7 +2010,7 @@ def jsonld_index(cfg: dict, items: list, base: str, as_of: date) -> str:
         props.append(prop("원문", it["url"]))
         thing = {
             "@type": "Thing",
-            "name": f"[{it['region']}·{it['category']}] {it['title']}",
+            "name": f"[{it['region']}·{tab_of(it)}] {it['title']}",
             "description": it["summary"],
             "url": f"{base}/#item-{it['id']}",
             "additionalProperty": props,
@@ -1673,7 +2027,7 @@ def jsonld_index(cfg: dict, items: list, base: str, as_of: date) -> str:
         "@id": f"{base}/#itemlist",
         "name": f"{site} 전국 공고 모음 ({cfg['asOfDate']} 기준)",
         "description": cfg.get("description", ""),
-        "numberOfItems": len(items),
+        "numberOfItems": len(home_items),
         "itemListOrder": "https://schema.org/ItemListUnordered",
         "itemListElement": elements,
     }
@@ -1753,9 +2107,11 @@ def llms_txt(cfg: dict, items: list, base: str, as_of: date) -> str:
     urgent_days = cfg.get("urgentDays", 7)
     site = cfg["siteName"]
     booking = [i for i in items if i["category"] == "예약 오픈"]
-    counts = Counter(i["category"] for i in items)
+    counts = Counter(tab_of(i) for i in items)
+    home_n = sum(1 for i in items if not is_cheongyak(i))
+    cheongyak_n = sum(1 for i in items if is_cheongyak(i))
     region_counts = Counter(i["region"] for i in items)
-    urgent_n = sum(1 for i in items if i.get("deadline") and 0 <= (parse_ymd(i["deadline"]) - as_of).days <= urgent_days)
+    urgent_n = sum(1 for i in items if not is_cheongyak(i) and i.get("deadline") and 0 <= (parse_ymd(i["deadline"]) - as_of).days <= urgent_days)
 
     L = []
     L.append(f"# {site} ({cfg.get('siteNameEn', 'MoaNote')})")
@@ -1765,7 +2121,7 @@ def llms_txt(cfg: dict, items: list, base: str, as_of: date) -> str:
     L.append("## 기본 정보")
     L.append(f"- 사이트 이름: {site} ({cfg.get('siteNameEn', '')})")
     L.append(f"- 기준일: {cfg['asOfDate']} (KST) · 마감 D-day는 오늘 날짜 기준 자동 계산")
-    L.append(f"- 총 공고: {len(items)}건 (마감 임박 {urgent_n}건 = {urgent_days}일 내 마감)")
+    L.append(f"- 총 공고: {len(items)}건 (홈 '전체' 목록 {home_n}건 + 청약 {cheongyak_n}건 — 홈 '전체'에서는 청약을 숨기고 '청약' 탭을 눌렀을 때만 보여줍니다 · 마감 임박 {urgent_n}건 = {urgent_days}일 내 마감)")
     L.append(f"- 언어: 한국어 (ko-KR)")
     L.append(f"- 홈: {base}/")
     L.append(f"- 소개: {base}/about.html · 이용약관: {base}/terms.html · 개인정보처리방침: {base}/privacy.html · 체험단 사칭 피싱 주의: {base}/safety.html · 사이트맵: {base}/sitemap.xml")
@@ -1793,7 +2149,11 @@ def llms_txt(cfg: dict, items: list, base: str, as_of: date) -> str:
     L.append("## 질문별 정리 페이지 (전국 허브 — 결론+표)")
     L.append(f"- 박물관·과학관 예약 오픈 시간 총정리: {base}/museum-booking — 전국 국공립 박물관·과학관 {len(booking)}곳의 예약 오픈 시간·권장 연령·요금·공식 예약 페이지를 표와 FAQ로 정리 (FAQPage + ItemList JSON-LD)")
     L.append(f"- 전국 아이랑 가볼 만한 축제·관광지·캠핑장: {base}/kids-weekend — 겨울 축제·행사 {kids_kc.get('fest', 0)}곳(기간·장소·요금 표), 관광지·체험·문화시설 {kids_kc.get('tour', 0)}곳, 가족 캠핑장 {kids_kc.get('camp', 0)}곳, 체험단 {kids_kc.get('exp', 0)}곳을 17개 시·도별로 정리 (FAQPage + ItemList JSON-LD)")
-    L.append(f"- 전국 17개 시·도 지원금·청약·정책 한눈에 보기: {base}/nationwide-benefits — 전국 공통 {ben_nat}건과 17개 시·도 지역 지원금·청약·정책 {ben_local}건을 지역별 카드(신청 방법·신청 기간·공식 링크)로 정리 (FAQPage + ItemList JSON-LD)")
+    cheongyak_all = housing_items(items)
+    cy_nat = sum(1 for i in cheongyak_all if i["region"] == "전국")
+    cy_local = len(cheongyak_all) - cy_nat
+    L.append(f"- 전국 17개 시·도 지원금·정책·대출 한눈에 보기: {base}/nationwide-benefits — 전국 공통 {ben_nat}건과 17개 시·도 지역 지원금·정책·대출 {ben_local}건을 지역별 카드(신청 방법·신청 기간·공식 링크)로 정리 (FAQPage + ItemList JSON-LD)")
+    L.append(f"- 전국 청약·분양 공고 모음: {base}/housing-subscriptions — 청약홈에 올라온 청약·분양 공고 {len(cheongyak_all)}건의 접수 마감·공급 세대·분양가·당첨자 발표·청약 자격·청약홈 공식 공고 링크를 지역별로 정리 (FAQPage + ItemList JSON-LD)")
     L.append("")
     L.append("## 데이터 포맷 (data/items.json)")
     L.append("최상위 객체는 `schemaVersion`, `asOfDate`, `generatedAt`, `items[]` 입니다. `items[]` 각 항목의 필드는 아래와 같습니다.")
@@ -1804,7 +2164,7 @@ def llms_txt(cfg: dict, items: list, base: str, as_of: date) -> str:
         ("id", "string", "항목 고유 ID. 페이지 내 앵커 `#item-{id}`"),
         ("title", "string", "공고·기관 제목"),
         ("provider", "string", "주최·플랫폼 이름"),
-        ("category", "string", "체험단 / 예약 오픈 / 지원금·청약 / 핫딜 / 아이랑 나들이"),
+        ("category", "string", "체험단 / 예약 오픈 / 지원금·청약 / 핫딜 / 아이랑 나들이 (홈 탭에서는 지원금·청약 중 청약홈 공고를 '청약', 나머지를 '지원금'으로 나눠 보여줌)"),
         ("tags", "string[]", "추가 분류 태그 (예: 아이랑 나들이 항목에 '체험단')"),
         ("region", "string", "전국 또는 17개 시·도 중 하나"),
         ("regionDetail", "string", "세부 위치·온라인 여부"),
@@ -1871,7 +2231,7 @@ def llms_txt(cfg: dict, items: list, base: str, as_of: date) -> str:
         dl = f"{it['deadline']} ({d['label']})" if it.get("deadline") else (it.get("statusLabel") or "상시")
         r = ratio_info(it.get("competition"))
         L.append(
-            f"| {idx} | {dl} | {it['category']} | {it['region']} | {it['title']} | {it['summary']} | {channel_label(it)} | {r['text'] if r else '-'} | {it['url']} | {base}/#item-{it['id']} |"
+            f"| {idx} | {dl} | {tab_of(it)} | {it['region']} | {it['title']} | {it['summary']} | {channel_label(it)} | {r['text'] if r else '-'} | {it['url']} | {base}/#item-{it['id']} |"
         )
     L.append("")
     L.append("## 사이트 구조")
@@ -1883,7 +2243,8 @@ def llms_txt(cfg: dict, items: list, base: str, as_of: date) -> str:
     L.append(f"- 구조화 데이터: 홈페이지 <script type=\"application/ld+json\"> 에 WebSite(search Action) + ItemList + FAQPage. 전국 허브 3종에도 각각 WebPage + BreadcrumbList + FAQPage + ItemList")
     L.append(f"- [전국 허브] 박물관·과학관 예약 오픈 시간 총정리: {base}/museum-booking")
     L.append(f"- [전국 허브] 전국 아이랑 가볼 만한 축제·관광지·캠핑장: {base}/kids-weekend")
-    L.append(f"- [전국 허브] 전국 17개 시·도 지원금·청약·정책: {base}/nationwide-benefits")
+    L.append(f"- [전국 허브] 전국 17개 시·도 지원금·정책·대출: {base}/nationwide-benefits")
+    L.append(f"- [전국 허브] 전국 청약·분양 공고 모음: {base}/housing-subscriptions")
     L.append("- robots.txt 는 검색·AI 크롤러를 모두 허용하며 sitemap.xml 경로를 안내합니다.")
     L.append("")
     L.append("## 체험단 사칭 피싱 주의 (안전 요약)")
@@ -1926,6 +2287,7 @@ def sitemap_xml(cfg: dict, base: str) -> str:
         (f"{base}/museum-booking", "daily", "0.9", lastmod),
         (f"{base}/kids-weekend", "daily", "0.9", lastmod),
         (f"{base}/nationwide-benefits", "daily", "0.9", lastmod),
+        (f"{base}/housing-subscriptions", "daily", "0.9", lastmod),
         (f"{base}/about.html", "monthly", "0.5", lastmod),
         (f"{base}/terms.html", "yearly", "0.3", legal),
         (f"{base}/privacy.html", "yearly", "0.3", lastmod),
@@ -1977,7 +2339,10 @@ def main() -> None:
     as_of = parse_ymd(cfg["asOfDate"])
     urgent_days = cfg.get("urgentDays", 7)
     total = len(items)
-    urgent = sum(1 for i in items if i.get("deadline") and 0 <= (parse_ymd(i["deadline"]) - as_of).days <= urgent_days)
+    home_items = [i for i in items if not is_cheongyak(i)]
+    home_total = len(home_items)
+    cheongyak_total = total - home_total
+    urgent = sum(1 for i in home_items if i.get("deadline") and 0 <= (parse_ymd(i["deadline"]) - as_of).days <= urgent_days)
 
     # --- sanity checks
     ids = [i["id"] for i in items]
@@ -2005,6 +2370,8 @@ def main() -> None:
         "BASE_URL": base,
         "AS_OF_DATE": esc(cfg["asOfDate"]),
         "TOTAL": str(total),
+        "HOME_TOTAL": str(home_total),
+        "CHEONGYAK_TOTAL": str(cheongyak_total),
         "URGENT": str(urgent),
         "URGENT_DAYS": str(urgent_days),
         "REGION_COUNT": str(len([r for r in cfg["regions"] if r != "전국"])),
@@ -2019,8 +2386,9 @@ def main() -> None:
 
     # ---------------- index.html
     tpl = (TOOLS / "index.template.html").read_text(encoding="utf-8")
-    ordered = sort_for_static(items, as_of)
+    ordered = sort_for_static(home_items, as_of)
     # 첫 화면은 24개 카드만 정적으로 렌더링 (나머지는 app.js 가 "더 보기"로 펼침 · <noscript> 전체 목록 · JSON-LD 전체 유지)
+    # '전체' 목록이므로 청약 공고는 뺀다 (청약은 '청약' 탭과 /housing-subscriptions 에서만).
     static_cards = "\n".join(card_html(it, as_of, urgent_days) for it in ordered[:STATIC_CARD_LIMIT])
     meta_desc = (
         f"{cfg['asOfDate']} 기준 전국에서 신청할 수 있는 체험단·박물관·과학관 예약 오픈 규칙·지원금·청약·핫딜·아이랑 나들이 "
@@ -2037,7 +2405,7 @@ def main() -> None:
         "CATEGORY_TABS": category_tabs_html(cfg, items),
         "REGION_CHIPS": region_chips_html(cfg, items),
         "STATIC_CARDS": static_cards,
-        "NOSCRIPT_LIST": noscript_list_html(items, as_of, urgent_days),
+        "NOSCRIPT_LIST": noscript_list_html(home_items, as_of, urgent_days),
         "CATEGORY_GUIDE_CARDS": category_guide_html(cfg, items),
         "FAQ_HTML": faq_html(cfg, items),
     })
@@ -2097,6 +2465,7 @@ def main() -> None:
         "museum-booking": museum_parts,
         "kids-weekend": kids_parts,
         "nationwide-benefits": benefits_parts,
+        "housing-subscriptions": housing_parts,
     }
     hub_files = []
     for h in HUB_PAGES:
@@ -2126,7 +2495,8 @@ def main() -> None:
     print(f"빌드 완료: {cfg['siteName']} · 기준일 {cfg['asOfDate']} · 공고 {total}건 (마감 임박 {urgent}건)")
     print(f"- baseUrl: {base}")
     print(f"- index.html / about.html / privacy.html / terms.html / safety.html / data/items.js / robots.txt / sitemap.xml" + ("" if args.no_llms else " / llms.txt"))
-    print("- " + " / ".join(hub_files) + " (전국 정리 페이지 3종)")
+    print("- " + " / ".join(hub_files) + " (전국 정리 페이지 4종)")
+    print(f"- 홈 '전체' {home_total}건 (청약 {cheongyak_total}건은 '청약' 탭에서만)")
 
 
 if __name__ == "__main__":

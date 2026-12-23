@@ -83,10 +83,26 @@
     return {
       "체험단": "cat-exp",
       "예약 오픈": "cat-book",
-      "지원금·청약": "cat-sub",
+      "지원금": "cat-sub",
+      "청약": "cat-housing",
       "핫딜": "cat-deal",
-      "아이랑 나들이": "cat-kids"
+      "아이랑 나들이": "cat-kids",
+      "지원금·청약": "cat-sub"
     }[cat] || "";
+  }
+  /* 청약홈에 올라온 실제 주택 청약·분양 공고만 청약으로 본다.
+     (보금자리론·다자녀 감면·전세대출 등 정책·대출은 지원금에 남는다) */
+  function isCheongyak(item) {
+    if (!item) return false;
+    if (item.category === "청약") return true;
+    var ch = String(item.channel || "").trim();
+    var src = String(item.sourceName || "").trim();
+    return ch.indexOf("청약홈") === 0 || src.indexOf("청약홈") === 0;
+  }
+  function displayCategory(item) {
+    if (item.category === "청약") return "청약";
+    if (item.category === "지원금·청약") return isCheongyak(item) ? "청약" : "지원금";
+    return item.category;
   }
   function linkLabel(item) {
     if (item.category === "예약 오픈") return "공식 페이지";
@@ -202,14 +218,18 @@
     return null;
   }
   function categoriesOf(item) {
-    var list = [item.category];
+    var list = [displayCategory(item)];
     if (Array.isArray(item.tags)) {
       item.tags.forEach(function (t) { if (list.indexOf(t) === -1) list.push(t); });
     }
     return list;
   }
   function matchesCategory(item, cat) {
-    return cat === "전체" || categoriesOf(item).indexOf(cat) !== -1;
+    if (cat === "전체") return !isCheongyak(item);   /* 전체에서는 청약을 숨긴다 */
+    if (cat === "청약") return isCheongyak(item);
+    if (cat === "지원금") return (item.category === "지원금·청약" || item.category === "지원금") && !isCheongyak(item);
+    if (cat === "지원금·청약") return item.category === "지원금·청약";
+    return categoriesOf(item).indexOf(cat) !== -1;
   }
   function haystack(item) {
     return [
@@ -265,7 +285,7 @@
     var wrap = $("#category-tabs");
     if (!wrap) return;
     wrap.innerHTML = CFG.categories.map(function (c) {
-      var n = c.id === "전체" ? ITEMS.length : ITEMS.filter(function (i) { return matchesCategory(i, c.id); }).length;
+      var n = ITEMS.filter(function (i) { return matchesCategory(i, c.id); }).length;
       var active = state.category === c.id;
       return '<button type="button" class="tab" role="tab" data-cat="' + esc(c.id) + '" aria-selected="' + (active ? "true" : "false") + '"' + (active ? ' tabindex="0"' : ' tabindex="-1"') + '>' +
         esc(c.label) + ' <span class="count">' + n + "</span></button>";
@@ -275,8 +295,9 @@
   function renderRegionChips() {
     var wrap = $("#region-chips");
     if (!wrap) return;
+    var pool = ITEMS.filter(function (i) { return state.category === "청약" ? isCheongyak(i) : !isCheongyak(i); });
     wrap.innerHTML = CFG.regions.map(function (r) {
-      var n = r === "전국" ? ITEMS.length : ITEMS.filter(function (i) { return i.region === r; }).length;
+      var n = r === "전국" ? pool.length : pool.filter(function (i) { return i.region === r; }).length;
       var active = state.region === r;
       return '<button type="button" class="chip" data-region="' + esc(r) + '" aria-pressed="' + (active ? "true" : "false") + '">' +
         esc(r) + ' <span class="n' + (n === 0 ? " zero" : "") + '">' + n + "</span></button>";
@@ -353,7 +374,7 @@
     return '<article class="card' + (d.ended ? " is-ended" : "") + '" id="item-' + esc(item.id) + '" data-id="' + esc(item.id) + '">' +
       '<div class="card-badges">' +
         '<span class="badge badge-region">' + esc(item.region) + "</span>" +
-        '<span class="badge badge-cat ' + catClass(item.category) + '">' + esc(item.category) + "</span>" +
+        '<span class="badge badge-cat ' + catClass(displayCategory(item)) + '">' + esc(displayCategory(item)) + "</span>" +
         extraTags +
         '<span class="dday ' + d.cls + '">' + esc(d.label) + "</span>" +
       "</div>" +
@@ -392,7 +413,7 @@
       var rel = "noopener noreferrer nofollow" + (item.linkType === "affiliate" ? " sponsored" : "");
       return '<tr class="' + (d.ended ? "is-ended" : "") + '" id="row-' + esc(item.id) + '">' +
         '<td><span class="dday ' + d.cls + '">' + esc(d.label) + '</span><span class="t-meta" style="display:block;margin-top:4px">' + esc(dl) + "</span></td>" +
-        '<td><span class="badge badge-cat ' + catClass(item.category) + '">' + esc(item.category) + "</span></td>" +
+        '<td><span class="badge badge-cat ' + catClass(displayCategory(item)) + '">' + esc(displayCategory(item)) + "</span></td>" +
         "<td>" + esc(item.region) + (item.regionDetail ? '<span class="t-meta" style="display:block">' + esc(item.regionDetail) + "</span>" : "") + "</td>" +
         "<td><span class=\"t-provider\">" + esc(item.provider) + '</span><a class="t-title" href="#item-' + esc(item.id) + '" data-jump="' + esc(item.id) + '">' + esc(item.title) + "</a>" +
           '<span class="t-summary">' + esc(item.summary) + "</span>" + subLines + "</td>" +
@@ -825,6 +846,7 @@
     try {
       var sp = new URLSearchParams(location.search);
       var cat = sp.get("cat");
+      if (cat === "지원금·청약") cat = "지원금";  /* 예전 링크 호환 */
       if (cat && CFG.categories.some(function (c) { return c.id === cat; })) state.category = cat;
       var region = sp.get("region");
       if (region && CFG.regions.indexOf(region) !== -1) state.region = region;
