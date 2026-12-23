@@ -111,12 +111,12 @@ window.MOA_ITEMS = {
         "capacity": 20,
         "applicants": 15
       },
-      "url": "https://enjoeat.com/campaign/c/15955624",
+      "url": "https://www.reviewnote.co.kr/campaigns/1603893",
       "linkType": "origin",
-      "sourceName": "리뷰노트 공개 목록 (엔조잇)",
+      "sourceName": "리뷰노트 캠페인",
       "listedAt": "2026-12-21",
-      "checkedAt": "2026-12-21",
-      "note": "신청은 리뷰노트 로그인 후"
+      "checkedAt": "2026-12-23",
+      "note": "리뷰노트 로그인 후 신청"
     },
     {
       "id": "exp-reviewnote-simsim",
@@ -137,11 +137,11 @@ window.MOA_ITEMS = {
         "capacity": 20,
         "applicants": 19
       },
-      "url": "https://enjoeat.com/campaign/c/15518623",
+      "url": "https://www.reviewnote.co.kr/campaigns/1594652",
       "linkType": "origin",
-      "sourceName": "리뷰노트 공개 목록 (엔조잇)",
+      "sourceName": "리뷰노트 캠페인",
       "listedAt": "2026-12-21",
-      "checkedAt": "2026-12-21"
+      "checkedAt": "2026-12-23"
     },
     {
       "id": "exp-revu-kidsten",
@@ -154,7 +154,7 @@ window.MOA_ITEMS = {
       "highlights": [
         "모집 10명 · 신청 14명 (1.4:1)",
         "블로그 후기",
-        "레뷰 로그인 후 '키즈텐' 검색해 신청"
+        "레뷰 로그인 후 신청"
       ],
       "channel": "블로그",
       "deadline": "2026-12-23",
@@ -163,12 +163,12 @@ window.MOA_ITEMS = {
         "capacity": 10,
         "applicants": 14
       },
-      "url": "https://www.dagguu.com/s/i20261221-p38.html",
+      "url": "https://www.revu.net/campaign/1456600",
       "linkType": "origin",
-      "sourceName": "다꾸체험단 공개 정리 (원문 레뷰)",
+      "sourceName": "레뷰 캠페인",
       "listedAt": "2026-12-21",
-      "checkedAt": "2026-12-21",
-      "note": "레뷰(revu.net)는 로그인 후 검색해야 원문이 열립니다."
+      "checkedAt": "2026-12-23",
+      "note": "레뷰 로그인 후 신청 (로그인하면 해당 공고로 이동)"
     },
     {
       "id": "exp-revu-brownbear",
@@ -189,12 +189,12 @@ window.MOA_ITEMS = {
         "capacity": 3,
         "applicants": 1
       },
-      "url": "https://enjoeat.com/campaign/c/12735612",
+      "url": "https://www.revu.net/campaign/1456485",
       "linkType": "origin",
-      "sourceName": "레뷰 공개 목록 (엔조잇)",
+      "sourceName": "레뷰 캠페인",
       "listedAt": "2026-12-21",
-      "checkedAt": "2026-12-21",
-      "note": "레뷰 로그인 후 검색해 신청"
+      "checkedAt": "2026-12-23",
+      "note": "레뷰 로그인 후 신청 (로그인하면 해당 공고로 이동)"
     },
     {
       "id": "kids-genie-playground",
@@ -257,11 +257,11 @@ window.MOA_ITEMS = {
         "capacity": 20,
         "applicants": 0
       },
-      "url": "https://enjoeat.com/campaign/c/14381783",
+      "url": "https://xn--939au0g4vj8sq.net/cp/?id=2394492",
       "linkType": "origin",
-      "sourceName": "강남맛집 공개 목록 (엔조잇)",
+      "sourceName": "강남맛집 캠페인",
       "listedAt": "2026-12-21",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-23",
       "note": "신청은 강남맛집 로그인 후 · 제공 내역은 강남맛집 공고에 '가이드 확인'으로 표기되어 디너의여왕 회차 안내를 참고했습니다."
     },
     {
@@ -501,11 +501,11 @@ window.MOA_ITEMS = {
         "capacity": 5,
         "applicants": 2
       },
-      "url": "https://enjoeat.com/campaign/c/18094394",
+      "url": "https://place.cashnote.kr/influence/campaigns/12155",
       "linkType": "origin",
-      "sourceName": "캐시노트 공개 목록 (엔조잇)",
+      "sourceName": "캐시노트 우리가게 체험단",
       "listedAt": "2026-12-21",
-      "checkedAt": "2026-12-21"
+      "checkedAt": "2026-12-23"
     },
     {
       "id": "exp-reviewnote-manseok",
@@ -525,11 +525,11 @@ window.MOA_ITEMS = {
         "capacity": 20,
         "applicants": 8
       },
-      "url": "https://enjoeat.com/campaign/c/18103367",
+      "url": "https://www.reviewnote.co.kr/campaigns/1588147",
       "linkType": "origin",
-      "sourceName": "리뷰노트 공개 목록 (엔조잇)",
+      "sourceName": "리뷰노트 캠페인",
       "listedAt": "2026-12-21",
-      "checkedAt": "2026-12-21"
+      "checkedAt": "2026-12-23"
     },
     {
       "id": "exp-popomon-rawa",
@@ -550,11 +550,11 @@ window.MOA_ITEMS = {
         "capacity": 10,
         "applicants": 2
       },
-      "url": "https://enjoeat.com/campaign/c/16595755",
+      "url": "https://popomon.com/campaign/365268",
       "linkType": "origin",
-      "sourceName": "포포몬 공개 목록 (엔조잇)",
+      "sourceName": "포포몬 캠페인",
       "listedAt": "2026-12-21",
-      "checkedAt": "2026-12-21"
+      "checkedAt": "2026-12-23"
     },
     {
       "id": "exp-gangnam-hojungri",
@@ -574,11 +574,11 @@ window.MOA_ITEMS = {
         "capacity": 3,
         "applicants": 10
       },
-      "url": "https://enjoeat.com/campaign/c/16728673",
+      "url": "https://xn--939au0g4vj8sq.net/cp/?id=2391173",
       "linkType": "origin",
-      "sourceName": "강남맛집 공개 목록 (엔조잇)",
+      "sourceName": "강남맛집 캠페인",
       "listedAt": "2026-12-21",
-      "checkedAt": "2026-12-21"
+      "checkedAt": "2026-12-23"
     },
     {
       "id": "exp-gangnam-yangpyeong",
@@ -598,11 +598,11 @@ window.MOA_ITEMS = {
         "capacity": 10,
         "applicants": 29
       },
-      "url": "https://enjoeat.com/campaign/c/16757542",
+      "url": "https://xn--939au0g4vj8sq.net/cp/?id=2391899",
       "linkType": "origin",
-      "sourceName": "강남맛집 공개 목록 (엔조잇)",
+      "sourceName": "강남맛집 캠페인",
       "listedAt": "2026-12-21",
-      "checkedAt": "2026-12-21"
+      "checkedAt": "2026-12-23"
     },
     {
       "id": "exp-reviewplace-babyfood",
@@ -622,11 +622,11 @@ window.MOA_ITEMS = {
         "capacity": 10,
         "applicants": 57
       },
-      "url": "https://www.dagguu.com/s/i20261221-b01.html",
+      "url": "https://www.reviewplace.co.kr/pr/?id=324443",
       "linkType": "origin",
-      "sourceName": "다꾸체험단 공개 정리",
+      "sourceName": "리뷰플레이스 캠페인",
       "listedAt": "2026-12-21",
-      "checkedAt": "2026-12-21"
+      "checkedAt": "2026-12-23"
     },
     {
       "id": "exp-whogiup-ttukbaegi",
@@ -646,11 +646,11 @@ window.MOA_ITEMS = {
         "capacity": 5,
         "applicants": 1
       },
-      "url": "https://enjoeat.com/campaign/site/whogiup",
+      "url": "https://www.whogiup.com/details?idx=13810",
       "linkType": "origin",
-      "sourceName": "후기업 공개 목록 (엔조잇)",
+      "sourceName": "후기업 캠페인",
       "listedAt": "2026-12-21",
-      "checkedAt": "2026-12-21"
+      "checkedAt": "2026-12-23"
     },
     {
       "id": "booking-nmk-childrens-museum",
