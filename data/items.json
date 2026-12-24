@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "asOfDate": "2026-12-24",
- "generatedAt": "2026-12-24T07:30:00+09:00",
+ "asOfDate": "2026-12-25",
+ "generatedAt": "2026-12-25T07:30:00+09:00",
  "items": [
   {
    "id": "exp-cloudreview-tofu",
@@ -91,33 +91,6 @@
    "checkedAt": "2026-12-23",
    "note": "리뷰노트 로그인 후 신청",
    "image": "https://firebasestorage.googleapis.com/v0/b/reviewnote-e92d9.appspot.com/o/campaigns%2F747487ca-1a54-4733-a9f1-32e26cf6ec20?alt=media",
-   "imageCredit": "리뷰노트"
-  },
-  {
-   "id": "exp-reviewnote-simsim",
-   "title": "심심상인 검단본점",
-   "provider": "리뷰노트",
-   "category": "체험단",
-   "region": "인천",
-   "regionDetail": "검단구 당하동 (청마로167번안길 7)",
-   "summary": "4만 원 식사권 (백반·한정식)",
-   "highlights": [
-    "모집 20명 · 신청 19명 (0.95:1)",
-    "블로그 후기 · 방문형",
-    "인천 검단구 당하동"
-   ],
-   "channel": "블로그·방문형",
-   "deadline": "2026-12-24",
-   "competition": {
-    "capacity": 20,
-    "applicants": 19
-   },
-   "url": "https://www.reviewnote.co.kr/campaigns/1594652",
-   "linkType": "origin",
-   "sourceName": "리뷰노트 캠페인",
-   "listedAt": "2026-12-21",
-   "checkedAt": "2026-12-23",
-   "image": "https://firebasestorage.googleapis.com/v0/b/reviewnote-e92d9.appspot.com/o/campaigns%2F9a69b611-805a-4146-82a0-364fae7919dd?alt=media",
    "imageCredit": "리뷰노트"
   },
   {
@@ -448,33 +421,6 @@
    "imageCredit": "리뷰노트"
   },
   {
-   "id": "exp-popomon-rawa",
-   "title": "[인천 검단] 라와마라탕",
-   "provider": "포포몬",
-   "category": "체험단",
-   "region": "인천",
-   "regionDetail": "검단구",
-   "summary": "3만 원 상당 (인스타그램 후기)",
-   "highlights": [
-    "모집 10명 · 신청 2명 (0.2:1)",
-    "인스타그램 후기 · 방문형",
-    "인천 검단구"
-   ],
-   "channel": "인스타·방문형",
-   "deadline": "2026-12-24",
-   "competition": {
-    "capacity": 10,
-    "applicants": 2
-   },
-   "url": "https://popomon.com/campaign/365268",
-   "linkType": "origin",
-   "sourceName": "포포몬 캠페인",
-   "listedAt": "2026-12-21",
-   "checkedAt": "2026-12-23",
-   "image": "https://d17jwiodubhsh2.cloudfront.net/UPLOAD/CAMPAIGN_THUMB/20261217_093144_PI3bezp_188507.jpg",
-   "imageCredit": "포포몬"
-  },
-  {
    "id": "exp-reviewplace-babyfood",
    "title": "처음요리 이유식·유아식 밀키트",
    "provider": "리뷰플레이스",
@@ -739,37 +685,6 @@
    "checkedAt": "2026-12-21"
   },
   {
-   "id": "sub-namhansanseong-arc-thehue",
-   "title": "남한산성입구역 한신더휴 아르크엘",
-   "provider": "금광동4071번지 가로주택정비사업조합 · 한신공영",
-   "category": "지원금·청약",
-   "region": "경기",
-   "regionDetail": "성남시 중원구 금광동 4071번지 일원",
-   "summary": "일반분양 140세대(특별 68·일반 72) · 1억 9,540만~14억 9,330만 원 · 8호선 남한산성입구역 도보권",
-   "highlights": [
-    "특별공급 12.21 · 1순위(성남 2년↑) 12.22 · 1순위(기타) 12.23 · 2순위 12.24",
-    "당첨자 발표 12.31 · 계약 2027.01.12~01.14 · 입주 2030년 5월",
-    "투기과열지구·청약과열지역 · 가점제 70~80%",
-    "발코니 확장 유상 선택 (59㎡ 1,500만·75㎡ 1,900만·84㎡ 2,000만·104㎡ 2,500만 원)"
-   ],
-   "channel": "청약홈 (인터넷)",
-   "condition": "성남시 2년 이상 거주자 우선",
-   "deadline": "2026-12-24",
-   "deadlineNote": "2순위 접수 마감",
-   "announceDate": "2026-12-31",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000610&pblancNo=2026000610",
-   "linkType": "origin",
-   "alsoSee": [
-    {
-     "name": "분양 홈페이지 공고",
-     "url": "https://arc-thehue.com/notice"
-    }
-   ],
-   "sourceName": "청약홈 공고 (주택관리번호 2026000610)",
-   "listedAt": "2026-12-11",
-   "checkedAt": "2026-12-21"
-  },
-  {
    "id": "sub-bogeumjari-loan",
    "title": "보금자리론 12월 금리 동결 — 아낌e 기준 연 5.00~5.30%",
    "provider": "한국주택금융공사",
@@ -991,38 +906,6 @@
    "listedAt": "2026-12-23",
    "checkedAt": "2026-12-23",
    "note": "한국은행·KIST 등은 이전 시기와 범위를 관계부처와 추가 협의해 결정합니다. 이전 기관 종사자와 가족 포함 약 7.5만 명의 인구 분산 효과가 예상됩니다."
-  },
-  {
-   "id": "sub-apt-godeok-elist",
-   "title": "힐스테이트 고덕엘리스트 공공분양 (평택 고덕 A31·A34·A35BL)",
-   "provider": "LH 한국토지주택공사 · 현대건설",
-   "category": "지원금·청약",
-   "region": "경기",
-   "regionDetail": "평택시 고덕동·고덕면 일원 (평택고덕국제화계획지구 A31·A34·A35BL)",
-   "summary": "3개 블록 2,122세대(특별 1,572·일반 550) · 전용 58·84㎡ · 3억 9,358만~5억 7,936만 원 (분양가상한제)",
-   "highlights": [
-    "특별공급 12.22 · 1순위 12.23 · 2순위 12.24 (청약홈 09:00~17:30)",
-    "A34BL(58㎡) 679세대 · A31BL(84㎡) 690세대 · A35BL(84㎡) 753세대",
-    "당첨자 발표 2027.1.4~1.6 · 서류 1.11~16 · 계약 2.15~18 · 입주 2029.7~2030.6",
-    "재당첨제한 10년 · 전매제한 3년 · 거주의무 A31·A35 3년, A34 없음 · 비규제지역"
-   ],
-   "channel": "청약홈 (인터넷)",
-   "condition": "경기도 평택시 1년 이상 거주자 우선 (기타경기 6개월·기타지역 순)",
-   "deadline": "2026-12-24",
-   "deadlineNote": "일반공급 2순위 접수 마감 (1순위 12.23)",
-   "announceDate": "2027-01-04",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000640&pblancNo=2026000640",
-   "linkType": "origin",
-   "alsoSee": [
-    {
-     "name": "힐스테이트 고덕엘리스트 홈페이지",
-     "url": "https://hillstate.co.kr/s/gd"
-    }
-   ],
-   "sourceName": "청약홈 공고 (주택관리번호 2026000640·2026000645·2026000646)",
-   "listedAt": "2026-12-23",
-   "checkedAt": "2026-12-23",
-   "note": "A34BL(58㎡)은 거주의무가 없고 일반공급에 소득·자산 기준이 적용됩니다. A34BL 58㎡ 3억 9,358만~4억 5,398만 원 · A31BL 84㎡ 5억 672만~5억 7,146만 원 · A35BL 84㎡ 5억 1,535만~5억 7,936만 원 · 발코니 확장비 별도."
   },
   {
    "id": "sub-apt-geomdan-seohae",
@@ -6950,6 +6833,205 @@
    "listedAt": "2026-12-24",
    "checkedAt": "2026-12-24",
    "image": "https://firebasestorage.googleapis.com/v0/b/reviewnote-e92d9.appspot.com/o/campaigns%2F87044227-7a24-407a-94b4-83729fd12297?alt=media",
+   "imageCredit": "리뷰노트"
+  },
+  {
+   "id": "sub-dongjak-boramae-prescent",
+   "title": "동작 보라매역 프리센트 불법행위 재공급 (서울 동작 2세대)",
+   "provider": "대신자산신탁 · 에이스디엔시",
+   "category": "지원금·청약",
+   "region": "서울",
+   "regionDetail": "동작구 신대방동 377-1",
+   "summary": "전용 42·43㎡ 2세대(일반 1·생애최초 1) · 6억 6,100만~6억 8,700만 원 · 2027년 1월 입주 예정",
+   "highlights": [
+    "생애최초 특별공급 12.29 · 일반공급 12.30 (청약홈 09:00~17:30)",
+    "당첨자 발표 2027.1.5 · 서류 1.12~14 · 계약 1.19~21",
+    "공고일(12.24) 현재 서울 거주 만 19세 이상 · 청약통장 무관 · 일반은 무주택세대주",
+    "재당첨 10년 · 전매 3년(최초 당첨자발표일 2024.7.3부터) · 거주의무 없음",
+    "계약금 10% · 잔금 90%(계약일부터 30일 이내) · 중도금 없음 · 발코니 확장 무상"
+   ],
+   "channel": "청약홈 (인터넷·모바일)",
+   "condition": "공고일(2026.12.24) 현재 서울 거주 만 19세 이상 · 일반은 무주택세대주, 생애최초는 무주택세대구성원(소득·자산 요건)",
+   "deadline": "2026-12-30",
+   "deadlineNote": "일반공급 접수 마감 (생애최초 특별공급 12.29)",
+   "applyStart": "2026-12-29",
+   "announceDate": "2027-01-05",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026930054&pblancNo=2026930054",
+   "linkType": "origin",
+   "sourceName": "청약홈 공고 (주택관리번호 2026930054)",
+   "listedAt": "2026-12-25",
+   "checkedAt": "2026-12-25",
+   "note": "지하 4층~지상 20층 1개동 124세대 중 최초 계약자의 공급규칙 위반으로 취소된 2세대를 다시 공급합니다. 사용승인이 끝난 단지라 잔금을 내면 바로 입주할 수 있고, 유상옵션은 42C 480만 원·43D 596만 원 별도입니다. 투기과열지구·청약과열지역으로 당첨자와 세대원은 5년간 이 지역 1순위 청약이 제한됩니다."
+  },
+  {
+   "id": "sub-dih-banpo124",
+   "title": "디에이치 반포124 (서울 서초 1,801세대)",
+   "provider": "반포주공1단지주택재건축정비사업조합 · 현대건설",
+   "category": "지원금·청약",
+   "region": "서울",
+   "regionDetail": "서초구 반포동 810번지 일대",
+   "summary": "전용 59~130㎡ 1,801세대(특별 930·일반 871) · 22억 7,350만~48억 780만 원 · 2027년 12월 입주 예정",
+   "highlights": [
+    "특별공급 1.4 · 1순위 해당지역 1.5 · 기타지역 1.6 · 2순위 1.7 (청약홈 09:00~17:30)",
+    "당첨자 발표 1.13 · 서류 1.15~28 · 계약 1.30~2.13",
+    "서울 2년 이상 거주자 우선 · 1순위는 청약통장 가입 2년·세대주 등 공고문 요건",
+    "투기과열지구·청약과열지역·분양가상한제 · 재당첨 10년 · 전매 3년 · 실거주 3년",
+    "계약금 20% · 중도금 60% · 잔금 20% · 전용 84㎡가 1,358세대"
+   ],
+   "channel": "청약홈 (인터넷)",
+   "condition": "공고일(2026.12.24) 현재 서울 2년 이상 거주자 우선, 서울·인천·경기 거주 만 19세 이상 (1순위 청약통장 요건은 공고문 확인)",
+   "deadline": "2027-01-07",
+   "deadlineNote": "일반공급 2순위 접수 마감 (특별공급 1.4 · 1순위 1.5~6)",
+   "applyStart": "2027-01-04",
+   "announceDate": "2027-01-13",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000608&pblancNo=2026000608",
+   "linkType": "origin",
+   "sourceName": "청약홈 공고 (주택관리번호 2026000608)",
+   "listedAt": "2026-12-25",
+   "checkedAt": "2026-12-25",
+   "note": "반포주공1단지 1·2·4주구를 재건축한 총 5,007세대 가운데 1,801세대를 일반분양합니다. 전용 84㎡ 최고 분양가는 34억 7,710만 원이고, 3.3㎡당 평균 9,768만 원으로 분양가상한제 적용 단지 가운데 가장 높습니다. 실거주 의무는 최초 입주 가능일부터 3년간이며 유예할 수 있습니다."
+  },
+  {
+   "id": "sub-seodaemun-foresthill",
+   "title": "서대문포레스트힐 중앙하이츠 (서울 서대문 77세대)",
+   "provider": "홍은동322의1일원 가로주택정비사업조합 · 씨에이이앤씨",
+   "category": "지원금·청약",
+   "region": "서울",
+   "regionDetail": "서대문구 홍은동 322-1 일원",
+   "summary": "전용 36~84㎡ 77세대(특별 42·일반 35) · 5억 3,900만~15억 6,200만 원 · 2029년 5월 입주 예정",
+   "highlights": [
+    "특별공급 1.4 · 1순위 해당지역 1.5 · 기타지역 1.6 · 2순위 1.7 (청약홈 09:00~17:30)",
+    "당첨자 발표 1.13 · 계약 1.25~27",
+    "서울 거주자 우선 · 서울·인천·경기 거주 만 19세 이상",
+    "투기과열지구·청약과열지역 · 1순위는 청약통장 가입 2년·세대주 등 공고문 요건",
+    "특별공급 42세대(다자녀·신혼부부·생애최초·신생아·노부모부양·기관추천)"
+   ],
+   "channel": "청약홈 (인터넷)",
+   "condition": "공고일(2026.12.24) 현재 서울 거주자 우선, 서울·인천·경기 거주 만 19세 이상 (1순위 청약통장 요건은 공고문 확인)",
+   "deadline": "2027-01-07",
+   "deadlineNote": "일반공급 2순위 접수 마감 (특별공급 1.4 · 1순위 1.5~6)",
+   "applyStart": "2027-01-04",
+   "announceDate": "2027-01-13",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000652&pblancNo=2026000652",
+   "linkType": "origin",
+   "sourceName": "청약홈 공고 (주택관리번호 2026000652)",
+   "listedAt": "2026-12-25",
+   "checkedAt": "2026-12-25",
+   "note": "홍은동 322-1 일원 가로주택정비사업 단지로, 전용 36~84㎡ 11개 주택형을 공급합니다. 주택형별 최고가는 36㎡G 5억 3,900만 원부터 84㎡P 15억 6,200만 원까지 차이가 큽니다. 투기과열지구·청약과열지역으로 재당첨·전매 조건은 공고문에서 확인하세요."
+  },
+  {
+   "id": "exp-dinnerqueen-hoots-steak",
+   "title": "[인천 검단] 훗스테이크 검단점 (릴스 체험단)",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "검단구 왕길동 378-2",
+   "summary": "4만 원 식사권 (2인 기준 1팀)",
+   "highlights": [
+    "모집 2명 · 신청 8명 (4:1)",
+    "인스타그램 릴스 30~50초 · 자막 또는 나레이션 필수",
+    "신청 12.24~12.30 · 발표 12.31 · 후기 2027.01.01~01.15",
+    "평일 11:00~20:00 운영 · 주말 체험 불가 · 2~3일 전 예약 필수"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "추가금액 본인 부담 · 2인 기준 1팀 · 예약 필수 · 디너의여왕에서 신청",
+   "deadline": "2026-12-30",
+   "applyStart": "2026-12-24",
+   "announceDate": "2026-12-31",
+   "competition": {
+    "capacity": 2,
+    "applicants": 8
+   },
+   "url": "https://dinnerqueen.net/taste/1717406",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-25",
+   "checkedAt": "2026-12-25"
+  },
+  {
+   "id": "exp-reviewnote-chaksak-insta",
+   "title": "[인천 검단] 찰싹(검단점) (인스타그램 체험단)",
+   "provider": "리뷰노트",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "검단구 원당동 (원당대로 1039)",
+   "summary": "5만 원 금액권",
+   "highlights": [
+    "모집 10명 · 신청 4명 (0.4:1)",
+    "인스타그램 후기 · 방문형",
+    "신청 2027.01.04까지 · 인천 검단구 원당동",
+    "숯불구이 고깃집 · 2022년 개업"
+   ],
+   "channel": "인스타·방문형",
+   "condition": "리뷰노트 로그인 후 신청 · 인스타그램 후기",
+   "deadline": "2027-01-04",
+   "competition": {
+    "capacity": 10,
+    "applicants": 4
+   },
+   "url": "https://www.reviewnote.co.kr/campaigns/1616051",
+   "linkType": "origin",
+   "sourceName": "리뷰노트 캠페인",
+   "listedAt": "2026-12-25",
+   "checkedAt": "2026-12-25",
+   "image": "https://firebasestorage.googleapis.com/v0/b/reviewnote-e92d9.appspot.com/o/campaigns%2F4627dcf4-e7d6-47a6-bb8a-49e939b35c26?alt=media",
+   "imageCredit": "리뷰노트"
+  },
+  {
+   "id": "exp-reviewnote-chaksak-blog",
+   "title": "[인천 검단] 찰싹(검단점) (블로그 체험단)",
+   "provider": "리뷰노트",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "검단구 원당동 (원당대로 1039)",
+   "summary": "5만 원 금액권",
+   "highlights": [
+    "모집 10명 · 신청 11명 (1.1:1)",
+    "블로그 후기 · 방문형",
+    "신청 2027.01.04까지 · 인천 검단구 원당동",
+    "숯불구이 고깃집 · 2022년 개업"
+   ],
+   "channel": "블로그·방문형",
+   "condition": "리뷰노트 로그인 후 신청 · 블로그 후기",
+   "deadline": "2027-01-04",
+   "competition": {
+    "capacity": 10,
+    "applicants": 11
+   },
+   "url": "https://www.reviewnote.co.kr/campaigns/1616052",
+   "linkType": "origin",
+   "sourceName": "리뷰노트 캠페인",
+   "listedAt": "2026-12-25",
+   "checkedAt": "2026-12-25",
+   "image": "https://firebasestorage.googleapis.com/v0/b/reviewnote-e92d9.appspot.com/o/campaigns%2F4627dcf4-e7d6-47a6-bb8a-49e939b35c26?alt=media",
+   "imageCredit": "리뷰노트"
+  },
+  {
+   "id": "exp-reviewnote-bubble-parking",
+   "title": "[인천 중구] 버블 장기주차장예약 인천공항로점",
+   "provider": "리뷰노트",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "중구 공항로424번길 50 (인천공항 주차대행)",
+   "summary": "인천공항 주차대행 5일(50,000원) 무료 이용",
+   "highlights": [
+    "모집 20명 · 신청 1명 (0.05:1)",
+    "블로그 후기 · 방문형",
+    "신청 2027.01.04까지 · 인천공항 발렛 주차"
+   ],
+   "channel": "블로그·방문형",
+   "condition": "리뷰노트 로그인 후 신청 · 블로그 후기",
+   "deadline": "2027-01-04",
+   "competition": {
+    "capacity": 20,
+    "applicants": 1
+   },
+   "url": "https://www.reviewnote.co.kr/campaigns/1619624",
+   "linkType": "origin",
+   "sourceName": "리뷰노트 캠페인",
+   "listedAt": "2026-12-25",
+   "checkedAt": "2026-12-25",
+   "image": "https://firebasestorage.googleapis.com/v0/b/reviewnote-e92d9.appspot.com/o/campaigns%2F5420750f-7fe5-4863-9311-94c0e96e5ba0?alt=media",
    "imageCredit": "리뷰노트"
   }
  ]
