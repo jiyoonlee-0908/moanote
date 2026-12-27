@@ -1,70 +1,8 @@
 {
  "schemaVersion": 1,
- "asOfDate": "2026-12-27",
- "generatedAt": "2026-12-27T07:30:00+09:00",
+ "asOfDate": "2026-12-28",
+ "generatedAt": "2026-12-28T07:30:00+09:00",
  "items": [
-  {
-   "id": "exp-cloudreview-tofu",
-   "title": "토종 국산콩 두부 SET 체험단",
-   "provider": "클라우드리뷰",
-   "category": "체험단",
-   "region": "전국",
-   "regionDetail": "온라인 배송형",
-   "summary": "토종 국산콩 두부 250g × 2개 (7,200원 상당) · 자부담 없음",
-   "highlights": [
-    "모집 10명 · 12.21 14시 기준 신청 1명 (0.1:1)",
-    "인스타그램 릴스 30초 이상 · 자막 필수",
-    "발표 12.28 · 리뷰 12.29~2027.01.07"
-   ],
-   "channel": "릴스",
-   "condition": "30초 이상·자막 필수",
-   "deadline": "2026-12-27",
-   "applyStart": "2026-12-21",
-   "announceDate": "2026-12-28",
-   "competition": {
-    "capacity": 10,
-    "applicants": 1
-   },
-   "url": "https://www.cloudreview.co.kr/campaign/detail/264434",
-   "linkType": "origin",
-   "sourceName": "클라우드리뷰 캠페인",
-   "listedAt": "2026-12-21",
-   "checkedAt": "2026-12-21",
-   "note": "클라우드리뷰 회원 로그인 후 신청 · 제품 활용 요리 과정·완성 사진/영상 필수",
-   "image": "https://api.cloudreview.co.kr/campaign/46196/main_image/336ac2affce1380df6cb97a8d41f59ef.jpg",
-   "imageCredit": "클라우드리뷰"
-  },
-  {
-   "id": "exp-dinnerqueen-alphacd",
-   "title": "비타민마을 알파CD 효소워터 보리차맛 3차",
-   "provider": "디너의여왕",
-   "category": "체험단",
-   "region": "전국",
-   "regionDetail": "온라인 배송형",
-   "summary": "알파CD 효소워터 보리차맛 1박스",
-   "highlights": [
-    "모집 100명 · 신청 29명 (0.3:1)",
-    "인스타그램 릴스 30~50초 · 제품 타서 마시는 장면 필수",
-    "발표 12.28 · 리뷰 12.29~2027.01.12"
-   ],
-   "channel": "릴스",
-   "condition": "30~50초·제품 타서 마시는 장면 필수",
-   "deadline": "2026-12-27",
-   "applyStart": "2026-12-21",
-   "announceDate": "2026-12-28",
-   "competition": {
-    "capacity": 100,
-    "applicants": 29
-   },
-   "url": "https://dinnerqueen.net/taste/1708769",
-   "linkType": "origin",
-   "sourceName": "디너의여왕",
-   "listedAt": "2026-12-21",
-   "checkedAt": "2026-12-21",
-   "note": "디너의여왕 로그인 후 신청 · 타 플랫폼 동일 제품 중복 지원 불가",
-   "image": "https://dq-files.gcdn.ntruss.com/sales/01a1e34f-42d4-75f6-a422-b0776838b674.jpg",
-   "imageCredit": "디너의여왕"
-  },
   {
    "id": "exp-revu-brownbear",
    "title": "[인천 검단구] 크로스핏 브라운베어",
@@ -5917,33 +5855,6 @@
    "imageCredit": "한국관광공사"
   },
   {
-   "id": "fest-4271041",
-   "title": "ACC 윈터 페스타",
-   "provider": "한국관광공사 대한민국 구석구석",
-   "category": "아이랑 나들이",
-   "region": "광주",
-   "regionDetail": "전남광주통합특별시 동구 문화전당로 38 (광산동)",
-   "summary": "2026 ACC 윈터 페스타(ACC Winter Festa)는 문화체육관광부 국립아시아문화전당(ACC)이 연말을 맞아 광주광역시 동구 아시아문화광장 야외 일대에서 개최하는 도심형…",
-   "highlights": [
-    "기간: 2026-12-18 ~ 2026-12-27 · 17:00 ~ 21:00",
-    "장소: 국립아시아문화전당 아시아 문화광장",
-    "프로그램: 메인프로그램 - 15m 규모 대형 눈꽃 트리 및 야간 경관 조명 연출(매일 오후 6시, 7시",
-    "요금: 무료 (단, 회전목마 탑승비용 1,000원 유료"
-   ],
-   "channel": "축제·행사",
-   "condition": "무료 (회전목마 1,000원·코스튬 대여 2,000원 유료)",
-   "deadline": "2026-12-27",
-   "deadlineNote": "축제 종료일",
-   "url": "https://www.acc.go.kr/",
-   "linkType": "official",
-   "sourceName": "한국관광공사 대한민국 구석구석 (KorService2)",
-   "listedAt": "2026-12-23",
-   "checkedAt": "2026-12-23",
-   "note": "문의 1899-5566 · 행사 일정·프로그램은 날씨와 현장 상황에 따라 변경될 수 있습니다",
-   "image": "https://tong.visitkorea.or.kr/cms/resource/52/4271052_image2_1.png",
-   "imageCredit": "한국관광공사"
-  },
-  {
    "id": "fest-3420072",
    "title": "2027 선양 맨몸마라톤",
    "provider": "한국관광공사 대한민국 구석구석",
@@ -6211,33 +6122,6 @@
    "checkedAt": "2026-12-23",
    "note": "문의 041-840-8401 · 행사 일정·프로그램은 날씨와 현장 상황에 따라 변경될 수 있습니다",
    "image": "https://tong.visitkorea.or.kr/cms/resource/77/4180577_image2_1.jpg",
-   "imageCredit": "한국관광공사"
-  },
-  {
-   "id": "fest-3067459",
-   "title": "대천겨울바다사랑축제",
-   "provider": "한국관광공사 대한민국 구석구석",
-   "category": "아이랑 나들이",
-   "region": "충남",
-   "regionDetail": "충청남도 보령시 고잠2길 55 (신흑동)",
-   "summary": "‘사랑, 빛 그리고 바다’ 주제의 대천겨울바다사랑축제 — 보령머드테마파크·머드광장 (12.24~12.27)",
-   "highlights": [
-    "기간: 2026-12-24 ~ 2026-12-27 · 13:00~20:00 (일 10:00~15:00)",
-    "장소: 보령머드테마파크, 머드광장",
-    "프로그램: 공식프로그램 - 야간경관시설 점등식",
-    "요금: 입장료 무료(일부 프로그램 유료)"
-   ],
-   "channel": "축제·행사",
-   "condition": "입장료 무료(일부 프로그램 유료)",
-   "deadline": "2026-12-27",
-   "deadlineNote": "축제 종료일",
-   "url": "http://mudfestival.or.kr",
-   "linkType": "official",
-   "sourceName": "한국관광공사 대한민국 구석구석 (KorService2)",
-   "listedAt": "2026-12-23",
-   "checkedAt": "2026-12-23",
-   "note": "문의 041-930-0891 · 행사 일정·프로그램은 날씨와 현장 상황에 따라 변경될 수 있습니다",
-   "image": "https://tong.visitkorea.or.kr/cms/resource/66/4184066_image2_1.jpg",
    "imageCredit": "한국관광공사"
   },
   {
@@ -7239,6 +7123,274 @@
    "checkedAt": "2026-12-27",
    "image": "https://firebasestorage.googleapis.com/v0/b/reviewnote-e92d9.appspot.com/o/campaigns%2F2d2c65a1-1a03-4b9b-b618-f5349ab6050c?alt=media",
    "imageCredit": "리뷰노트"
+  },
+  {
+   "id": "sub-gumi-parkwon-desiang-lotto",
+   "title": "구미 파크원 데시앙 무순위 (경북 구미 217세대)",
+   "provider": "지엠파크 주식회사",
+   "category": "지원금·청약",
+   "region": "경북",
+   "regionDetail": "구미시 도량동 산40-4번지 일원",
+   "summary": "전용 98.9841A 217세대 · 5억 6,800만~5억 9,800만 원 · 2030년 2월 입주 예정",
+   "highlights": [
+    "무순위 접수 2027.1.4 09:00~17:30 · 발표 1.7 · 서류 1.9~1.10 · 계약 1.14",
+    "공고일(2026.12.28) 현재 경상북도·대구광역시 거주 무주택세대구성원 · 청약통장 불필요",
+    "재당첨 제한 없음 · 전매 제한 없음 · 거주의무 없음 · 비규제지역",
+    "계약금 5% · 중도금 60%(6회) · 잔금 35% · 예비입주자 900% 추첨"
+   ],
+   "channel": "청약홈 (인터넷·모바일)",
+   "condition": "공고일(2026.12.28) 현재 경상북도 또는 대구광역시 거주 무주택세대구성원 (청약통장 불필요 · 외국인 불가)",
+   "deadline": "2027-01-04",
+   "deadlineNote": "무순위 접수 마감 (당일 17:30까지)",
+   "applyStart": "2027-01-04",
+   "announceDate": "2027-01-07",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910329&pblancNo=2026910329",
+   "linkType": "origin",
+   "sourceName": "청약홈 공고 (주택관리번호 2026910329)",
+   "listedAt": "2026-12-28",
+   "checkedAt": "2026-12-28",
+   "note": "106~110동 10개동 총 1,355세대 중 일반분양 잔여 217세대입니다. 층별 분양가는 1층 5억 6,800만 원~20층 이상 5억 9,800만 원이고, 최초 입주자모집공고(2026.11.18) 당시 1·2순위 마감된 주택형의 미계약 세대를 다시 공급합니다. 당첨자 발표는 청약홈에서 확인하고, 서류 접수·계약은 구미시 고아읍 원호리 222-4 견본주택에서 진행합니다."
+  },
+  {
+   "id": "sub-cheonggye-norway-forest-15-lotto",
+   "title": "청계 노르웨이숲 15차 무순위 (서울 중구 10세대)",
+   "provider": "황학동청계지역주택조합",
+   "category": "지원금·청약",
+   "region": "서울",
+   "regionDetail": "중구 황학동 1756번지 일원",
+   "summary": "전용 39.6950㎡ 10세대 · 7억 2,826만~7억 4,826만 원 · 2028년 7월 입주 예정",
+   "highlights": [
+    "무순위 접수 2027.1.4~1.5 09:00~17:30 · 발표 1.8 · 서류·계약 1.14~1.17",
+    "공고일(2026.12.28) 현재 전국 거주 무주택세대구성원인 성년자 · 청약통장 불필요",
+    "재당첨 제한 없음 · 전매 제한 3년(최초 당첨자발표일 2025.5.12부터) · 거주의무 없음",
+    "계약금 10% · 중도금 60%(6회) · 잔금 30% · 예비입주자 900% 추첨"
+   ],
+   "channel": "청약홈 (인터넷·모바일)",
+   "condition": "공고일(2026.12.28) 현재 전국 거주 무주택세대구성원인 성년자 (청약통장 불필요 · 외국인 불가)",
+   "deadline": "2027-01-05",
+   "deadlineNote": "무순위 접수 마감 (1.4~1.5, 당일 17:30까지)",
+   "applyStart": "2027-01-04",
+   "announceDate": "2027-01-08",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910322&pblancNo=2026910322",
+   "linkType": "origin",
+   "sourceName": "청약홈 공고 (주택관리번호 2026910322)",
+   "listedAt": "2026-12-28",
+   "checkedAt": "2026-12-28",
+   "note": "101동 4세대(707·710·803·1706호), 104동 6세대(603·607·803·1506·1701·1705호)로 모두 전용 39.6950㎡입니다. 서울 중구는 투기과열지구지만 이 주택은 2025.10.15 이전에 입주자모집승인을 신청해 비규제지역 기준으로 공급하고, 전매제한만 투기과열지구 기준(최초 당첨자발표일부터 3년)을 적용합니다. 견본주택은 성동구 왕십리로 88(성수동1가) 노벨빌딩 1층입니다."
+  },
+  {
+   "id": "exp-reviewnote-majangdong-kim-guwol",
+   "title": "[인천 남동] 마장동김씨 인천구월점",
+   "provider": "리뷰노트",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "남동구",
+   "summary": "마장동모듬(소) + 된장찌개·새우계란찜·오징어젓갈볶음밥·한우 무절임 육회 등 10만 원 상당",
+   "highlights": [
+    "모집 10명 · 신청 15명 (1.5:1)",
+    "블로그 후기 · 방문형",
+    "신청 2027.01.07까지 · 인천 남동구"
+   ],
+   "channel": "블로그·방문형",
+   "condition": "리뷰노트 로그인 후 신청 · 블로그 후기 · 방문형",
+   "deadline": "2027-01-07",
+   "competition": {
+    "capacity": 10,
+    "applicants": 15
+   },
+   "url": "https://www.reviewnote.co.kr/campaigns/1622392",
+   "linkType": "origin",
+   "sourceName": "리뷰노트 캠페인",
+   "listedAt": "2026-12-28",
+   "checkedAt": "2026-12-28",
+   "image": "https://firebasestorage.googleapis.com/v0/b/reviewnote-e92d9.appspot.com/o/campaigns%2F0f2606b2-9049-412b-995e-d9864da70622?alt=media",
+   "imageCredit": "리뷰노트"
+  },
+  {
+   "id": "exp-dinnerqueen-deokeunjip-rls",
+   "title": "[인천 서해][릴스] 더큰집 4차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "서해구 원창동 381-54",
+   "summary": "3만 원 체험권 (순대국 필수 주문 · 추가금액 본인 부담 · 2인 기준 1팀)",
+   "highlights": [
+    "릴스 모집 1명 · 신청 1명 (1:1)",
+    "인스타그램 릴스 30~50초 · 나레이션 또는 자막 필수",
+    "매일 17:00~20:30 · 연중무휴 · 예약 필수(2~3일 전)",
+    "신청 12.28~2027.01.03 · 발표 1.4 · 후기 1.5~1.19"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "추가금액 본인 부담 · 2인 기준 1팀 · 순대국 필수 주문 · 예약 필수",
+   "deadline": "2027-01-03",
+   "applyStart": "2026-12-28",
+   "announceDate": "2027-01-04",
+   "competition": {
+    "capacity": 1,
+    "applicants": 1
+   },
+   "url": "https://dinnerqueen.net/taste/1719428",
+   "linkType": "origin",
+   "alsoSee": [
+    {
+     "name": "클립 회차",
+     "url": "https://dinnerqueen.net/taste/1719427"
+    },
+    {
+     "name": "블로그 회차",
+     "url": "https://dinnerqueen.net/taste/1719432"
+    }
+   ],
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-28",
+   "checkedAt": "2026-12-28",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능 · 방문 2~3일 전 예약 문의 필수"
+  },
+  {
+   "id": "exp-dinnerqueen-ohcrepe-rls",
+   "title": "[인천 계양][릴스] 오크레페 인천작전점 2차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "계양구 작전동 386-16",
+   "summary": "머랭 요거트 생딸기 크레페 1개 + 햄&모짜치즈 크레페 1개 + 아메리카노 2잔 체험권",
+   "highlights": [
+    "릴스 모집 3명 · 신청 2명 (0.7:1)",
+    "인스타그램 릴스 30~50초 · 나레이션 또는 자막 필수 · @oh_crepe_jakjeon 계정 태그",
+    "평일 11:00~20:00 · 연중무휴 · 예약 필수(2~3일 전)",
+    "신청 12.28~2027.01.03 · 발표 1.4 · 후기 1.5~1.19"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "추가금액 본인 부담 · 2인 기준 1팀 · 예약 필수 · 당일 체험 불가",
+   "deadline": "2027-01-03",
+   "applyStart": "2026-12-28",
+   "announceDate": "2027-01-04",
+   "competition": {
+    "capacity": 3,
+    "applicants": 2
+   },
+   "url": "https://dinnerqueen.net/taste/1719419",
+   "linkType": "origin",
+   "alsoSee": [
+    {
+     "name": "클립 회차",
+     "url": "https://dinnerqueen.net/taste/1719418"
+    },
+    {
+     "name": "블로그 회차",
+     "url": "https://dinnerqueen.net/taste/1719420"
+    }
+   ],
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-28",
+   "checkedAt": "2026-12-28",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능 · 방문 2~3일 전 예약 문의 필수"
+  },
+  {
+   "id": "exp-dinnerqueen-hanam-songdo-rls",
+   "title": "[인천 연수][릴스] 하남돼지집 인천송도센트럴파크점",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "연수구 송도 23-5",
+   "summary": "3만 원 식사권 (추가금액 본인 부담 · 2인 기준 1팀)",
+   "highlights": [
+    "릴스 모집 3명 · 신청 0명 (0:1)",
+    "인스타그램 릴스 30~50초 · 나레이션 또는 자막 필수",
+    "평일 18:00~20:00 · 주말 체험 불가 · 예약 필수(2~3일 전)",
+    "신청 12.28~2027.01.03 · 발표 1.4 · 후기 1.5~1.19"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "추가금액 본인 부담 · 2인 기준 1팀 · 평일 18:00~20:00 · 예약 필수 · 당일 체험 불가",
+   "deadline": "2027-01-03",
+   "applyStart": "2026-12-28",
+   "announceDate": "2027-01-04",
+   "competition": {
+    "capacity": 3,
+    "applicants": 0
+   },
+   "url": "https://dinnerqueen.net/taste/1719400",
+   "linkType": "origin",
+   "alsoSee": [
+    {
+     "name": "블로그 회차",
+     "url": "https://dinnerqueen.net/taste/1719401"
+    }
+   ],
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-28",
+   "checkedAt": "2026-12-28",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능 · 방문 2~3일 전 예약 문의 필수"
+  },
+  {
+   "id": "exp-dinnerqueen-unseook-rls",
+   "title": "[인천 중구][릴스] 운서옥 12차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "중구 운서동 3039-8",
+   "summary": "3만 원 체험권 (추가금액 본인 부담 · 2인 기준 1팀)",
+   "highlights": [
+    "릴스 모집 3명 · 신청 0명 (0:1)",
+    "인스타그램 릴스 30~50초 · 나레이션 또는 자막 필수",
+    "13:00~20:00 (15:00~16:00 브레이크) · 연중무휴 · 예약 필수(문자 문의)",
+    "신청 12.28~2027.01.03 · 발표 1.4 · 후기 1.5~1.19"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "추가금액 본인 부담 · 2인 기준 1팀 · 예약은 문자로 문의 · 당일 체험 불가",
+   "deadline": "2027-01-03",
+   "applyStart": "2026-12-28",
+   "announceDate": "2027-01-04",
+   "competition": {
+    "capacity": 3,
+    "applicants": 0
+   },
+   "url": "https://dinnerqueen.net/taste/1719540",
+   "linkType": "origin",
+   "alsoSee": [
+    {
+     "name": "클립 회차",
+     "url": "https://dinnerqueen.net/taste/1719539"
+    },
+    {
+     "name": "블로그 회차",
+     "url": "https://dinnerqueen.net/taste/1719541"
+    }
+   ],
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-28",
+   "checkedAt": "2026-12-28",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능 · 예약 문의는 전화 대신 문자로 · 방문 2~3일 전 예약 문의 필수"
+  },
+  {
+   "id": "exp-dinnerqueen-saengjeonpocha-bupyeong",
+   "title": "[인천 부평] 생전포차 부평구청역점 19차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "부평구 길주남로 29, 1층",
+   "summary": "매장 이용권 3만 원 (전류 1종 + 탕류 1종 + 주류 1종 필수 주문 · 초과분 본인 부담)",
+   "highlights": [
+    "블로그 모집 3명 · 신청 2명 (0.7:1)",
+    "블로그 후기 · 영상 1개·사진 15장 이상·지도 첨부·1,000자 이상",
+    "월~목 17:00~23:00 (라스트오더 23:30) · 금·토·일 체험 불가 · 예약 필수",
+    "신청 12.28~2027.01.03 · 발표 1.4 · 후기 1.5~1.19"
+   ],
+   "channel": "블로그·방문형",
+   "condition": "전류 1종 + 탕류 1종 + 주류 1종 필수 주문 · 제공 금액 초과 시 본인 부담 · 예약 필수",
+   "deadline": "2027-01-03",
+   "applyStart": "2026-12-28",
+   "announceDate": "2027-01-04",
+   "competition": {
+    "capacity": 3,
+    "applicants": 2
+   },
+   "url": "https://dinnerqueen.net/taste/1719380",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-28",
+   "checkedAt": "2026-12-28",
+   "note": "디너의여왕 로그인 후 신청 · AI(ChatGPT 등) 리뷰 금지 · 플레이스 사진 사용 불가(직접 촬영한 사진만) · 방문 2~3일 전 예약 문의 필수"
   }
  ]
 }
