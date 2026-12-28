@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "asOfDate": "2026-12-28",
- "generatedAt": "2026-12-28T07:30:00+09:00",
+ "asOfDate": "2026-12-29",
+ "generatedAt": "2026-12-29T07:35:00+09:00",
  "items": [
   {
    "id": "exp-revu-brownbear",
@@ -30,74 +30,6 @@
    "note": "레뷰 로그인 후 신청 (로그인하면 해당 공고로 이동)",
    "image": "https://files.weble.net/campaign/data/1456485/thumb200.jpg",
    "imageCredit": "레뷰"
-  },
-  {
-   "id": "kids-genie-playground",
-   "title": "[인천 검단][릴스] 지니놀이터 4차",
-   "provider": "디너의여왕",
-   "category": "아이랑 나들이",
-   "tags": [
-    "체험단"
-   ],
-   "region": "인천",
-   "regionDetail": "검단구 불로동 308 (슬라임카페·공방)",
-   "summary": "3만 원 상당 체험권 (2인 기준 1팀, 초과분 본인부담)",
-   "highlights": [
-    "릴스 모집 2명 · 신청 5명 (2.5:1) / 블로그 2명·33명 / 클립 2명·13명",
-    "인스타그램 릴스 30~50초",
-    "화~일 13:00~19:00 (월 휴무) · 2~3일 전 예약 필수",
-    "발표 12.29 · 리뷰 12.30~2027.01.13"
-   ],
-   "channel": "릴스·방문형",
-   "condition": "30~50초 릴스 · 2~3일 전 예약",
-   "deadline": "2026-12-28",
-   "applyStart": "2026-12-18",
-   "announceDate": "2026-12-29",
-   "competition": {
-    "capacity": 2,
-    "applicants": 5
-   },
-   "url": "https://dinnerqueen.net/taste/1708100",
-   "linkType": "origin",
-   "alsoSee": [
-    {
-     "name": "블로그 회차",
-     "url": "https://dinnerqueen.net/taste/1708101"
-    }
-   ],
-   "sourceName": "디너의여왕",
-   "listedAt": "2026-12-21",
-   "checkedAt": "2026-12-21",
-   "note": "경쟁률은 릴스 회차 기준 · 클립·블로그 회차도 별도 모집"
-  },
-  {
-   "id": "kids-studio-travel-photo",
-   "title": "[경기 용인] 스튜디오 여행 사진관",
-   "provider": "강남맛집",
-   "category": "아이랑 나들이",
-   "tags": [
-    "체험단"
-   ],
-   "region": "경기",
-   "regionDetail": "용인시 기흥구 동백동",
-   "summary": "스튜디오 촬영 체험권 (가족사진·프로필·증명사진 택1, 가족사진은 최대 4인)",
-   "highlights": [
-    "모집 20명 · 신청 0명 (0:1)",
-    "블로그 후기 · 화요일 휴무 · 100% 예약제",
-    "보정본 1컷 + 5×7 액자 (같은 곳 디너의여왕 회차 안내 기준)"
-   ],
-   "channel": "블로그·방문형",
-   "deadline": "2026-12-28",
-   "competition": {
-    "capacity": 20,
-    "applicants": 0
-   },
-   "url": "https://xn--939au0g4vj8sq.net/cp/?id=2394492",
-   "linkType": "origin",
-   "sourceName": "강남맛집 캠페인",
-   "listedAt": "2026-12-21",
-   "checkedAt": "2026-12-23",
-   "note": "신청은 강남맛집 로그인 후 · 제공 내역은 강남맛집 공고에 '가이드 확인'으로 표기되어 디너의여왕 회차 안내를 참고했습니다."
   },
   {
    "id": "exp-oliveyoung-roundaround",
@@ -329,32 +261,6 @@
    "checkedAt": "2026-12-23",
    "image": "https://firebasestorage.googleapis.com/v0/b/reviewnote-e92d9.appspot.com/o/campaigns%2F2141a11c-38ef-4fb6-b435-f8bf5ef73ace?alt=media",
    "imageCredit": "리뷰노트"
-  },
-  {
-   "id": "exp-reviewplace-babyfood",
-   "title": "처음요리 이유식·유아식 밀키트",
-   "provider": "리뷰플레이스",
-   "category": "체험단",
-   "region": "전국",
-   "regionDetail": "온라인 배송형",
-   "summary": "이유식·유아식 밀키트 9회분",
-   "highlights": [
-    "모집 10명 · 신청 57명 (5.7:1)",
-    "배송형 체험단"
-   ],
-   "channel": "블로그·배송형",
-   "deadline": "2026-12-28",
-   "competition": {
-    "capacity": 10,
-    "applicants": 57
-   },
-   "url": "https://www.reviewplace.co.kr/pr/?id=324443",
-   "linkType": "origin",
-   "sourceName": "리뷰플레이스 캠페인",
-   "listedAt": "2026-12-21",
-   "checkedAt": "2026-12-23",
-   "image": "https://cdn.cdnreviewplace.co.kr/data/file/product/2026/12/01/thumb-324443_0_fdf4cac6c9ab6b61_420x420.jpg",
-   "imageCredit": "리뷰플레이스"
   },
   {
    "id": "exp-whogiup-ttukbaegi",
@@ -6260,111 +6166,6 @@
    "imageCredit": "한국관광공사"
   },
   {
-   "id": "fest-4179229",
-   "title": "거제 K-푸드로드 92데이 - 삶겹로드",
-   "provider": "한국관광공사 대한민국 구석구석",
-   "category": "아이랑 나들이",
-   "region": "경남",
-   "regionDetail": "경상남도 거제시 옥포로6길 16 (옥포동)",
-   "summary": "‘2026 거제 K-푸드로드 삶겹로드’는 거제시가 거제시관광협의회, 문화체육관광부와 함께 추진하는 ‘거제 K-푸드로드 문화관광 활성화 사업’의 일환으로 개최되는 축제이다.",
-   "highlights": [
-    "기간: 2026-12-23 ~ 2026-12-28 · 15:00~20:00",
-    "장소: 옥포 삼겹살 거리",
-    "프로그램: 메인프로그램 - 대형 화로장터 퍼포먼스, 드럼통 삼겹살 한쌈 체험, 삼겹살 야장, 거리조명 및 대형 트리",
-    "요금: 무료"
-   ],
-   "channel": "축제·행사",
-   "condition": "무료",
-   "deadline": "2026-12-28",
-   "deadlineNote": "축제 종료일",
-   "url": "https://litt.ly/salmgyeoproad",
-   "linkType": "official",
-   "sourceName": "한국관광공사 대한민국 구석구석 (KorService2)",
-   "listedAt": "2026-12-23",
-   "checkedAt": "2026-12-23",
-   "note": "문의 0507-1312-9577 · 행사 일정·프로그램은 날씨와 현장 상황에 따라 변경될 수 있습니다",
-   "image": "https://tong.visitkorea.or.kr/cms/resource/75/4288675_image2_1.jpg",
-   "imageCredit": "한국관광공사"
-  },
-  {
-   "id": "sub-armusee-jai-lotto",
-   "title": "아르뮤제자이 무순위 (안산 성포동 156세대)",
-   "provider": "우리자산신탁 · 지에스건설",
-   "category": "지원금·청약",
-   "region": "경기",
-   "regionDetail": "안산시 상록구 성포동 586번지 일원",
-   "summary": "전용 84㎡A 156세대 · 10억 3,400만~11억 500만 원 · 2031년 3월 입주 예정",
-   "highlights": [
-    "무순위 접수 12.28 09:00~17:30 · 발표 2027.1.4 · 서류·계약 1.5",
-    "전국 무주택세대구성원 · 청약통장 불필요 · 1인 1건 · 외국인 불가",
-    "재당첨 제한 없음 · 전매 6개월 · 거주의무 없음",
-    "계약금 5% · 중도금 60%(6회) · 잔금 35% · 발코니 확장 무상"
-   ],
-   "channel": "청약홈 (인터넷·모바일)",
-   "condition": "공고일(2026.12.21) 현재 전국 거주 무주택세대구성원 (청약통장 불필요)",
-   "deadline": "2026-12-28",
-   "deadlineNote": "무순위 접수 마감 (당일 17:30까지)",
-   "announceDate": "2027-01-04",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910326&pblancNo=2026910326",
-   "linkType": "origin",
-   "sourceName": "청약홈 공고 (주택관리번호 2026910326)",
-   "listedAt": "2026-12-24",
-   "checkedAt": "2026-12-24",
-   "note": "분양가는 층별 차등(3층 10억 3,400만~40~49층 11억 500만 원). 당첨자는 한국부동산원 무작위 추첨으로 정하며 예비입주자는 따로 선정하지 않습니다. 현장 접수는 없습니다."
-  },
-  {
-   "id": "sub-harrington-mullae-lotto",
-   "title": "해링턴 플레이스 문래 무순위 (영등포 128세대)",
-   "provider": "우리자산신탁 · 효성중공업",
-   "category": "지원금·청약",
-   "region": "서울",
-   "regionDetail": "영등포구 문래동3가 27-1번지 일원",
-   "summary": "전용 84㎡ A·B·C 128세대(84A 56·84B 33·84C 39) · 16억 5,100만~18억 2,700만 원 · 2030년 3월 입주 예정",
-   "highlights": [
-    "무순위 접수 12.28 09:00~17:30 · 발표 2027.1.4 · 서류·계약 1.9",
-    "수도권 거주 무주택세대구성원 · 청약통장 불필요 · 무작위 추첨 100%",
-    "재당첨 10년 · 전매 3년(최초 당첨자발표일 2026.12.2부터) · 거주의무 없음",
-    "계약금 10% · 중도금 60%(6회) · 잔금 30% · 발코니 확장 2,500만 원 별도"
-   ],
-   "channel": "청약홈 (인터넷·모바일)",
-   "condition": "공고일(2026.12.23) 현재 수도권 거주 무주택세대구성원 (청약통장 불필요)",
-   "deadline": "2026-12-28",
-   "deadlineNote": "무순위 접수 마감 (당일 17:30까지)",
-   "announceDate": "2027-01-04",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910327&pblancNo=2026910327",
-   "linkType": "origin",
-   "sourceName": "청약홈 공고 (주택관리번호 2026910327)",
-   "listedAt": "2026-12-24",
-   "checkedAt": "2026-12-24",
-   "note": "투기과열지구 민간택지 공고로 당첨자와 세대원은 5년간 이 지역 1순위 청약이 제한됩니다. 예비입주자는 공급세대수의 900%까지 추첨합니다."
-  },
-  {
-   "id": "sub-pyeongtaek-jijae-supply",
-   "title": "평택지제역자이 재공급 (다자녀 1세대)",
-   "provider": "교보자산신탁 · 지에스건설",
-   "category": "지원금·청약",
-   "region": "경기",
-   "regionDetail": "평택시 지제동삭3로 11 (영신지구 A3BL)",
-   "summary": "전용 84㎡B 1세대(다자녀 특별공급) · 4억 8,680만 원 · 2027년 3월 입주 예정",
-   "highlights": [
-    "재공급 접수 12.28 09:00~17:30 · 발표 2027.1.4 · 서류 1.7 · 계약 1.12",
-    "평택시 거주 무주택세대구성원 중 만 19세 미만 자녀 2명 이상 다자녀가구",
-    "청약통장 불필요 · 재당첨 제한 없음 · 전매 제한 없음",
-    "부정청약 등으로 계약이 취소된 1세대를 다시 공급"
-   ],
-   "channel": "청약홈 (인터넷·모바일)",
-   "condition": "공고일 현재 평택시 거주 무주택세대구성원 가운데 다자녀가구(만 19세 미만 자녀 2명 이상)",
-   "deadline": "2026-12-28",
-   "deadlineNote": "재공급 접수 마감 (당일 17:30까지)",
-   "announceDate": "2027-01-04",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026930052&pblancNo=2026930052",
-   "linkType": "origin",
-   "sourceName": "청약홈 공고 (주택관리번호 2026930052)",
-   "listedAt": "2026-12-24",
-   "checkedAt": "2026-12-24",
-   "note": "재공급은 부정한 방법으로 당첨·계약된 집을 다시 공급하는 공고로, 무순위와 같이 청약통장과 가점 없이 추첨으로 뽑습니다."
-  },
-  {
    "id": "sub-jwell-ellum-yangju-2",
    "title": "지웰 엘리움 양주 덕계역(2회차) (전용 49㎡ 240세대)",
    "provider": "신영피에프브이제3호 · 대방산업개발",
@@ -6495,35 +6296,6 @@
    "checkedAt": "2026-12-24",
    "image": "https://firebasestorage.googleapis.com/v0/b/reviewnote-e92d9.appspot.com/o/campaigns%2Fe018c280-a126-46c6-88ec-35a5ee05ce79?alt=media",
    "imageCredit": "리뷰노트"
-  },
-  {
-   "id": "exp-dinnerqueen-jinny",
-   "title": "[인천 검단] 지니놀이터 (릴스 체험단)",
-   "provider": "디너의여왕",
-   "category": "체험단",
-   "region": "인천",
-   "regionDetail": "검단구 불로동 308 (슬라임카페)",
-   "summary": "3만 원 상당 체험권 (2인 기준 1팀)",
-   "highlights": [
-    "모집 2명 · 신청 10명 (5:1)",
-    "인스타그램 릴스 30~50초 · 자막 또는 나레이션 필수",
-    "신청 12.18~12.28 · 발표 12.29 · 후기 12.30~2027.01.13",
-    "월요일 휴무 · 2~3일 전 예약 필수"
-   ],
-   "channel": "릴스·방문형",
-   "condition": "추가금액 본인 부담 · 2인 기준 1팀 · 리뷰노트 아님(디너의여왕 신청)",
-   "deadline": "2026-12-28",
-   "applyStart": "2026-12-18",
-   "announceDate": "2026-12-29",
-   "competition": {
-    "capacity": 2,
-    "applicants": 10
-   },
-   "url": "https://dinnerqueen.net/taste/1708100",
-   "linkType": "origin",
-   "sourceName": "디너의여왕 캠페인",
-   "listedAt": "2026-12-24",
-   "checkedAt": "2026-12-24"
   },
   {
    "id": "exp-reviewnote-deywells",
@@ -6946,37 +6718,6 @@
    "note": "2026.11.10. 인천시 발표 기준입니다. 세부 지원기준과 신청 절차는 정부 사업지침과 재원분담 구조를 반영해 확정될 예정이니, 시행 공고가 나오면 신청 방법을 다시 확인하세요."
   },
   {
-   "id": "exp-dinnerqueen-wolmidang",
-   "title": "[인천 검단][클립] 월미당 검단신도시점 7차",
-   "provider": "디너의여왕",
-   "category": "체험단",
-   "region": "인천",
-   "regionDetail": "검단구 원당동 1035-4",
-   "summary": "3만 원 식사권 (세트메뉴 제외 · 추가금액 본인 부담 · 2인 기준 1팀)",
-   "highlights": [
-    "모집 2명 · 신청 33명 (16.5:1)",
-    "네이버 클립 20초 이상 · 장소(플레이스) 버튼 필수",
-    "KT하이오더(테이블오더) 사진 + #KT하이오더 해시태그 필수",
-    "신청 12.22~12.28 · 발표 12.29 · 후기 12.30~2027.01.13",
-    "평일 11:00~20:30 · 토 11:00~15:00 · 일요일 휴무 · 2~3일 전 예약 필수"
-   ],
-   "channel": "클립·방문형",
-   "condition": "추가금액 본인 부담 · 2인 기준 1팀 · 1인 체험 불가 · 세트메뉴 제외",
-   "deadline": "2026-12-28",
-   "applyStart": "2026-12-22",
-   "announceDate": "2026-12-29",
-   "competition": {
-    "capacity": 2,
-    "applicants": 33
-   },
-   "url": "https://dinnerqueen.net/taste/1710689",
-   "linkType": "origin",
-   "sourceName": "디너의여왕 캠페인",
-   "listedAt": "2026-12-27",
-   "checkedAt": "2026-12-27",
-   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능"
-  },
-  {
    "id": "exp-dinnerqueen-findpeter-rls",
    "title": "[인천 서구][릴스] 투파인드피터 검단신도시점 14차",
    "provider": "디너의여왕",
@@ -7391,6 +7132,228 @@
    "listedAt": "2026-12-28",
    "checkedAt": "2026-12-28",
    "note": "디너의여왕 로그인 후 신청 · AI(ChatGPT 등) 리뷰 금지 · 플레이스 사진 사용 불가(직접 촬영한 사진만) · 방문 2~3일 전 예약 문의 필수"
+  },
+  {
+   "id": "sub-jinwi-seohui-parkview-cancel",
+   "title": "진위역 서희스타힐스 더 파크뷰 조합원 취소분 (경기 평택 52세대)",
+   "provider": "엘지로 지역주택조합 · (주)서희건설",
+   "category": "지원금·청약",
+   "region": "경기",
+   "regionDetail": "평택시 진위면 갈곶리 239-60번지 일원",
+   "summary": "전용 59~84㎡ 52세대(특별 25·일반 27) · 4억 3,300만~6억 6,000만 원 · 2027년 2월 입주 예정",
+   "highlights": [
+    "특별공급 1.7 · 1순위 1.8 · 2순위 1.11 (청약홈 09:00~17:30) · 당첨 발표 1.18",
+    "서류접수 1.29~31 · 계약 2.4~6 · 입주 2027년 2월 예정",
+    "평택시 6개월 이상 거주자 우선 · 경기도·전국 거주 만 19세 이상 신청 가능",
+    "비규제지역 · 재당첨 제한 없음 · 전매제한 6개월 · 거주의무 없음",
+    "발코니 확장 필수 계약(1,320만~1,900만 원 별도) · 계약금 10%·중도금 60%·잔금 30%"
+   ],
+   "channel": "청약홈 (인터넷·현장)",
+   "condition": "공고일(2026.12.28) 현재 평택시 6개월 이상 계속 거주자(2026.6.28. 이전부터) 우선, 평택시 6개월 미만·경기도·전국 거주 만 19세 이상 신청 가능 (1순위는 청약통장 가입 12개월 이상·예치금 충족)",
+   "deadline": "2027-01-11",
+   "deadlineNote": "일반공급 2순위 접수 마감 (특별공급 1.7 · 1순위 1.8)",
+   "applyStart": "2027-01-07",
+   "announceDate": "2027-01-18",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000636&pblancNo=2026000636",
+   "linkType": "origin",
+   "sourceName": "청약홈 공고 (주택관리번호 2026000636)",
+   "listedAt": "2026-12-29",
+   "checkedAt": "2026-12-29",
+   "note": "최초 입주자모집공고(2023.8.4. 638세대) 이후 2회차(2024.7.19. 82세대), 3회차(2025.6.5. 53세대)까지 공급을 마치고 조합원 취소분 52세대를 추가로 공급합니다. 지하 2층·지상 29층 17개동 총 1,659세대 가운데 52세대로, 59A 9세대·59B 10세대·71A 1세대·71B 14세대·71C 2세대·71D 3세대·84A 4세대·84B 8세대·84C 1세대입니다. 기존 조합원이 발코니 확장을 선택해 계약한 세대라 발코니 확장(59B 1,320만 원~84A·84B 1,900만 원)을 함께 계약해야 합니다. 분양가상한제 미적용·비규제지역이고, 분양문의는 1800-6366입니다."
+  },
+  {
+   "id": "exp-dinnerqueen-wolmidang-8",
+   "title": "[인천 검단][클립] 월미당 검단신도시점 8차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "검단구 원당동 1035-4",
+   "summary": "3만 원 식사권 (세트메뉴 제외 · 추가금액 본인 부담 · 2인 기준 1팀)",
+   "highlights": [
+    "클립 모집 2명 · 신청 2명 (1:1)",
+    "네이버 클립 20초 이상 · 장소(플레이스) 버튼 필수 · 나레이션 또는 자막 필수",
+    "KT하이오더(테이블오더) 사진 + #KT하이오더 해시태그 필수",
+    "평일 11:00~20:30 · 토 11:00~15:00 · 일요일 불가 · 예약 필수",
+    "신청 12.29~2027.01.04 · 발표 1.5 · 후기 1.6~1.20"
+   ],
+   "channel": "클립·방문형",
+   "condition": "추가금액 본인 부담 · 2인 기준 1팀 · 1인 체험 불가 · 세트메뉴 제외 · 예약 필수(2~3일 전)",
+   "deadline": "2027-01-04",
+   "applyStart": "2026-12-29",
+   "announceDate": "2027-01-05",
+   "competition": {
+    "capacity": 2,
+    "applicants": 2
+   },
+   "url": "https://dinnerqueen.net/taste/1722026",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-29",
+   "checkedAt": "2026-12-29",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능 · 방문 2~3일 전 예약 문의 필수 · 네이버 블로그 모바일 앱에서만 클립 등록 가능(PC·클립 에디터 불가)"
+  },
+  {
+   "id": "exp-dinnerqueen-myeongtae-cheongna-rls",
+   "title": "[인천 서해][릴스] 명태인생 청라점 4차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "서해구 청라동 157-1",
+   "summary": "명태조림 + 샐러드바 무한리필 제공권 (2인 32,000원 상당 · 2인 기준 1팀)",
+   "highlights": [
+    "릴스 모집 3명 · 신청 1명 (0.3:1)",
+    "인스타그램 릴스 30~50초 · 나레이션 또는 자막 필수 · #인천청라맛집 #청라명태조림 #청라가족모임",
+    "매일 11:00~13:00 또는 17:00~19:00 · 연중무휴 · 예약 필수",
+    "신청 12.29~2027.01.04 · 발표 1.5 · 후기 1.6~1.20"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "2인 기준 1팀 · 남는 음식 포장 불가 · 예약 필수(2~3일 전)",
+   "deadline": "2027-01-04",
+   "applyStart": "2026-12-29",
+   "announceDate": "2027-01-05",
+   "competition": {
+    "capacity": 3,
+    "applicants": 1
+   },
+   "url": "https://dinnerqueen.net/taste/1722898",
+   "linkType": "origin",
+   "alsoSee": [
+    {
+     "name": "블로그 회차",
+     "url": "https://dinnerqueen.net/taste/1722899"
+    }
+   ],
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-29",
+   "checkedAt": "2026-12-29",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능 · 방문 2~3일 전 예약 문의 필수"
+  },
+  {
+   "id": "exp-dinnerqueen-jeongseojin-jjamppong-rls",
+   "title": "[인천 서해][릴스] 정서진짬뽕 19차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "서해구 경서동 374-3",
+   "summary": "3만 원 식사권 (추가금액 본인 부담 · 2인 기준 1팀)",
+   "highlights": [
+    "릴스 모집 2명 · 신청 0명 (0:1)",
+    "인스타그램 릴스 30~50초 · 나레이션 또는 자막 필수 · #청라맛집 #인천맛집 #인천짬뽕",
+    "14:00~20:00 · 연중무휴 · 예약 필수 · 당일 예약 불가",
+    "신청 12.29~2027.01.04 · 발표 1.5 · 후기 1.6~1.20"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "추가금액 본인 부담 · 2인 기준 1팀 · 예약 필수(2~3일 전) · 대리·포장 체험 불가 · 영수증(방문자리뷰) 필수",
+   "deadline": "2027-01-04",
+   "applyStart": "2026-12-29",
+   "announceDate": "2027-01-05",
+   "competition": {
+    "capacity": 2,
+    "applicants": 0
+   },
+   "url": "https://dinnerqueen.net/taste/1720334",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-29",
+   "checkedAt": "2026-12-29",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능 · 방문 2~3일 전 예약 문의 필수 · 당일 예약 불가, 예약 후 노쇼 시 상품 비용 청구"
+  },
+  {
+   "id": "exp-dinnerqueen-brohome-curtain-rls",
+   "title": "[인천 연수][릴스] 브로앤홈커튼 7차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "연수구 동춘동 961",
+   "summary": "암막커튼(방한) 36평 거실 기준 40만 원 상당 · 실측 맞춤 상담부터 시공까지",
+   "highlights": [
+    "릴스 모집 3명 · 신청 1명 (0.3:1)",
+    "인테리어가 정돈된 주거 환경만 신청 · 1인 기준 1팀",
+    "인스타그램 릴스 30~50초 · 나레이션 또는 자막 필수 · #인천커튼 #출장형커튼 #송도커튼",
+    "매일 00:00~24:00 · 연중무휴 · 예약 필수(2~3일 전)",
+    "신청 12.29~2027.01.04 · 발표 1.5 · 후기 1.6~1.20"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "추가금액 본인 부담 · 1인 기준 1팀 · 인테리어가 정돈된 집만 신청 가능 · 예약 필수",
+   "deadline": "2027-01-04",
+   "applyStart": "2026-12-29",
+   "announceDate": "2027-01-05",
+   "competition": {
+    "capacity": 3,
+    "applicants": 1
+   },
+   "url": "https://dinnerqueen.net/taste/1721964",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-29",
+   "checkedAt": "2026-12-29",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능 · 방문 2~3일 전 예약 문의 필수"
+  },
+  {
+   "id": "exp-dinnerqueen-sherlock-bupyeong-rls",
+   "title": "[인천 부평][릴스] 셜록홈즈 부평2호점 6차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "부평구 부평동 193-18",
+   "summary": "방탈출카페 공포테마 1회 체험권 (5만 원 상당 · 2인 기준)",
+   "highlights": [
+    "릴스 모집 2명 · 신청 0명 (0:1)",
+    "인스타그램 릴스 30~50초 · 나레이션 또는 자막 필수 · #부평공포방탈출 #부평실내놀거리 #부평실내데이트",
+    "월~목 12:00~21:00 · 금요일·주말·공휴일 불가 · 예약 필수",
+    "신청 12.29~2027.01.04 · 발표 1.5 · 후기 1.6~1.20"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "추가비용 본인 부담 · 2인 기준 1팀 · 월~목만 체험 가능 · 예약 필수(2~3일 전)",
+   "deadline": "2027-01-04",
+   "applyStart": "2026-12-29",
+   "announceDate": "2027-01-05",
+   "competition": {
+    "capacity": 2,
+    "applicants": 0
+   },
+   "url": "https://dinnerqueen.net/taste/1721669",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-29",
+   "checkedAt": "2026-12-29",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능 · 방문 2~3일 전 예약 문의 필수"
+  },
+  {
+   "id": "exp-dinnerqueen-sushi-ian-rls",
+   "title": "[인천 미추홀][릴스] 스시이안앤 인하대역점 4차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "미추홀구 용현동 665-15",
+   "summary": "2인 방문 시 20접시 체험권 (1인 방문 시 10접시) · 2인 기준 추가금 본인 부담",
+   "highlights": [
+    "릴스 모집 3명 · 신청 1명 (0.3:1)",
+    "인스타그램 릴스 30~50초 · 나레이션 또는 자막 필수 · #인하대역맛집 #용현대초밥 #인하대초밥",
+    "매일 14:00~16:00 · 연중무휴 · 예약 필수(2~3일 전)",
+    "신청 12.29~2027.01.04 · 발표 1.5 · 후기 1.6~1.20"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "2인 기준 1팀 · 1인 방문 시 제공 내역 변경 · 2인 기준 추가금 본인 부담 · 예약 필수 · 웨이팅 시 순서대로 입장",
+   "deadline": "2027-01-04",
+   "applyStart": "2026-12-29",
+   "announceDate": "2027-01-05",
+   "competition": {
+    "capacity": 3,
+    "applicants": 1
+   },
+   "url": "https://dinnerqueen.net/taste/1722848",
+   "linkType": "origin",
+   "alsoSee": [
+    {
+     "name": "블로그 회차",
+     "url": "https://dinnerqueen.net/taste/1722849"
+    }
+   ],
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-29",
+   "checkedAt": "2026-12-29",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능 · 방문 2~3일 전 예약 문의 필수"
   }
  ]
 }
