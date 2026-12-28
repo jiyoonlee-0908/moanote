@@ -10,7 +10,7 @@
 - 언어: 한국어 (ko-KR)
 - 홈: https://moanote.site/
 - 가이드: https://moanote.site/guide/ — 공식 자료에서 확인한 내용만으로 정리한 오리지널 안내 글 8편
-- 소개: https://moanote.site/about.html · 이용약관: https://moanote.site/terms.html · 개인정보처리방침: https://moanote.site/privacy.html · 체험단 사칭 피싱 주의: https://moanote.site/safety.html · 사이트맵: https://moanote.site/sitemap.xml
+- 소개: https://moanote.site/about · 이용약관: https://moanote.site/terms · 개인정보처리방침: https://moanote.site/privacy · 체험단 사칭 피싱 주의: https://moanote.site/safety · 사이트맵: https://moanote.site/sitemap.xml
 - 기계 판독용 데이터: https://moanote.site/data/items.json (전체 항목 JSON)
 - 문의·제보: 2gyooon@gmail.com
 - 정렬: 마감임박순(deadline) / 최신순(listedAt) · 지역 필터: 전국 + 17개 시·도
@@ -35,14 +35,14 @@
 
 ## 모아노트 가이드 (오리지널 안내 글 · 총 8편)
 - 가이드 목록: https://moanote.site/guide/ — 예약 오픈 시간 비교, 가족 지원금 체크리스트, 체험단 사칭 피싱 구별법 등 공식 누리집·공고에서 확인한 내용만 정리한 안내 글 모음 (CollectionPage + ItemList JSON-LD)
-- 국립 어린이박물관·과학관 5곳 예약 오픈 시간 한눈 비교 & 실패 없는 팁: https://moanote.site/guide/museum-booking-tips.html — 국립중앙박물관 어린이박물관, 국립어린이과학관, 국립과천과학관 유아체험관, 인천어린이과학관, 국립광주과학관 어린이과학관 5곳의 예약 오픈 시간·운영 회차·대상 연령·요금을 2026-12-23 기준 공식 누리집에서 확인해 한 표로 비교하고, 예약에 실패하지 않는 준비 순서와 자주 놓치는 조건을 정리했습니다. (확인일 2026-12-23 · Article + FAQPage JSON-LD)
-- 2026~2027 아이 키우는 집 꼭 챙겨야 할 지원금·바우처 체크리스트: https://moanote.site/guide/2027-family-benefits.html — 2027년 새로 생기거나 바뀌는 아이맞이지원금·아동기본수당, 다자녀 자동차 취득세·고속도로 통행료 감면, 버팀목 전세대출·전세임대·주거급여, 그리고 영유아·초등·다자녀·주거 상황별 지자체 지원금을 2026-12-23 기준 공식 공고로 확인해 체크리스트로 묶었습니다. (확인일 2026-12-23 · Article + FAQPage JSON-LD)
-- 무료 체험단 안전하게 고르는 법 & 사칭 피싱 구별 체크리스트: https://moanote.site/guide/experience-scam-check.html — 무료 체험단의 정상적인 진행 구조와 사칭 피싱의 전형적인 수법(선입금 요구, 외부 메신저 유도, 개인정보 과다 요구 등)을 비교하고, 응모 전 10초 체크리스트와 피해 신고 방법(112·182·118·1332), 모아노트에 공고가 올라오는 공식 플랫폼을 정리했습니다. (확인일 2026-12-23 · Article + FAQPage JSON-LD)
-- 12월 말 청약통장 없이 넣는 무순위·재공급·민영 청약 7곳 비교 (12/28~1/6 접수): https://moanote.site/guide/end-of-year-lotto-housing.html — 12월 28일부터 2027년 1월 6일까지 접수하는 수도권 청약 7곳(아르뮤제자이, 해링턴 플레이스 문래, 평택지제역자이, 지웰 엘리움 양주 덕계역 2회차, 영종에테르자이르네, 장안 솔렌시아, 영등포자이 디그니티 조합원 취소분)의 접수 일정·분양가·신청 자격·재당첨·전매 조건을 청약홈 공고 기준으로 비교했습니다. (확인일 2026-12-29 · Article + FAQPage JSON-LD)
-- 겨울방학 아이랑 나들이 — 무료 빛축제 8곳·1월 얼음축제 6곳 비교 (12/25 기준): https://moanote.site/guide/winter-break-kids-festivals.html — 2026년 12월 25일 기준으로 확인한 겨울방학 나들이 — 서울라이트 DDP 겨울·서울빛초롱축제·서울라이트 광화문 등 무료 빛축제 8곳, 화천 산천어축제·평창 송어축제·포천 동장군축제 같은 1월 얼음·송어 축제 6곳, 공주 군밤축제·제천 빨간오뎅축제 같은 무료 겨울 먹거리 축제 5곳의 기간·시간·장소·요금을 한국관광공사 대한민국 구석구석 기준으로 비교했습니다. (확인일 2026-12-25 · Article + FAQPage JSON-LD)
-- 2027년 1월 달라지는 월급·연금·세금 — 최저임금 10,700원·국민연금 10%·연말정산 1월 15일 한눈 정리 (12/27 기준): https://moanote.site/guide/january-2027-pay-pension-tax.html — 2027년 1월 1일부터 바뀌는 최저임금(시간급 10,700원·월 2,236,300원), 국민연금 보험료율(10%), 건강보험료율(7.19% 동결), 장기요양보험료율(건강보험료 대비 13.90%), 2027년 기준 중위소득(4인 가구 6,929,885원), 그리고 2026년 귀속 연말정산 간소화 서비스 개통(2027년 1월 15일)과 일괄제공 일정, 2027년 소득·월세부터 적용되는 세제 개편(월세 세액공제 1,400만 원 등)을 고용노동부·보건복지부·국세청 공식 자료로 확인해 정리했습니다. (확인일 2026-12-27 · Article + FAQPage JSON-LD)
-- 2027년 공휴일·대체공휴일 달력 — 설 연휴 나흘·3일 이상 연휴 10번 한눈 정리 (12/28 기준): https://moanote.site/guide/2027-holidays-calendar.html — 우주항공청 「2027년 월력요항」 공고(2026년 6월 29일)와 보도자료로 확인한 2027년 공휴일·대체공휴일 달력입니다. 2027년에는 노동절·제헌절이 공휴일로 새로 들어와 설 연휴가 2월 6~9일 나흘이고, 3일 이상 연휴가 모두 10번, 대체공휴일이 7일(2월 9일·5월 3일·7월 19일·8월 16일·10월 4일·10월 11일·12월 27일) 생깁니다. 월별 공휴일 표, 연차를 붙이면 좋은 기간, 지방공휴일 3곳을 정리했습니다. (확인일 2026-12-28 · Article + FAQPage JSON-LD)
-- 2027학년도 초등학교 입학 준비 — 취학통지서·예비소집·입학연기 12월 31일까지 한눈 정리 (12/29 기준): https://moanote.site/guide/2027-elementary-school-entry.html — 2020년 1월 1일~12월 31일 출생 아동이 2027년 3월 1일 초등학교에 입학합니다. 교육부 보도자료(2026년 11월 24일)와 「2027학년도 초등학교 취학통지서 안내」(2026년 12월 3일)를 기준으로 취학통지서 발급 기간과 올해 달라진 부모 온라인 발급, 학교별 예비소집 일정, 입학연기·조기입학 신청(12월 31일 마감), 취학의무 유예·면제, 예비소집 불참 시 소재 확인 절차를 2026년 12월 29일 기준으로 정리했습니다. (확인일 2026-12-29 · Article + FAQPage JSON-LD)
+- 국립 어린이박물관·과학관 5곳 예약 오픈 시간 한눈 비교 & 실패 없는 팁: https://moanote.site/guide/museum-booking-tips — 국립중앙박물관 어린이박물관, 국립어린이과학관, 국립과천과학관 유아체험관, 인천어린이과학관, 국립광주과학관 어린이과학관 5곳의 예약 오픈 시간·운영 회차·대상 연령·요금을 2026-12-23 기준 공식 누리집에서 확인해 한 표로 비교하고, 예약에 실패하지 않는 준비 순서와 자주 놓치는 조건을 정리했습니다. (확인일 2026-12-23 · Article + FAQPage JSON-LD)
+- 2026~2027 아이 키우는 집 꼭 챙겨야 할 지원금·바우처 체크리스트: https://moanote.site/guide/2027-family-benefits — 2027년 새로 생기거나 바뀌는 아이맞이지원금·아동기본수당, 다자녀 자동차 취득세·고속도로 통행료 감면, 버팀목 전세대출·전세임대·주거급여, 그리고 영유아·초등·다자녀·주거 상황별 지자체 지원금을 2026-12-23 기준 공식 공고로 확인해 체크리스트로 묶었습니다. (확인일 2026-12-23 · Article + FAQPage JSON-LD)
+- 무료 체험단 안전하게 고르는 법 & 사칭 피싱 구별 체크리스트: https://moanote.site/guide/experience-scam-check — 무료 체험단의 정상적인 진행 구조와 사칭 피싱의 전형적인 수법(선입금 요구, 외부 메신저 유도, 개인정보 과다 요구 등)을 비교하고, 응모 전 10초 체크리스트와 피해 신고 방법(112·182·118·1332), 모아노트에 공고가 올라오는 공식 플랫폼을 정리했습니다. (확인일 2026-12-23 · Article + FAQPage JSON-LD)
+- 12월 말 청약통장 없이 넣는 무순위·재공급·민영 청약 7곳 비교 (12/28~1/6 접수): https://moanote.site/guide/end-of-year-lotto-housing — 12월 28일부터 2027년 1월 6일까지 접수하는 수도권 청약 7곳(아르뮤제자이, 해링턴 플레이스 문래, 평택지제역자이, 지웰 엘리움 양주 덕계역 2회차, 영종에테르자이르네, 장안 솔렌시아, 영등포자이 디그니티 조합원 취소분)의 접수 일정·분양가·신청 자격·재당첨·전매 조건을 청약홈 공고 기준으로 비교했습니다. (확인일 2026-12-29 · Article + FAQPage JSON-LD)
+- 겨울방학 아이랑 나들이 — 무료 빛축제 8곳·1월 얼음축제 6곳 비교 (12/25 기준): https://moanote.site/guide/winter-break-kids-festivals — 2026년 12월 25일 기준으로 확인한 겨울방학 나들이 — 서울라이트 DDP 겨울·서울빛초롱축제·서울라이트 광화문 등 무료 빛축제 8곳, 화천 산천어축제·평창 송어축제·포천 동장군축제 같은 1월 얼음·송어 축제 6곳, 공주 군밤축제·제천 빨간오뎅축제 같은 무료 겨울 먹거리 축제 5곳의 기간·시간·장소·요금을 한국관광공사 대한민국 구석구석 기준으로 비교했습니다. (확인일 2026-12-25 · Article + FAQPage JSON-LD)
+- 2027년 1월 달라지는 월급·연금·세금 — 최저임금 10,700원·국민연금 10%·연말정산 1월 15일 한눈 정리 (12/27 기준): https://moanote.site/guide/january-2027-pay-pension-tax — 2027년 1월 1일부터 바뀌는 최저임금(시간급 10,700원·월 2,236,300원), 국민연금 보험료율(10%), 건강보험료율(7.19% 동결), 장기요양보험료율(건강보험료 대비 13.90%), 2027년 기준 중위소득(4인 가구 6,929,885원), 그리고 2026년 귀속 연말정산 간소화 서비스 개통(2027년 1월 15일)과 일괄제공 일정, 2027년 소득·월세부터 적용되는 세제 개편(월세 세액공제 1,400만 원 등)을 고용노동부·보건복지부·국세청 공식 자료로 확인해 정리했습니다. (확인일 2026-12-27 · Article + FAQPage JSON-LD)
+- 2027년 공휴일·대체공휴일 달력 — 설 연휴 나흘·3일 이상 연휴 10번 한눈 정리 (12/28 기준): https://moanote.site/guide/2027-holidays-calendar — 우주항공청 「2027년 월력요항」 공고(2026년 6월 29일)와 보도자료로 확인한 2027년 공휴일·대체공휴일 달력입니다. 2027년에는 노동절·제헌절이 공휴일로 새로 들어와 설 연휴가 2월 6~9일 나흘이고, 3일 이상 연휴가 모두 10번, 대체공휴일이 7일(2월 9일·5월 3일·7월 19일·8월 16일·10월 4일·10월 11일·12월 27일) 생깁니다. 월별 공휴일 표, 연차를 붙이면 좋은 기간, 지방공휴일 3곳을 정리했습니다. (확인일 2026-12-28 · Article + FAQPage JSON-LD)
+- 2027학년도 초등학교 입학 준비 — 취학통지서·예비소집·입학연기 12월 31일까지 한눈 정리 (12/29 기준): https://moanote.site/guide/2027-elementary-school-entry — 2020년 1월 1일~12월 31일 출생 아동이 2027년 3월 1일 초등학교에 입학합니다. 교육부 보도자료(2026년 11월 24일)와 「2027학년도 초등학교 취학통지서 안내」(2026년 12월 3일)를 기준으로 취학통지서 발급 기간과 올해 달라진 부모 온라인 발급, 학교별 예비소집 일정, 입학연기·조기입학 신청(12월 31일 마감), 취학의무 유예·면제, 예비소집 불참 시 소재 확인 절차를 2026년 12월 29일 기준으로 정리했습니다. (확인일 2026-12-29 · Article + FAQPage JSON-LD)
 
 ## 데이터 포맷 (data/items.json)
 최상위 객체는 `schemaVersion`, `asOfDate`, `generatedAt`, `items[]` 입니다. `items[]` 각 항목의 필드는 아래와 같습니다.
@@ -425,24 +425,24 @@
 
 ## 사이트 구조
 - 홈(필터·검색·카드/표 보기): https://moanote.site/ — 쿼리 예: https://moanote.site/?region=인천&cat=예약 오픈 (URL 인코딩 필요)
-- 소개·운영 원칙(수집 원칙·출처 공개): https://moanote.site/about.html
-- 이용약관(서비스 범위·금지 행위·광고·제휴 표시 원칙): https://moanote.site/terms.html
-- 개인정보처리방침: https://moanote.site/privacy.html
-- 체험단 사칭 피싱 주의 안내(의심 신호·직접 확인 방법·공식 신고 번호): https://moanote.site/safety.html
+- 소개·운영 원칙(수집 원칙·출처 공개): https://moanote.site/about
+- 이용약관(서비스 범위·금지 행위·광고·제휴 표시 원칙): https://moanote.site/terms
+- 개인정보처리방침: https://moanote.site/privacy
+- 체험단 사칭 피싱 주의 안내(의심 신호·직접 확인 방법·공식 신고 번호): https://moanote.site/safety
 - 구조화 데이터: 홈페이지 <script type="application/ld+json"> 에 WebSite(search Action) + ItemList + FAQPage. 전국 허브 4종에도 각각 WebPage + BreadcrumbList + FAQPage + ItemList
 - [전국 허브] 박물관·과학관 예약 오픈 시간 총정리: https://moanote.site/museum-booking
 - [전국 허브] 전국 아이랑 가볼 만한 축제·관광지·캠핑장: https://moanote.site/kids-weekend
 - [전국 허브] 전국 17개 시·도 지원금·정책·대출: https://moanote.site/nationwide-benefits
 - [전국 허브] 전국 청약·분양 공고 모음: https://moanote.site/housing-subscriptions
 - [가이드] 모아노트 가이드 목록: https://moanote.site/guide/
-- [가이드] 국립 어린이박물관·과학관 5곳 예약 오픈 시간 한눈 비교 & 실패 없는 팁: https://moanote.site/guide/museum-booking-tips.html
-- [가이드] 2026~2027 아이 키우는 집 꼭 챙겨야 할 지원금·바우처 체크리스트: https://moanote.site/guide/2027-family-benefits.html
-- [가이드] 무료 체험단 안전하게 고르는 법 & 사칭 피싱 구별 체크리스트: https://moanote.site/guide/experience-scam-check.html
-- [가이드] 12월 말 청약통장 없이 넣는 무순위·재공급·민영 청약 7곳 비교 (12/28~1/6 접수): https://moanote.site/guide/end-of-year-lotto-housing.html
-- [가이드] 겨울방학 아이랑 나들이 — 무료 빛축제 8곳·1월 얼음축제 6곳 비교 (12/25 기준): https://moanote.site/guide/winter-break-kids-festivals.html
-- [가이드] 2027년 1월 달라지는 월급·연금·세금 — 최저임금 10,700원·국민연금 10%·연말정산 1월 15일 한눈 정리 (12/27 기준): https://moanote.site/guide/january-2027-pay-pension-tax.html
-- [가이드] 2027년 공휴일·대체공휴일 달력 — 설 연휴 나흘·3일 이상 연휴 10번 한눈 정리 (12/28 기준): https://moanote.site/guide/2027-holidays-calendar.html
-- [가이드] 2027학년도 초등학교 입학 준비 — 취학통지서·예비소집·입학연기 12월 31일까지 한눈 정리 (12/29 기준): https://moanote.site/guide/2027-elementary-school-entry.html
+- [가이드] 국립 어린이박물관·과학관 5곳 예약 오픈 시간 한눈 비교 & 실패 없는 팁: https://moanote.site/guide/museum-booking-tips
+- [가이드] 2026~2027 아이 키우는 집 꼭 챙겨야 할 지원금·바우처 체크리스트: https://moanote.site/guide/2027-family-benefits
+- [가이드] 무료 체험단 안전하게 고르는 법 & 사칭 피싱 구별 체크리스트: https://moanote.site/guide/experience-scam-check
+- [가이드] 12월 말 청약통장 없이 넣는 무순위·재공급·민영 청약 7곳 비교 (12/28~1/6 접수): https://moanote.site/guide/end-of-year-lotto-housing
+- [가이드] 겨울방학 아이랑 나들이 — 무료 빛축제 8곳·1월 얼음축제 6곳 비교 (12/25 기준): https://moanote.site/guide/winter-break-kids-festivals
+- [가이드] 2027년 1월 달라지는 월급·연금·세금 — 최저임금 10,700원·국민연금 10%·연말정산 1월 15일 한눈 정리 (12/27 기준): https://moanote.site/guide/january-2027-pay-pension-tax
+- [가이드] 2027년 공휴일·대체공휴일 달력 — 설 연휴 나흘·3일 이상 연휴 10번 한눈 정리 (12/28 기준): https://moanote.site/guide/2027-holidays-calendar
+- [가이드] 2027학년도 초등학교 입학 준비 — 취학통지서·예비소집·입학연기 12월 31일까지 한눈 정리 (12/29 기준): https://moanote.site/guide/2027-elementary-school-entry
 - 홈 상단에는 위 4개 전용 페이지로 바로 가는 색깔 바로가기 버튼과 가이드 링크가 있습니다.
 - robots.txt 는 검색·AI 크롤러를 모두 허용하며 sitemap.xml 경로를 안내합니다.
 

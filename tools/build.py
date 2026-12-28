@@ -57,6 +57,84 @@ def esc(value) -> str:
     return html.escape("" if value is None else str(value), quote=True)
 
 
+# ----------------------------------------------------------------------------- clean URL 정리
+# Cloudflare Pages/Workers 는 clean URL 이 켜져 있어 *.html 주소를 확장자 없는 주소로 307 리디렉트한다.
+#   https://moanote.site/about.html → 307 → https://moanote.site/about
+# 따라서 canonical·og:url·JSON-LD·sitemap·llms.txt·내부 링크는 모두 리디렉트 없이 200 으로 끝나는
+# 확장자 없는 최종 주소로 쓴다. 빌드 결과물 전체에 clean_site_urls() 를 마지막에 한 번 더 적용해
+# 템플릿·build.py·guides.json 어디에서 .html 링크가 들어와도 결과물에 남지 않게 한다.
+# (실제 파일 이름은 그대로 about.html·guide/<slug>.html 이고, Cloudflare 가 /about·/guide/<slug> 로 서빙한다.)
+KEEP_HTML_FILES = {"google67530b80a4963ddf.html"}
+
+
+def _clean_path(path: str) -> str:
+    if not path.endswith(".html"):
+        return path
+    name = path.rsplit("/", 1)[-1]
+    if name in KEEP_HTML_FILES:
+        return path
+    if name == "index.html":
+        prefix = path[: -len("index.html")]
+        return prefix or "./"
+    return path[: -len(".html")]
+
+
+def _site_hosts(base: str) -> tuple:
+    hosts = {"moanote.site", "moanote.pages.dev", "moanote.dayinj.workers.dev"}
+    m = re.match(r"^https?://([^/]+)", base or "")
+    if m:
+        hosts.add(m.group(1).lower())
+    return tuple(sorted(hosts))
+
+
+def clean_url_token(u: str, base: str) -> str:
+    """내부(모아노트) URL 하나를 최종 200 주소로 정리한다. 외부 URL·앵커·mailto 등은 그대로 둔다."""
+    hosts = _site_hosts(base)
+    m = re.match(r"^(https?:)?//([^/?#]+)(.*)$", u)
+    if m:
+        if m.group(2).lower() not in hosts:
+            return u
+        pm = re.match(r"^([^?#]*)(.*)$", m.group(3), flags=re.S)
+        return f"{m.group(1) or ''}//{m.group(2)}" + _clean_path(pm.group(1)) + pm.group(2)
+    if re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:", u) or u.startswith("#") or u.startswith("//"):
+        return u
+    pm = re.match(r"^([^?#]*)(.*)$", u, flags=re.S)
+    path = pm.group(1)
+    if not path.endswith(".html"):
+        return u
+    return _clean_path(path) + pm.group(2)
+
+
+def clean_site_urls(text: str, base: str) -> str:
+    """HTML·XML·txt 안의 내부 .html URL 을 확장자 없는 최종 주소로 바꾼다."""
+    def _attr(m: re.Match) -> str:
+        return m.group(1) + clean_url_token(m.group(2), base) + m.group(3)
+
+    text = re.sub(r"(\b(?:href|src)=[\"'])([^\"']+)([\"'])", _attr, text)
+    text = re.sub(r"(\bcontent=[\"'])([^\"']+)([\"'])", _attr, text)
+    text = re.sub(r"https?://[^\s\"'<>()\\]+", lambda m: clean_url_token(m.group(0), base), text)
+    return text
+
+
+def residual_internal_html(text: str, base: str) -> list:
+    """정리 후에도 남은 내부 .html URL (검증용). 외부 URL 은 제외."""
+    hosts = _site_hosts(base)
+    left = []
+    for m in re.finditer(r"[^\s\"'<>()\\]*\.html(?:[?#][^\s\"'<>()\\]*)?", text):
+        tok = m.group(0)
+        if tok.rsplit("/", 1)[-1].split("?", 1)[0].split("#", 1)[0] in KEEP_HTML_FILES:
+            continue
+        mm = re.match(r"^(https?:)?//([^/?#]+)", tok)
+        if mm:
+            if mm.group(2).lower() in hosts:
+                left.append(tok)
+            continue
+        if re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:", tok):
+            continue
+        left.append(tok)
+    return left
+
+
 def load_config() -> dict:
     raw = (ROOT / "config.js").read_text(encoding="utf-8")
     m = re.search(r"window\.MOA_CONFIG\s*=\s*(\{.*\})\s*;", raw, re.S)
@@ -3402,6 +3480,24 @@ def main() -> None:
     (ROOT / "sitemap.xml").write_text(sitemap_xml(cfg, base, guides), encoding="utf-8")
     if not args.no_llms:
         (ROOT / "llms.txt").write_text(llms_txt(cfg, items, base, as_of, guides), encoding="utf-8")
+
+    # ---------------- clean URL 정리: canonical·og:url·JSON-LD·sitemap·내부 링크에서 .html 제거
+    out_files = ["index.html", "about.html", "privacy.html", "terms.html", "safety.html",
+                 *hub_files, *guide_files, "sitemap.xml"]
+    if not args.no_llms:
+        out_files.append("llms.txt")
+    cleaned = 0
+    for rel in out_files:
+        p = ROOT / rel
+        raw = p.read_text(encoding="utf-8")
+        fixed = clean_site_urls(raw, base)
+        if fixed != raw:
+            p.write_text(fixed, encoding="utf-8")
+            cleaned += 1
+        left = residual_internal_html(fixed, base)
+        if left:
+            print(f"  ! 내부 .html 링크 잔여 {rel}: {sorted(set(left))[:5]}", file=sys.stderr)
+    print(f"- clean URL 정리: {cleaned}개 파일 갱신 (내부 .html → 확장자 없는 최종 주소)")
 
     print(f"빌드 완료: {cfg['siteName']} · 기준일 {cfg['asOfDate']} · 공고 {total}건 (마감 임박 {urgent}건)")
     print(f"- baseUrl: {base}")

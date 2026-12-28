@@ -627,7 +627,7 @@
           (state.region !== "전국" && !state.includeNational ? '<button type="button" class="btn" data-action="include-national">전국 공고 포함해서 보기</button>' : "") +
           (state.q.trim() ? '<button type="button" class="btn" data-action="clear-q">검색어 지우기</button>' : "") +
         "</div>" +
-        '<p class="empty-hubs">지원금·청약·아이랑 나들이는 <a href="nationwide-benefits.html">지원금</a> · <a href="housing-subscriptions.html">청약</a> · <a href="kids-weekend.html">아이랑 나들이</a> 전용 페이지에서 찾아보세요.</p>';
+        '<p class="empty-hubs">지원금·청약·아이랑 나들이는 <a href="nationwide-benefits">지원금</a> · <a href="housing-subscriptions">청약</a> · <a href="kids-weekend">아이랑 나들이</a> 전용 페이지에서 찾아보세요.</p>';
     }
 
     /* 더 보기 (24개씩) */
