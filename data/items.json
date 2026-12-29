@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "asOfDate": "2026-12-29",
- "generatedAt": "2026-12-29T07:35:00+09:00",
+ "asOfDate": "2026-12-30",
+ "generatedAt": "2026-12-30T07:25:00+09:00",
  "items": [
   {
    "id": "exp-revu-brownbear",
@@ -6718,42 +6718,6 @@
    "note": "2026.11.10. 인천시 발표 기준입니다. 세부 지원기준과 신청 절차는 정부 사업지침과 재원분담 구조를 반영해 확정될 예정이니, 시행 공고가 나오면 신청 방법을 다시 확인하세요."
   },
   {
-   "id": "exp-dinnerqueen-findpeter-rls",
-   "title": "[인천 서구][릴스] 투파인드피터 검단신도시점 14차",
-   "provider": "디너의여왕",
-   "category": "체험단",
-   "region": "인천",
-   "regionDetail": "서구 원당동 1043-5",
-   "summary": "3만 원 식사권 (전 메뉴 이용가능 · 추가금액 본인 부담 · 2인 기준 1팀)",
-   "highlights": [
-    "릴스 모집 5명 · 신청 8명 (1.6:1) / 클립 회차도 5명·8명",
-    "인스타그램 릴스 30~50초 · 나레이션 또는 자막 필수",
-    "평일·주말 18:00~23:00 · 예약 없이 방문 · 12.24~12.27 체험 불가",
-    "신청 12.23~12.29 · 발표 12.30 · 후기 12.31~2027.01.14"
-   ],
-   "channel": "릴스·방문형",
-   "condition": "추가금액 본인 부담 · 2인 기준 1팀 · 18:00 이후 방문",
-   "deadline": "2026-12-29",
-   "applyStart": "2026-12-23",
-   "announceDate": "2026-12-30",
-   "competition": {
-    "capacity": 5,
-    "applicants": 8
-   },
-   "url": "https://dinnerqueen.net/taste/1714321",
-   "linkType": "origin",
-   "alsoSee": [
-    {
-     "name": "클립 회차",
-     "url": "https://dinnerqueen.net/taste/1714319"
-    }
-   ],
-   "sourceName": "디너의여왕 캠페인",
-   "listedAt": "2026-12-27",
-   "checkedAt": "2026-12-27",
-   "note": "디너의여왕 로그인 후 신청 · 12/24~12/27은 체험 불가 · 현장 대기가 있을 수 있음"
-  },
-  {
    "id": "exp-reviewnote-suangol-seohae",
    "title": "[인천 서해구] 수암골쪽갈비마을 인천서구청점",
    "provider": "리뷰노트",
@@ -7354,6 +7318,1059 @@
    "listedAt": "2026-12-29",
    "checkedAt": "2026-12-29",
    "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능 · 방문 2~3일 전 예약 문의 필수"
+  },
+  {
+   "id": "exp-dinnerqueen-playcanvas-44",
+   "title": "[인천 서구][릴스] 플레이캔버스 44차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "서구 왕길동 43-15",
+   "summary": "플레이켄버스 3만원 이용권",
+   "highlights": [
+    "릴스 모집 3명 · 신청 1명 (0.3:1)",
+    "인스타그램 릴스 30초~50초 · 나레이션 또는 자막 필수 · #인천실내놀이터 #검단물감놀이 #인천검단키즈카페",
+    "체험 시간 평일 : 10시~18시 · 주말 체험불가 · 휴무 연중무휴",
+    "신청 12.30~2027.01.05 · 발표 1.6 · 후기 1.7~1.21"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "추가금액 본인부담, 2인기준 1팀 · 플레이 캔버스에서 진행되는 클래스에서 자유롭게 사용가능 합니다 · 카페테리아,간식류 제외 이며 잔여금은 반환되지 않습니다",
+   "deadline": "2027-01-05",
+   "applyStart": "2026-12-30",
+   "announceDate": "2027-01-06",
+   "competition": {
+    "capacity": 3,
+    "applicants": 1
+   },
+   "url": "https://dinnerqueen.net/taste/1723671",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-30",
+   "checkedAt": "2026-12-30",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능"
+  },
+  {
+   "id": "exp-dinnerqueen-pizza257-songdo-25",
+   "title": "[인천 연수][릴스] 피자257 한라웨스턴파크송도점 25차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "연수구 송도동 29-1",
+   "summary": "화덕피자 +생맥주 or 콜라",
+   "highlights": [
+    "릴스 모집 3명 · 신청 1명 (0.3:1)",
+    "인스타그램 릴스 30초~50초 · 나레이션 또는 자막 필수 · #송도맛집 #인천송도맛집 #송도피자",
+    "체험 시간 화요일~금요일 16:00~22:00 / 주말 11:00~22:00 · 휴무 매주 월요일 체험불가",
+    "신청 12.30~2027.01.05 · 발표 1.6 · 후기 1.7~1.21"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "추가금액 본인부담, 2인 기준 1팀",
+   "deadline": "2027-01-05",
+   "applyStart": "2026-12-30",
+   "announceDate": "2027-01-06",
+   "competition": {
+    "capacity": 3,
+    "applicants": 1
+   },
+   "url": "https://dinnerqueen.net/taste/1723958",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-30",
+   "checkedAt": "2026-12-30",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능"
+  },
+  {
+   "id": "exp-dinnerqueen-gukbap-40",
+   "title": "[인천 연수][릴스] 국밥상회 40차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "연수구 옥련동 561-11",
+   "summary": "돼지국밥 or 얼큰국밥 2개 식사체험권",
+   "highlights": [
+    "릴스 모집 1명 · 신청 0명 (0:1)",
+    "인스타그램 릴스 30초~50초 · 나레이션 또는 자막 필수 · #옥련동국밥 #옥련동맛집 #송도국밥",
+    "체험 시간 월-금 09:00~19:00 · 평일 11:30-12:30 체험불가 · 휴무 토,일 체험불가",
+    "신청 12.30~2027.01.05 · 발표 1.6 · 후기 1.7~1.21"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "추가금액 본인부담, 2인 기준 1팀 · 1인 체험 가능",
+   "deadline": "2027-01-05",
+   "applyStart": "2026-12-30",
+   "announceDate": "2027-01-06",
+   "competition": {
+    "capacity": 1,
+    "applicants": 0
+   },
+   "url": "https://dinnerqueen.net/taste/1724019",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-30",
+   "checkedAt": "2026-12-30",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능"
+  },
+  {
+   "id": "exp-dinnerqueen-jazz257-songdo-7",
+   "title": "[인천 연수][릴스] 재즈257 송도2호점 7차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "연수구 동춘동 814",
+   "summary": "스테이크 + 와인 무제한 90분(공연비 포함)",
+   "highlights": [
+    "릴스 모집 3명 · 신청 0명 (0:1)",
+    "인스타그램 릴스 30초~50초 · 나레이션 또는 자막 필수 · #송도스테이크 #송도와인무제한 #송도데이트",
+    "체험 시간 월~토 20:00~22:00 · 휴무 일요일 체험불가",
+    "신청 12.30~2027.01.05 · 발표 1.6 · 후기 1.7~1.21"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "추가금액 본인부담, 2인 기준 1팀",
+   "deadline": "2027-01-05",
+   "applyStart": "2026-12-30",
+   "announceDate": "2027-01-06",
+   "competition": {
+    "capacity": 3,
+    "applicants": 0
+   },
+   "url": "https://dinnerqueen.net/taste/1724042",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-30",
+   "checkedAt": "2026-12-30",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능"
+  },
+  {
+   "id": "exp-dinnerqueen-hoyeonne-mongspa-18",
+   "title": "[인천 부평][릴스] 호연이네 멍스파 18차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "부평구 삼산동 454-13",
+   "summary": "대형견 목욕 및 위생미용 체험권 (15~30만원 상당)",
+   "highlights": [
+    "릴스 모집 1명 · 신청 0명 (0:1)",
+    "인스타그램 릴스 30초~50초 · 나레이션 또는 자막 필수 · #대형견목욕 #대형견미용",
+    "체험 시간 매일 10:00~22:00 · 휴무 연중무휴",
+    "신청 12.30~2027.01.05 · 발표 1.6 · 후기 1.7~1.21"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "추가금액 본인부담, 1인 기준 1팀 · 중형견부터 체험 가능합니다 · 대리 체험 가능합니다",
+   "deadline": "2027-01-05",
+   "applyStart": "2026-12-30",
+   "announceDate": "2027-01-06",
+   "competition": {
+    "capacity": 1,
+    "applicants": 0
+   },
+   "url": "https://dinnerqueen.net/taste/1724181",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-30",
+   "checkedAt": "2026-12-30",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능"
+  },
+  {
+   "id": "exp-dinnerqueen-eulhang-26",
+   "title": "[인천 중구][릴스] 을항 26차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "중구 을왕동 686-5",
+   "summary": "물회 2인(5만원 상당) 식사권",
+   "highlights": [
+    "릴스 모집 1명 · 신청 0명 (0:1)",
+    "인스타그램 릴스 30초~50초 · 나레이션 또는 자막 필수 · #을왕리물회 #영종도물회 #선녀바위맛집",
+    "체험 시간 평일 11:00~14:00 · 휴무 주말, 공휴일 체험불가 · 예약 없이 방문",
+    "신청 12.30~2027.01.05 · 발표 1.6 · 후기 1.7~1.21"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "추가금액 본인부담, 2인 기준 1팀",
+   "deadline": "2027-01-05",
+   "applyStart": "2026-12-30",
+   "announceDate": "2027-01-06",
+   "competition": {
+    "capacity": 1,
+    "applicants": 0
+   },
+   "url": "https://dinnerqueen.net/taste/1724440",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-30",
+   "checkedAt": "2026-12-30",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능"
+  },
+  {
+   "id": "exp-dinnerqueen-seindessert-22",
+   "title": "[인천 서구][릴스] 세인디저트 22차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "서구 원당동 1041-10",
+   "summary": "1호~2호 케이크 중 랜덤 제공 or 8만원 상당의 원데이클레스 제공",
+   "highlights": [
+    "릴스 모집 1명 · 신청 1명 (1:1)",
+    "인스타그램 릴스 30초~50초 · 나레이션 또는 자막 필수 · #검단떡케이크 #검단떡맛집추천 #마곡떡케이크",
+    "체험 시간 10:00-18:30 · 휴무 연중무휴 · 예약 필수",
+    "신청 12.30~2027.01.05 · 발표 1.6 · 후기 1.7~1.21"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "추가비용 본인부담",
+   "deadline": "2027-01-05",
+   "applyStart": "2026-12-30",
+   "announceDate": "2027-01-06",
+   "competition": {
+    "capacity": 1,
+    "applicants": 1
+   },
+   "url": "https://dinnerqueen.net/taste/1724445",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-30",
+   "checkedAt": "2026-12-30",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능 · 방문 2~3일 전 예약 문의 필수"
+  },
+  {
+   "id": "exp-dinnerqueen-soonjane-39",
+   "title": "[인천 강화][릴스] 순자네밴댕이집 39차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "강화군 교동면 대룡리 482-1",
+   "summary": "5만원체험권(2인기준)",
+   "highlights": [
+    "릴스 모집 1명 · 신청 0명 (0:1)",
+    "인스타그램 릴스 30초~50초 · 나레이션 또는 자막 필수 · #강화도밴댕이맛집 #강화도교동맛집 #강화도점심맛집",
+    "체험 시간 평일 : 12시~16시, 주말 : 14시~17시 · 휴무 연중무휴",
+    "신청 12.30~2027.01.05 · 발표 1.6 · 후기 1.7~1.21"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "2인기준 추가금 본인부담",
+   "deadline": "2027-01-05",
+   "applyStart": "2026-12-30",
+   "announceDate": "2027-01-06",
+   "competition": {
+    "capacity": 1,
+    "applicants": 0
+   },
+   "url": "https://dinnerqueen.net/taste/1724493",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-30",
+   "checkedAt": "2026-12-30",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능"
+  },
+  {
+   "id": "exp-dinnerqueen-tiara-cake-bupyeong-32",
+   "title": "[인천 부평][릴스] 티아라케이크&카페 부평점 32차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "부평구 시장로 13",
+   "summary": "22,000원 케이크 제공권",
+   "highlights": [
+    "릴스 모집 3명 · 신청 0명 (0:1)",
+    "인스타그램 릴스 30초~50초 · 나레이션 또는 자막 필수 · #부평케이크 #부평레터링케이크 #부평케이크맛집",
+    "체험 시간 평일, 주말 15:00 ~ 19:00 · 예약시간 엄수 · 휴무 12/20~ 23일 체험 불가 · 예약 필수",
+    "신청 12.30~2027.01.05 · 발표 1.6 · 후기 1.7~1.21"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "추가금액 본인부담, 2인 기준 1팀, 픽업체험 · 예약시간 엄수 · 대리체험시 초대권 회수됩니다",
+   "deadline": "2027-01-05",
+   "applyStart": "2026-12-30",
+   "announceDate": "2027-01-06",
+   "competition": {
+    "capacity": 3,
+    "applicants": 0
+   },
+   "url": "https://dinnerqueen.net/taste/1724515",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-30",
+   "checkedAt": "2026-12-30",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능 · 방문 2~3일 전 예약 문의 필수"
+  },
+  {
+   "id": "exp-dinnerqueen-kuukuku-guwwol-19",
+   "title": "[인천 남동][릴스] 쿠우쿠우 구월점 19차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "남동구 구월동 1550-4",
+   "summary": "런치 or 디너 2인 제공",
+   "highlights": [
+    "릴스 모집 1명 · 신청 10명 (10:1)",
+    "인스타그램 릴스 30초~50초 · 나레이션 또는 자막 필수 · #인천구월동초밥맛집 #인천무한리필 #인천트레이더스근처맛집",
+    "체험 시간 매일 11:00~19:30 · 휴무 연중무휴",
+    "신청 12.30~2027.01.05 · 발표 1.6 · 후기 1.7~1.21"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "추가비용 본인부담, 2인 기준 1팀",
+   "deadline": "2027-01-05",
+   "applyStart": "2026-12-30",
+   "announceDate": "2027-01-06",
+   "competition": {
+    "capacity": 1,
+    "applicants": 10
+   },
+   "url": "https://dinnerqueen.net/taste/1724630",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-30",
+   "checkedAt": "2026-12-30",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능"
+  },
+  {
+   "id": "exp-dinnerqueen-matgoeul-2",
+   "title": "[인천 제물포][릴스] 맛고을 2차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "제물포구 중앙동3가 4-22",
+   "summary": "3만5천원 (주류 미포함)",
+   "highlights": [
+    "릴스 모집 1명 · 신청 0명 (0:1)",
+    "인스타그램 릴스 30초~50초 · 나레이션 또는 자막 필수 · #동인천역맛집 #인천가성비맛집 #인천한정식맛집",
+    "체험 시간 월요일~토요일 13:00~15:00, 17:00~20:00 · 휴무 일요일 체험불가",
+    "신청 12.30~2027.01.05 · 발표 1.6 · 후기 1.7~1.21"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "추가금액 본인부담, 2인 기준 1팀",
+   "deadline": "2027-01-05",
+   "applyStart": "2026-12-30",
+   "announceDate": "2027-01-06",
+   "competition": {
+    "capacity": 1,
+    "applicants": 0
+   },
+   "url": "https://dinnerqueen.net/taste/1724788",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-30",
+   "checkedAt": "2026-12-30",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능"
+  },
+  {
+   "id": "exp-dinnerqueen-terrede-55",
+   "title": "[인천 연수][릴스] Terre de 55차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "연수구 송도동 33-1",
+   "summary": "5만원 식사권",
+   "highlights": [
+    "릴스 모집 1명 · 신청 1명 (1:1)",
+    "인스타그램 릴스 30초~50초 · 나레이션 또는 자막 필수 · #송도와인바 #송도파스타 #송도양식",
+    "체험 시간 11:30 ~ 익일 00:00 (15:00~17:30 브레이크타임) · 휴무 연중무휴",
+    "신청 12.30~2027.01.05 · 발표 1.6 · 후기 1.7~1.21"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "추가금액 본인부담, 2인 기준 1팀",
+   "deadline": "2027-01-05",
+   "applyStart": "2026-12-30",
+   "announceDate": "2027-01-06",
+   "competition": {
+    "capacity": 1,
+    "applicants": 1
+   },
+   "url": "https://dinnerqueen.net/taste/1725041",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-30",
+   "checkedAt": "2026-12-30",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능"
+  },
+  {
+   "id": "exp-dinnerqueen-guwoonjeong-61",
+   "title": "[인천 서구][릴스] 구운정 생선구이 61차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "서구 불로동 778-4",
+   "summary": "고등어구이정식1인 + 삼치구이정식1인 체험권",
+   "highlights": [
+    "릴스 모집 1명 · 신청 1명 (1:1)",
+    "인스타그램 릴스 30초~50초 · 나레이션 또는 자막 필수 · #불로동맛집 #검단생선구이 #검단신도시생선구이",
+    "체험 시간 11:00 ~ 14:30, 17:00 ~ 20:00 · 휴무 일요일 체험불가",
+    "신청 12.30~2027.01.05 · 발표 1.6 · 후기 1.7~1.21"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "추가금액 본인부담, 2인 기준 1팀",
+   "deadline": "2027-01-05",
+   "applyStart": "2026-12-30",
+   "announceDate": "2027-01-06",
+   "competition": {
+    "capacity": 1,
+    "applicants": 1
+   },
+   "url": "https://dinnerqueen.net/taste/1725083",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-30",
+   "checkedAt": "2026-12-30",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능"
+  },
+  {
+   "id": "exp-dinnerqueen-dorang-47",
+   "title": "[인천 남동][릴스] 혼술바 또랑 47차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "남동구 구월동 1162-1",
+   "summary": "칵테일 3잔 체험권 (2인)",
+   "highlights": [
+    "릴스 모집 1명 · 신청 0명 (0:1)",
+    "인스타그램 릴스 30초~50초 · 나레이션 또는 자막 필수 · #인천혼술바 #구월동혼술바 #구월동술집",
+    "체험 시간 20:00 ~ 04:00 · 휴무 연중무휴",
+    "신청 12.30~2027.01.05 · 발표 1.6 · 후기 1.7~1.21"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "추가금액 본인부담",
+   "deadline": "2027-01-05",
+   "applyStart": "2026-12-30",
+   "announceDate": "2027-01-06",
+   "competition": {
+    "capacity": 1,
+    "applicants": 0
+   },
+   "url": "https://dinnerqueen.net/taste/1725239",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-30",
+   "checkedAt": "2026-12-30",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능"
+  },
+  {
+   "id": "exp-dinnerqueen-ganghwasand-602-44",
+   "title": "[인천 강화][릴스] 강화샌드 & 갤러리카페602 44차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "강화군 화도면 사기리 399-1",
+   "summary": "1인 커피 또는 논커피 음료1잔 + 강화샌드(1개증정)",
+   "highlights": [
+    "릴스 모집 3명 · 신청 0명 (0:1)",
+    "인스타그램 릴스 30초~50초 · 나레이션 또는 자막 필수 · #강화도카페 #강화도디저트 #강화도기념품",
+    "체험 시간 평일,주말 11시-17시 · 휴무 연중무휴",
+    "신청 12.30~2027.01.05 · 발표 1.6 · 후기 1.7~1.21"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "추가금액 본인부담, 2인 기준 1팀",
+   "deadline": "2027-01-05",
+   "applyStart": "2026-12-30",
+   "announceDate": "2027-01-06",
+   "competition": {
+    "capacity": 3,
+    "applicants": 0
+   },
+   "url": "https://dinnerqueen.net/taste/1725567",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-30",
+   "checkedAt": "2026-12-30",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능"
+  },
+  {
+   "id": "exp-dinnerqueen-afterseven-33",
+   "title": "[인천 남동][릴스] 애프터세븐 33차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "남동구 간석동 124-11",
+   "summary": "5만원 자유이용권",
+   "highlights": [
+    "릴스 모집 2명 · 신청 0명 (0:1)",
+    "인스타그램 릴스 30초~50초 · 나레이션 또는 자막 필수 · #간석동술집 #간석오거리술집 #구월동술집",
+    "체험 시간 19:00~04:00 · 휴무 연중무휴",
+    "신청 12.30~2027.01.05 · 발표 1.6 · 후기 1.7~1.21"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "추가금액 본인부담, 2인 기준 1팀",
+   "deadline": "2027-01-05",
+   "applyStart": "2026-12-30",
+   "announceDate": "2027-01-06",
+   "competition": {
+    "capacity": 2,
+    "applicants": 0
+   },
+   "url": "https://dinnerqueen.net/taste/1725781",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-30",
+   "checkedAt": "2026-12-30",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능"
+  },
+  {
+   "id": "exp-dinnerqueen-yukbonsim-18",
+   "title": "[인천 계양][릴스] 육본심 본점 18차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "계양구 작전동 444-1",
+   "summary": "소고기 360g+찌개",
+   "highlights": [
+    "릴스 모집 1명 · 신청 0명 (0:1)",
+    "인스타그램 릴스 30초~50초 · 나레이션 또는 자막 필수 · #작전역맛집 #작전동고기집 #작전역고기집",
+    "체험 시간 월,화,수,목 17:00~24:00 · 휴무 금,토,일 체험불가",
+    "신청 12.30~2027.01.05 · 발표 1.6 · 후기 1.7~1.21"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "추가금액 본인부담, 2인 기준 1팀",
+   "deadline": "2027-01-05",
+   "applyStart": "2026-12-30",
+   "announceDate": "2027-01-06",
+   "competition": {
+    "capacity": 1,
+    "applicants": 0
+   },
+   "url": "https://dinnerqueen.net/taste/1725813",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-30",
+   "checkedAt": "2026-12-30",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능"
+  },
+  {
+   "id": "exp-dinnerqueen-kkwabaek-7",
+   "title": "[인천 계양][릴스] 꽈백최선생 임학점 7차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "계양구 임학동 6-29",
+   "summary": "꽈배기2 팥도넛츠1 크림도넛츠1 1세트 (7000상당)",
+   "highlights": [
+    "릴스 모집 2명 · 신청 0명 (0:1)",
+    "인스타그램 릴스 30초~50초 · 나레이션 또는 자막 필수 · #임학역꽈배기 #임학동꽈배기",
+    "체험 시간 평일, 토요일 : 15시 ~ 23시 · 휴무 매주 일요일",
+    "신청 12.30~2027.01.05 · 발표 1.6 · 후기 1.7~1.21"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "추가 금액 본인 부담, 1인 기준 1팀 · 픽업, 매장 모두 가능",
+   "deadline": "2027-01-05",
+   "applyStart": "2026-12-30",
+   "announceDate": "2027-01-06",
+   "competition": {
+    "capacity": 2,
+    "applicants": 0
+   },
+   "url": "https://dinnerqueen.net/taste/1726017",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-30",
+   "checkedAt": "2026-12-30",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능"
+  },
+  {
+   "id": "exp-dinnerqueen-hyera-taro-8",
+   "title": "[인천 미추홀][릴스] 혜라타로 8차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "미추홀구 학익동 401-58",
+   "summary": "타로사주 1시간",
+   "highlights": [
+    "릴스 모집 2명 · 신청 0명 (0:1)",
+    "인스타그램 릴스 30초~50초 · 나레이션 또는 자막 필수 · #학익동타로 #학익동사주 #용현동타로",
+    "체험 시간 매일 13:00~21:00 · 휴무 연중무휴",
+    "신청 12.30~2027.01.05 · 발표 1.6 · 후기 1.7~1.21"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "추가금액 본인 부담 · 2인 기준 1팀",
+   "deadline": "2027-01-05",
+   "applyStart": "2026-12-30",
+   "announceDate": "2027-01-06",
+   "competition": {
+    "capacity": 2,
+    "applicants": 0
+   },
+   "url": "https://dinnerqueen.net/taste/1726049",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-30",
+   "checkedAt": "2026-12-30",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능"
+  },
+  {
+   "id": "exp-dinnerqueen-imkkeokjeong-17",
+   "title": "[인천 계양][릴스] 임꺽정 17차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "계양구 계양대로 170",
+   "summary": "5만원 식사권 (모듬 2인분 음료수 1개)",
+   "highlights": [
+    "릴스 모집 2명 · 신청 1명 (0.5:1)",
+    "인스타그램 릴스 30초~50초 · 나레이션 또는 자막 필수 · #인천소곱창 #인천곱창맛집 #경인교대맛집",
+    "체험 시간 평일 16:30~22:00 · 휴무 주말",
+    "신청 12.30~2027.01.05 · 발표 1.6 · 후기 1.7~1.21"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "추가금액 본인부담, 2인 기준 1팀",
+   "deadline": "2027-01-05",
+   "applyStart": "2026-12-30",
+   "announceDate": "2027-01-06",
+   "competition": {
+    "capacity": 2,
+    "applicants": 1
+   },
+   "url": "https://dinnerqueen.net/taste/1726222",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-30",
+   "checkedAt": "2026-12-30",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능"
+  },
+  {
+   "id": "exp-dinnerqueen-ojingeonara-30",
+   "title": "[인천 남동][릴스] 오징어나라 30차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "남동구 논현동 621-2",
+   "summary": "3만원 식사권",
+   "highlights": [
+    "릴스 모집 2명 · 신청 0명 (0:1)",
+    "인스타그램 릴스 30초~50초 · 나레이션 또는 자막 필수 · #인천논현역술집 #인천논현동횟집 #인천논현동술집",
+    "체험 시간 17:00~02:00 · 휴무 연중무휴",
+    "신청 12.30~2027.01.05 · 발표 1.6 · 후기 1.7~1.21"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "추가금액 본인부담, 2인 기준 1팀 · 오징어 메뉴는 주문이 불가하여 갑오징어로 대체 주문 가능합니다",
+   "deadline": "2027-01-05",
+   "applyStart": "2026-12-30",
+   "announceDate": "2027-01-06",
+   "competition": {
+    "capacity": 2,
+    "applicants": 0
+   },
+   "url": "https://dinnerqueen.net/taste/1726247",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-30",
+   "checkedAt": "2026-12-30",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능"
+  },
+  {
+   "id": "exp-dinnerqueen-jajeong-34",
+   "title": "[인천 서구][릴스] 자정 34차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "서구 가정동 613-3",
+   "summary": "4만원 자유이용권 (주류필수)",
+   "highlights": [
+    "릴스 모집 1명 · 신청 0명 (0:1)",
+    "인스타그램 릴스 30초~50초 · 나레이션 또는 자막 필수 · #루원시티술집 #루원시티이자카야 #가정동술집",
+    "체험 시간 16:00 ~ 17:00 · 휴무 금 / 토 체험 불가",
+    "신청 12.30~2027.01.05 · 발표 1.6 · 후기 1.7~1.21"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "성인 2인 기준 (아이X) · 추가금액 본인부담, 2인 기준 1팀 · 12월 21일 부터 26일까지 체험불가입니다!",
+   "deadline": "2027-01-05",
+   "applyStart": "2026-12-30",
+   "announceDate": "2027-01-06",
+   "competition": {
+    "capacity": 1,
+    "applicants": 0
+   },
+   "url": "https://dinnerqueen.net/taste/1726268",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-30",
+   "checkedAt": "2026-12-30",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능"
+  },
+  {
+   "id": "exp-dinnerqueen-syuko-28",
+   "title": "[인천 연수][릴스] 슈코 28차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "연수구 옥련동 194-12",
+   "summary": "1만 5천원 상당 슈코 정식 메뉴 1인 체험권",
+   "highlights": [
+    "릴스 모집 1명 · 신청 0명 (0:1)",
+    "인스타그램 릴스 30초~50초 · 나레이션 또는 자막 필수 · #옥련동맛집 #옥련동우동 #옥련동혼밥",
+    "체험 시간 14:00 ~ 19:00 · 휴무 연중무휴",
+    "신청 12.30~2027.01.05 · 발표 1.6 · 후기 1.7~1.21"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "추가금액 본인부담, 1인 기준 1팀 · 인원 추가시 추가비용 발생됩니다 · 포장 체험 불가합니다",
+   "deadline": "2027-01-05",
+   "applyStart": "2026-12-30",
+   "announceDate": "2027-01-06",
+   "competition": {
+    "capacity": 1,
+    "applicants": 0
+   },
+   "url": "https://dinnerqueen.net/taste/1726288",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-30",
+   "checkedAt": "2026-12-30",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능"
+  },
+  {
+   "id": "exp-dinnerqueen-hanam-bupyeong-3",
+   "title": "[인천 부평][릴스] 하남돼지집 부평역점 3차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "부평구 부평동 155-36",
+   "summary": "3만원 식사권",
+   "highlights": [
+    "릴스 모집 1명 · 신청 0명 (0:1)",
+    "인스타그램 릴스 30초~50초 · 나레이션 또는 자막 필수 · #부평역고기집 #부평역삼겹살 #부평역회식",
+    "체험 시간 월,화,수,목,일 17:30~20:00 / 금 17:30~19:00 · 휴무 토요일 체험 불가",
+    "신청 12.30~2027.01.05 · 발표 1.6 · 후기 1.7~1.21"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "추가비용 본인부담, 2인 기준 1팀",
+   "deadline": "2027-01-05",
+   "applyStart": "2026-12-30",
+   "announceDate": "2027-01-06",
+   "competition": {
+    "capacity": 1,
+    "applicants": 0
+   },
+   "url": "https://dinnerqueen.net/taste/1726489",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-30",
+   "checkedAt": "2026-12-30",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능"
+  },
+  {
+   "id": "exp-dinnerqueen-soraeyeomjeon-23",
+   "title": "[인천 남동][릴스] 소래염전 23차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "남동구 논현동 111-183",
+   "summary": "프리미엄 소금빵 2set 체험권",
+   "highlights": [
+    "릴스 모집 3명 · 신청 0명 (0:1)",
+    "인스타그램 릴스 30초~50초 · 나레이션 또는 자막 필수 · #소래포구맛집 #인천논현동맛집 #인천소금빵맛집",
+    "체험 시간 평일만 11:00 ~ 14:00 · 휴무 주말 체험 불가",
+    "신청 12.30~2027.01.05 · 발표 1.6 · 후기 1.7~1.21"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "추가금액 본인부담, 1인 기준 1팀 · 테이크아웃 체험입니다 · 매장 앞 5분 정차 가능합니다",
+   "deadline": "2027-01-05",
+   "applyStart": "2026-12-30",
+   "announceDate": "2027-01-06",
+   "competition": {
+    "capacity": 3,
+    "applicants": 0
+   },
+   "url": "https://dinnerqueen.net/taste/1726499",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-30",
+   "checkedAt": "2026-12-30",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능"
+  },
+  {
+   "id": "exp-dinnerqueen-joyple-6",
+   "title": "[인천 서해][릴스] 조이플커브카페 6차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "서해구 청라동 145-13",
+   "summary": "아메리카노 2잔 + 꽈베기 7개 (14,800원 상당)",
+   "highlights": [
+    "릴스 모집 1명 · 신청 0명 (0:1)",
+    "인스타그램 릴스 30초~50초 · 나레이션 또는 자막 필수 · #청라꽈배기맛집 #청라디저트간식 #청라커피맛집",
+    "체험 시간 일요일~금요일 13:00~17:00 · 휴무 2,4째주 월요일 휴무 / 토요일 체험불가",
+    "신청 12.30~2027.01.05 · 발표 1.6 · 후기 1.7~1.21"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "추가금액 본인부담, 2인 기준 1팀 · 남은 음식 포장 가능 · 1인방문 절대 불가합니다",
+   "deadline": "2027-01-05",
+   "applyStart": "2026-12-30",
+   "announceDate": "2027-01-06",
+   "competition": {
+    "capacity": 1,
+    "applicants": 0
+   },
+   "url": "https://dinnerqueen.net/taste/1726550",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-30",
+   "checkedAt": "2026-12-30",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능"
+  },
+  {
+   "id": "exp-dinnerqueen-sambongri-32",
+   "title": "[인천 연수][릴스] 삼봉리 32차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "연수구 동춘동 817-2",
+   "summary": "삼봉리보리밥정식 2인",
+   "highlights": [
+    "릴스 모집 4명 · 신청 1명 (0.2:1)",
+    "인스타그램 릴스 30초~50초 · 나레이션 또는 자막 필수 · #인천송도유원지맛집 #동춘동맛집 #구송도맛집",
+    "체험 시간 평일11:00~19:00 · 브레이크타임 15:00~16:00 · 휴무 화요일 휴무/주말/공휴일 체험불가",
+    "신청 12.30~2027.01.05 · 발표 1.6 · 후기 1.7~1.21"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "2인기준1팀 음식제공 · 인원추가 시 추가메뉴필수 (전골사리류제외) 동의 시 체험 진행",
+   "deadline": "2027-01-05",
+   "applyStart": "2026-12-30",
+   "announceDate": "2027-01-06",
+   "competition": {
+    "capacity": 4,
+    "applicants": 1
+   },
+   "url": "https://dinnerqueen.net/taste/1726624",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-30",
+   "checkedAt": "2026-12-30",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능"
+  },
+  {
+   "id": "exp-dinnerqueen-udonkinoya-yeongjong-23",
+   "title": "[인천 영종][릴스] 우동키노야 영종하늘도시점 23차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "영종구 중산동 1884-1",
+   "summary": "5만원 체험권",
+   "highlights": [
+    "릴스 모집 3명 · 신청 1명 (0.3:1)",
+    "인스타그램 릴스 30초~50초 · 나레이션 또는 자막 필수 · #영종도하늘도시맛집 #영종도돈까스맛집 #영종도우동맛집",
+    "체험 시간 매일 11:00~20:00 · 휴무 연중무휴",
+    "신청 12.30~2027.01.05 · 발표 1.6 · 후기 1.7~1.21"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "추가금액 본인부담, 2인 기준 1팀",
+   "deadline": "2027-01-05",
+   "applyStart": "2026-12-30",
+   "announceDate": "2027-01-06",
+   "competition": {
+    "capacity": 3,
+    "applicants": 1
+   },
+   "url": "https://dinnerqueen.net/taste/1726803",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-30",
+   "checkedAt": "2026-12-30",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능"
+  },
+  {
+   "id": "exp-dinnerqueen-kairos-15",
+   "title": "[인천 강화][릴스] 카이로스 카페 라운지 15차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "강화군 하점면 부근리 253",
+   "summary": "30,000원 식사권 (브런치 메뉴 1+음료1)",
+   "highlights": [
+    "릴스 모집 5명 · 신청 0명 (0:1)",
+    "인스타그램 릴스 30초~50초 · 나레이션 또는 자막 필수 · #강화카페 #강화도카페 #강화도대형카페",
+    "체험 시간 매일 11:00~18:00 · 휴무 연중무휴",
+    "신청 12.30~2027.01.05 · 발표 1.6 · 후기 1.7~1.21"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "추가금액 본인부담, 2인 기준 1팀",
+   "deadline": "2027-01-05",
+   "applyStart": "2026-12-30",
+   "announceDate": "2027-01-06",
+   "competition": {
+    "capacity": 5,
+    "applicants": 0
+   },
+   "url": "https://dinnerqueen.net/taste/1727039",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-30",
+   "checkedAt": "2026-12-30",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능"
+  },
+  {
+   "id": "exp-dinnerqueen-findpeter-15-clip",
+   "title": "[인천 서구][클립] 투파인드피터 검단신도시점 15차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "서구 원당동 1043-5",
+   "summary": "3만원 식사권(전 메뉴 이용가능)",
+   "highlights": [
+    "클립 모집 5명 · 신청 1명 (0.2:1)",
+    "네이버 클립 20초 이상 · 장소(플레이스) 버튼 필수 · 나레이션 또는 자막 필수 · #검단신도시맛집 #검단파스타 #검단신도시파스타",
+    "체험 시간 평일, 주말 18:00 ~ 23:00 · 휴무 연중무휴 / 12/24 ~ 12/27 체험 불가 · 예약 없이 방문",
+    "신청 12.30~2027.01.05 · 발표 1.6 · 후기 1.7~1.21"
+   ],
+   "channel": "클립·방문형",
+   "condition": "추가금액 본인부담, 2인 기준 1팀 · 평일, 주말 18:00 ~ 23:00 가능한 체험입니다",
+   "deadline": "2027-01-05",
+   "applyStart": "2026-12-30",
+   "announceDate": "2027-01-06",
+   "competition": {
+    "capacity": 5,
+    "applicants": 1
+   },
+   "url": "https://dinnerqueen.net/taste/1727040",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-30",
+   "checkedAt": "2026-12-30",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능",
+   "alsoSee": [
+    {
+     "name": "릴스 회차",
+     "url": "https://dinnerqueen.net/taste/1727041"
+    }
+   ]
+  },
+  {
+   "id": "exp-dinnerqueen-findpeter-15-rls",
+   "title": "[인천 서구][릴스] 투파인드피터 검단신도시점 15차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "서구 원당동 1043-5",
+   "summary": "3만원 식사권(전 메뉴 이용가능)",
+   "highlights": [
+    "릴스 모집 5명 · 신청 0명 (0:1)",
+    "인스타그램 릴스 30초~50초 · 나레이션 또는 자막 필수 · #검단신도시맛집 #검단파스타 #검단신도시파스타",
+    "체험 시간 평일, 주말 18:00 ~ 23:00 · 휴무 연중무휴 / 12/24 ~ 12/27 체험 불가 · 예약 없이 방문",
+    "신청 12.30~2027.01.05 · 발표 1.6 · 후기 1.7~1.21"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "추가금액 본인부담, 2인 기준 1팀 · 평일, 주말 18:00 ~ 23:00 가능한 체험입니다",
+   "deadline": "2027-01-05",
+   "applyStart": "2026-12-30",
+   "announceDate": "2027-01-06",
+   "competition": {
+    "capacity": 5,
+    "applicants": 0
+   },
+   "url": "https://dinnerqueen.net/taste/1727041",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-30",
+   "checkedAt": "2026-12-30",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능",
+   "alsoSee": [
+    {
+     "name": "클립 회차",
+     "url": "https://dinnerqueen.net/taste/1727040"
+    }
+   ]
+  },
+  {
+   "id": "exp-reviewnote-sokcho-squid-bupyeong",
+   "title": "[인천 부평구] 속초오징어어시장 부평역점",
+   "provider": "리뷰노트",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "부평구",
+   "summary": "(대방어+광어) 또는 (대방어+우럭) 3인 세트 중 선택 (포인트 5만 원)",
+   "highlights": [
+    "모집 5명 · 신청 30명 (6:1)",
+    "릴스 후기 · 방문형",
+    "신청 2027.01.08까지 · 인천 부평구"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "리뷰노트 로그인 후 신청 · 3인 세트 기준 · 추가 주문은 본인 결제",
+   "deadline": "2027-01-08",
+   "competition": {
+    "capacity": 5,
+    "applicants": 30
+   },
+   "url": "https://www.reviewnote.co.kr/campaigns/1618418",
+   "linkType": "origin",
+   "sourceName": "리뷰노트 캠페인",
+   "listedAt": "2026-12-30",
+   "checkedAt": "2026-12-30",
+   "image": "https://firebasestorage.googleapis.com/v0/b/reviewnote-e92d9.appspot.com/o/campaigns%2F0b66f146-4965-4512-82e4-95ac0963e959?alt=media",
+   "imageCredit": "리뷰노트"
+  },
+  {
+   "id": "exp-reviewnote-donkatsu-bros-songdo",
+   "title": "[인천 연수구] 돈까스브로스 송도라이크홈점",
+   "provider": "리뷰노트",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "연수구",
+   "summary": "2.5만 원 식사권 (포인트 5만 원)",
+   "highlights": [
+    "모집 3명 · 신청 52명 (17.3:1)",
+    "릴스 후기 · 방문형",
+    "신청 2027.01.08까지 · 인천 연수구"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "리뷰노트 로그인 후 신청 · 초과 금액은 본인 결제",
+   "deadline": "2027-01-08",
+   "competition": {
+    "capacity": 3,
+    "applicants": 52
+   },
+   "url": "https://www.reviewnote.co.kr/campaigns/1618538",
+   "linkType": "origin",
+   "sourceName": "리뷰노트 캠페인",
+   "listedAt": "2026-12-30",
+   "checkedAt": "2026-12-30",
+   "image": "https://firebasestorage.googleapis.com/v0/b/reviewnote-e92d9.appspot.com/o/campaigns%2F200a373d-0a5b-4d60-a634-29abbb8098ae?alt=media",
+   "imageCredit": "리뷰노트"
+  },
+  {
+   "id": "exp-reviewnote-horang-mara-bupyeong",
+   "title": "[인천 부평구] 호랑마라 부평점",
+   "provider": "리뷰노트",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "부평구",
+   "summary": "로제마라샹궈·마라탕·마라샹궈 중 2만 원 상당 + 사이드(꿔바로우·크림새우) 1종 (포인트 5만 원)",
+   "highlights": [
+    "모집 3명 · 신청 42명 (14:1)",
+    "릴스 후기 · 방문형",
+    "신청 2027.01.08까지 · 인천 부평구"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "리뷰노트 로그인 후 신청 · 초과 금액은 본인 결제",
+   "deadline": "2027-01-08",
+   "competition": {
+    "capacity": 3,
+    "applicants": 42
+   },
+   "url": "https://www.reviewnote.co.kr/campaigns/1619170",
+   "linkType": "origin",
+   "sourceName": "리뷰노트 캠페인",
+   "listedAt": "2026-12-30",
+   "checkedAt": "2026-12-30",
+   "image": "https://firebasestorage.googleapis.com/v0/b/reviewnote-e92d9.appspot.com/o/campaigns%2Fed92e005-ae34-4263-bdb6-d90389e1db5a?alt=media",
+   "imageCredit": "리뷰노트"
+  },
+  {
+   "id": "sub-cheonan-lacrewon-lotto",
+   "title": "더샵 천안라크원 무순위 (충남 천안 458세대)",
+   "provider": "신한자산신탁 주식회사",
+   "category": "지원금·청약",
+   "region": "충남",
+   "regionDetail": "천안시 서북구 부대동 354번지 일원",
+   "summary": "전용 84A 181세대·84B 149세대·118 128세대 · 5억 2,560만~9억 3,560만 원 · 2030년 2월 입주 예정",
+   "highlights": [
+    "무순위 접수 2027.1.4 09:00~17:30 · 발표 1.7 · 계약 1.9",
+    "공고일(2026.12.30) 현재 충청남도·대전광역시·세종특별자치시 거주 무주택세대구성원 · 청약통장 불필요",
+    "재당첨 제한 없음 · 전매 제한 없음 · 거주의무 없음 · 비규제지역",
+    "계약금 5% · 중도금 60%(6회) · 잔금 35% · 예비입주자 900% 추첨"
+   ],
+   "channel": "청약홈 (인터넷·모바일)",
+   "condition": "공고일(2026.12.30) 현재 충청남도·대전광역시·세종특별자치시 거주 무주택세대구성원 (청약통장 불필요 · 외국인 불가)",
+   "deadline": "2027-01-04",
+   "deadlineNote": "무순위 접수 마감 (당일 17:30까지)",
+   "applyStart": "2027-01-04",
+   "announceDate": "2027-01-07",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910333&pblancNo=2026910333",
+   "linkType": "origin",
+   "sourceName": "청약홈 공고 (주택관리번호 2026910333)",
+   "listedAt": "2026-12-30",
+   "checkedAt": "2026-12-30",
+   "note": "지하 2층·지상 최고 37층 10개동 총 1,290세대 중 임대 258세대를 뺀 일반분양 1,032세대의 잔여 458세대입니다. 최초 입주자모집공고(2026.11.19) 당시 1·2순위가 마감된 주택형의 미계약 세대를 다시 공급합니다. 주택형별 분양가는 84A 5억 3,890만~6억 7,870만 원, 84B 5억 2,560만~6억 6,180만 원, 118 8억 2,560만~9억 3,560만 원이고, 계약금은 5%입니다. 청약은 청약홈 인터넷·모바일로만 받고 서류 접수·계약은 2027.1.9 하루입니다. 분양문의 1600-6833."
   }
  ]
 }
