@@ -1,8 +1,768 @@
 {
  "schemaVersion": 1,
- "asOfDate": "2026-12-30",
- "generatedAt": "2026-12-30T07:25:00+09:00",
+ "asOfDate": "2026-12-31",
+ "generatedAt": "2026-12-31T07:25:00+09:00",
  "items": [
+  {
+   "id": "sub-guri-galmae-umi-s1",
+   "title": "구리갈매역세권 S-1블록 우미 린 더 시그니처 (경기 구리 734세대)",
+   "provider": "구리갈매에스원피에프브이㈜ · 우미건설㈜",
+   "category": "지원금·청약",
+   "region": "경기",
+   "regionDetail": "구리시 구리갈매역세권 공공주택지구 S1BL",
+   "summary": "전용 84·101·111㎡ 734세대(일반 412·특별 322) · 최고 7억 9,500만~9억 1,300만 원 · 2029년 11월 입주 예정",
+   "highlights": [
+    "특별공급 2027.1.11 · 1순위 1.12 · 2순위 1.13 (청약홈 인터넷)",
+    "당첨자 발표 1.19 · 서류 1.21~25 · 계약 2.1~4",
+    "구리시 2년 이상(2024.12.30 이전부터) 거주 우선 · 경기도 2년 이상 · 경기도 2년 미만 및 서울·인천 거주자 신청 가능",
+    "투기과열지구·청약과열지역 · 재당첨 10년 · 전매 3년 · 거주의무 3년 · 토지거래허가구역"
+   ],
+   "channel": "청약홈 (인터넷)",
+   "condition": "공고일(2026.12.30) 현재 구리시 2년 이상 계속 거주자 우선 · 경기도 2년 이상 · 경기도 2년 미만 및 서울·인천 거주자 (투기과열지구)",
+   "deadline": "2027-01-13",
+   "deadlineNote": "2순위 접수 마감 (1순위 1.12 · 특별공급 1.11)",
+   "applyStart": "2027-01-11",
+   "announceDate": "2027-01-19",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000647&pblancNo=2026000647",
+   "linkType": "origin",
+   "alsoSee": [
+    {
+     "name": "분양 홈페이지",
+     "url": "https://gg1.lynn.co.kr/"
+    }
+   ],
+   "sourceName": "청약홈 공고 (주택관리번호 2026000647)",
+   "listedAt": "2026-12-31",
+   "checkedAt": "2026-12-31",
+   "note": "전용 84㎡ 367세대(84A 167·84B 145·84C 55), 101㎡ 350세대(101A 198·101B 152), 111㎡ 17세대예요. 특별공급은 다자녀 73·신혼부부 55·생애최초 62·노부모부양 22·신생아 36·기관추천 36·기타 38세대예요. 구리시는 토지거래허가구역이라 최초 공급 이후 소유권을 이전할 때 허가가 필요해요. 분양문의 031-528-1007."
+  },
+  {
+   "id": "sub-goyang-changneung-s2-public",
+   "title": "고양창릉지구 S-2블록 공공분양주택 (경기 고양 773세대)",
+   "provider": "LH 한국토지주택공사 경기북부지역본부",
+   "category": "지원금·청약",
+   "region": "경기",
+   "regionDetail": "고양시 덕양구 도내동 일원 고양창릉 공공주택지구 S-2블록",
+   "summary": "전용 59·84㎡ 773세대(일반 193·특별 579·이주대책 1) · 최고 6억 290만~8억 6,703만 원 · 2030년 1월 입주 예정",
+   "highlights": [
+    "특별공급 2027.1.25 10:00~17:00 · 일반공급(우선·추첨)·신생아 우선공급 1.26 10:00~1.27 17:00 (LH 청약플러스 인터넷)",
+    "당첨자 발표 2.17 · 서류 2.21~27 · 계약 5.17~22",
+    "고양시 1년 이상(2025.12.30 이전부터) 거주자 우선 · 수도권(서울·인천·경기) 거주 성년자 무주택세대구성원",
+    "재당첨 10년 · 전매 3년 · 거주의무 3년 · 분양가상한제 · 59㎡ 526세대·84㎡ 247세대"
+   ],
+   "channel": "LH 청약플러스 (인터넷)",
+   "condition": "공고일(2026.12.30) 현재 수도권 거주 성년자 무주택세대구성원 · 고양시 1년 이상 거주자 우선 (고양시 1년 미만·수도권 거주자는 입주자선정 대상에서 제외될 수 있음)",
+   "deadline": "2027-01-27",
+   "deadlineNote": "일반공급 접수 마감 (특별공급 1.25)",
+   "applyStart": "2027-01-25",
+   "announceDate": "2027-02-17",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000656&pblancNo=2026000656",
+   "linkType": "origin",
+   "alsoSee": [
+    {
+     "name": "LH 청약플러스 공고문",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?aisTpCd=05&ccrCnntSysDsCd=02&mi=1027&panId=0000061244&uppAisTpCd=05"
+    }
+   ],
+   "sourceName": "청약홈 공고 (주택관리번호 2026000656)",
+   "listedAt": "2026-12-31",
+   "checkedAt": "2026-12-31",
+   "note": "S-2블록은 공공분양 773세대와 지분적립형 분양주택 284세대가 함께 있는 혼합 단지예요. 주택형은 59.9300D 424(일반 98·특별 326)·59.4400E 102(25·77)·84.5100B 95(27·68)·84.9500C 35(13·22)·84.9600D 117(30·87)세대예요. 전 세대 발코니 확장형이에요. 주택전시관(파주시 가람로116번길 111 LH 고양파주 주택전시관)은 2027.1.16~24 관람할 수 있고 1.4 10:00부터 lh-gcS2.co.kr에서 사전예약을 받아요. 분양문의 031-943-2230 · LH 콜센터 1600-1004."
+  },
+  {
+   "id": "sub-goyang-changneung-s2-equity",
+   "title": "고양창릉지구 S-2블록 지분적립형 분양주택 (경기 고양 284세대)",
+   "provider": "LH 한국토지주택공사 경기북부지역본부",
+   "category": "지원금·청약",
+   "region": "경기",
+   "regionDetail": "고양시 덕양구 도내동 일원 고양창릉 공공주택지구 S-2블록",
+   "summary": "전용 59·84㎡ 284세대(일반 90·특별 194) · 최고 5억 9,668만~8억 4,208만 원 · 최초 지분 25%로 입주 후 20년간 지분 적립",
+   "highlights": [
+    "특별공급(청년·다자녀·신혼부부·생애최초·노부모부양·신생아) 2027.1.25 10:00~17:00 · 일반공급(우선·추첨)·신생아 우선공급 1.26 10:00~1.27 17:00",
+    "당첨자 발표 2.18 · 서류 2.21~22(전자)·2.25~27(현장) · 계약 6.16~18",
+    "최초 지분 25% 취득 후 4년마다 15%씩 5회 추가 취득 · LH 지분 임대료는 인근 전세의 80% × 공공지분 비율",
+    "고양시 1년 이상(2025.12.30 이전) 우선 · 경기도 6개월 이상(2026.06.30 이전) 거주 · 비규제지역 · 전매 10년 · 거주의무 5년"
+   ],
+   "channel": "LH 청약플러스 (인터넷)",
+   "condition": "공고일(2026.12.30) 현재 경기도 거주 성년자 무주택세대구성원 · 고양시 1년 이상 거주자 우선 · 경기도 6개월 미만 및 서울·인천 거주자도 신청 가능 (비규제지역)",
+   "deadline": "2027-01-27",
+   "deadlineNote": "일반공급 접수 마감 (특별공급 1.25)",
+   "applyStart": "2027-01-25",
+   "announceDate": "2027-02-18",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000655&pblancNo=2026000655",
+   "linkType": "origin",
+   "alsoSee": [
+    {
+     "name": "LH 청약플러스 공고문",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?aisTpCd=05&ccrCnntSysDsCd=02&mi=1027&panId=0000061242&uppAisTpCd=05"
+    }
+   ],
+   "sourceName": "청약홈 공고 (주택관리번호 2026000655)",
+   "listedAt": "2026-12-31",
+   "checkedAt": "2026-12-31",
+   "note": "3기 신도시에서 처음 나오는 지분적립형 분양주택이에요. 입주 때 25%만 내고 나머지 지분은 4년마다 15%씩 나눠 사들이며, LH가 가진 지분에는 인근 유사 단지 전세 평균의 80%에 공공지분 비율을 곱한 임대료를 내요. 지분 취득은 의무여서 예정 회차에 내지 않으면 계약이 해제될 수 있고, 회차마다 최대 1년 유예할 수 있어요. 관련 대출 상품은 없어요. 주택형은 59.9300A 131·59.4100B 24·59.9200C 75·84.9800A 54세대예요. 문의 031-943-2230 · 1600-1004."
+  },
+  {
+   "id": "sub-ansan-singil2-a1-newlywed",
+   "title": "안산신길2 A-1블록 신혼희망타운 본청약 (경기 안산 280세대)",
+   "provider": "LH 한국토지주택공사 경기남부지역본부",
+   "category": "지원금·청약",
+   "region": "경기",
+   "regionDetail": "안산시 단원구 신길동 일원 안산신길2 공공주택지구 A-1블록",
+   "summary": "전용 55㎡ 280세대(55A 215·55B 65) · 최고 4억 5,906만~4억 5,914만 원 · 2030년 4월 입주 예정",
+   "highlights": [
+    "사전청약 당첨자 2027.1.11 10:00~12 17:00 · 예비신혼부부·신혼부부·한부모가족 1.18 10:00~19 17:00 (LH 청약플러스 인터넷)",
+    "당첨자 발표 1.29 · 서류 2.12~14 · 계약 5.19~21",
+    "신혼부부(혼인 7년 이내 또는 6세 이하 자녀)·예비신혼부부·한부모가족(6세 이하 자녀) · 수도권 거주 무주택세대구성원",
+    "안산시 1년 이상(2025.12.30 이전) 거주 우선 · 재당첨 10년 · 전매 3년 · 거주의무 3년 · 분양가상한제"
+   ],
+   "channel": "LH 청약플러스 (인터넷)",
+   "condition": "공고일(2026.12.30) 현재 수도권 거주 신혼부부·예비신혼부부·한부모가족 무주택세대구성원 (안산시 1년 이상 거주자 우선 · 소득·자산 요건 충족)",
+   "deadline": "2027-01-19",
+   "deadlineNote": "본청약 접수 마감 (사전청약 당첨자는 1.12까지)",
+   "applyStart": "2027-01-11",
+   "announceDate": "2027-01-29",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026820016&pblancNo=2026820016",
+   "linkType": "origin",
+   "alsoSee": [
+    {
+     "name": "LH 청약플러스 공고문",
+     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?aisTpCd=05&ccrCnntSysDsCd=02&mi=1027&panId=0000061243&uppAisTpCd=05"
+    }
+   ],
+   "sourceName": "청약홈 공고 (주택관리번호 2026820016)",
+   "listedAt": "2026-12-31",
+   "checkedAt": "2026-12-31",
+   "note": "안산신길2 A-1블록 536호 중 신혼희망타운 공공분양은 357세대(사전청약 당첨자 77세대 + 이번 본청약 280세대)이고 나머지 179호는 행복주택으로 공급해요. 8~25층 9개동, 전 세대 발코니 확장형이에요. 주택전시관은 수원시 권선구 금곡동 1149 LH 수원주택전시관 2관이고, 사전청약 당첨자 사전관람은 2027.1.2 하루예요. 문의 031-297-5229 · 1600-1004."
+  },
+  {
+   "id": "exp-dinnerqueen-okrepe-songdo-14-clip",
+   "title": "[인천 연수][클립] 오크레페 인천송도점 14차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "연수구 송도동 29-8",
+   "summary": "크레페 류 1개 + 갈레트 류 1개 + 음료 2잔 식사권",
+   "highlights": [
+    "클립 모집 1명 · 신청 1명 (1:1)",
+    "네이버 클립 20초 이상 · 장소(플레이스) 버튼 필수 · 나레이션 또는 자막 필수 · #송도카페 #송도디저트카페 #송도크레페",
+    "체험 시간 화~일 11:00~20:00 · 휴무 월요일 체험 불가 · 예약 필수",
+    "신청 12.31~2027.01.06 · 발표 1.7 · 후기 1.8~1.22"
+   ],
+   "channel": "클립·방문형",
+   "condition": "추가금액 본인부담, 2인 기준 1팀 · 화~일 11:00~20:00 가능한 체험입니다",
+   "deadline": "2027-01-06",
+   "applyStart": "2026-12-31",
+   "announceDate": "2027-01-07",
+   "competition": {
+    "capacity": 1,
+    "applicants": 1
+   },
+   "url": "https://dinnerqueen.net/taste/1728060",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-31",
+   "checkedAt": "2026-12-31",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능",
+   "alsoSee": [
+    {
+     "name": "릴스 회차",
+     "url": "https://dinnerqueen.net/taste/1728061"
+    }
+   ]
+  },
+  {
+   "id": "exp-dinnerqueen-okrepe-songdo-14-rls",
+   "title": "[인천 연수][릴스] 오크레페 인천송도점 14차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "연수구 송도동 29-8",
+   "summary": "크레페 류 1개 + 갈레트 류 1개 + 음료 2잔 식사권",
+   "highlights": [
+    "릴스 모집 2명 · 신청 1명 (0.5:1)",
+    "인스타그램 릴스 30초~50초 · 나레이션 또는 자막 필수 · #송도카페 #송도디저트카페 #송도크레페",
+    "체험 시간 화~일 11:00~20:00 · 휴무 월요일 체험 불가 · 예약 필수",
+    "신청 12.31~2027.01.06 · 발표 1.7 · 후기 1.8~1.22"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "추가금액 본인부담, 2인 기준 1팀 · 화~일 11:00~20:00 가능한 체험입니다",
+   "deadline": "2027-01-06",
+   "applyStart": "2026-12-31",
+   "announceDate": "2027-01-07",
+   "competition": {
+    "capacity": 2,
+    "applicants": 1
+   },
+   "url": "https://dinnerqueen.net/taste/1728061",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-31",
+   "checkedAt": "2026-12-31",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능",
+   "alsoSee": [
+    {
+     "name": "클립 회차",
+     "url": "https://dinnerqueen.net/taste/1728060"
+    }
+   ]
+  },
+  {
+   "id": "exp-dinnerqueen-pizza257-univ-18-clip",
+   "title": "[인천 연수][클립] 피자257 인천대입구역점 18차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "연수구 송도동 8-10",
+   "summary": "마르게리타, 페페로니, 고르곤졸라, 콰트로치즈, 머쉬룸 중 택1 + 병맥주 or 콜라",
+   "highlights": [
+    "클립 모집 10명 · 신청 0명 (0:1)",
+    "네이버 클립 20초 이상 · 장소(플레이스) 버튼 필수 · 나레이션 또는 자막 필수 · #송도화덕피자 #송도피자 #송도포스코타워",
+    "체험 시간 16:00~21:00 · 휴무 매주 월요일 · 예약 필수",
+    "신청 12.31~2027.01.06 · 발표 1.7 · 후기 1.8~1.22"
+   ],
+   "channel": "클립·방문형",
+   "condition": "추가금액 본인부담, 2인 기준 1팀 · 성인 2인 방문 필수입니다 · 16:00~21:00 가능한 체험입니다",
+   "deadline": "2027-01-06",
+   "applyStart": "2026-12-31",
+   "announceDate": "2027-01-07",
+   "competition": {
+    "capacity": 10,
+    "applicants": 0
+   },
+   "url": "https://dinnerqueen.net/taste/1728076",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-31",
+   "checkedAt": "2026-12-31",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능",
+   "alsoSee": [
+    {
+     "name": "릴스 회차",
+     "url": "https://dinnerqueen.net/taste/1728077"
+    },
+    {
+     "name": "블로그 회차",
+     "url": "https://dinnerqueen.net/taste/1728079"
+    }
+   ]
+  },
+  {
+   "id": "exp-dinnerqueen-pizza257-univ-18-rls",
+   "title": "[인천 연수][릴스] 피자257 인천대입구역점 18차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "연수구 송도동 8-10",
+   "summary": "마르게리타, 페페로니, 고르곤졸라, 콰트로치즈, 머쉬룸 중 택1 + 병맥주 or 콜라",
+   "highlights": [
+    "릴스 모집 10명 · 신청 0명 (0:1)",
+    "인스타그램 릴스 30초~50초 · 나레이션 또는 자막 필수 · #송도화덕피자 #송도피자 #송도포스코타워",
+    "체험 시간 16:00~21:00 · 휴무 매주 월요일 · 예약 필수",
+    "신청 12.31~2027.01.06 · 발표 1.7 · 후기 1.8~1.22"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "추가금액 본인부담, 2인 기준 1팀 · 성인 2인 방문 필수입니다 · 16:00~21:00 가능한 체험입니다",
+   "deadline": "2027-01-06",
+   "applyStart": "2026-12-31",
+   "announceDate": "2027-01-07",
+   "competition": {
+    "capacity": 10,
+    "applicants": 0
+   },
+   "url": "https://dinnerqueen.net/taste/1728077",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-31",
+   "checkedAt": "2026-12-31",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능",
+   "alsoSee": [
+    {
+     "name": "클립 회차",
+     "url": "https://dinnerqueen.net/taste/1728076"
+    },
+    {
+     "name": "블로그 회차",
+     "url": "https://dinnerqueen.net/taste/1728079"
+    }
+   ]
+  },
+  {
+   "id": "exp-dinnerqueen-pizza257-univ-18-blog",
+   "title": "[인천 연수] 피자257 인천대입구역점 18차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "연수구 송도동 8-10",
+   "summary": "마르게리타, 페페로니, 고르곤졸라, 콰트로치즈, 머쉬룸 중 택1 + 병맥주 or 콜라",
+   "highlights": [
+    "블로그 모집 10명 · 신청 2명 (0.2:1)",
+    "블로그 1,000자↑ · 사진 15장 이상 · 네이버 지도 필수",
+    "체험 시간 16:00~21:00 · 휴무 매주 월요일 · 예약 필수",
+    "신청 12.31~2027.01.06 · 발표 1.7 · 후기 1.8~1.22"
+   ],
+   "channel": "블로그·방문형",
+   "condition": "추가금액 본인부담, 2인 기준 1팀 · 성인 2인 방문 필수입니다 · 16:00~21:00 가능한 체험입니다",
+   "deadline": "2027-01-06",
+   "applyStart": "2026-12-31",
+   "announceDate": "2027-01-07",
+   "competition": {
+    "capacity": 10,
+    "applicants": 2
+   },
+   "url": "https://dinnerqueen.net/taste/1728079",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-31",
+   "checkedAt": "2026-12-31",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능",
+   "alsoSee": [
+    {
+     "name": "클립 회차",
+     "url": "https://dinnerqueen.net/taste/1728076"
+    },
+    {
+     "name": "릴스 회차",
+     "url": "https://dinnerqueen.net/taste/1728077"
+    }
+   ]
+  },
+  {
+   "id": "exp-dinnerqueen-dosirak-15-clip",
+   "title": "[인천 계양][배달][클립] 도시락특공대 15차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "계양구 임학동 69-1",
+   "summary": "3만2천원 상당의 식사권 (도시락 2인분 & 샐러드 2인분)",
+   "highlights": [
+    "클립 모집 7명 · 신청 0명 (0:1)",
+    "네이버 클립 20초 이상 · 장소(플레이스) 버튼 필수 · 나레이션 또는 자막 필수 · #직장인도시락 #점심도시락배달 #인천도시락배달",
+    "체험 시간 평일 : 09시 30분 ~ 12시 30분 · 주말 체험 불가 · 휴무 주말 및 공휴일 · 예약 필수",
+    "신청 12.31~2027.01.06 · 발표 1.7 · 후기 1.8~1.22"
+   ],
+   "channel": "클립·배달형",
+   "condition": "추가금액 본인부담, 1인 기준 1팀 · 배달 체험이오니 문자 예약 시 주소 필히 기재해주세요! · 평일 : 09시 30분 ~ 12시 30분 · 주말 체험 불가 배달 가능한 체험입니다",
+   "deadline": "2027-01-06",
+   "applyStart": "2026-12-31",
+   "announceDate": "2027-01-07",
+   "competition": {
+    "capacity": 7,
+    "applicants": 0
+   },
+   "url": "https://dinnerqueen.net/taste/1728362",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-31",
+   "checkedAt": "2026-12-31",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능",
+   "alsoSee": [
+    {
+     "name": "릴스 회차",
+     "url": "https://dinnerqueen.net/taste/1728363"
+    },
+    {
+     "name": "블로그 회차",
+     "url": "https://dinnerqueen.net/taste/1728364"
+    }
+   ]
+  },
+  {
+   "id": "exp-dinnerqueen-dosirak-15-rls",
+   "title": "[인천 계양][배달][릴스] 도시락특공대 15차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "계양구 임학동 69-1",
+   "summary": "3만2천원 상당의 식사권 (도시락 2인분 & 샐러드 2인분)",
+   "highlights": [
+    "릴스 모집 7명 · 신청 0명 (0:1)",
+    "인스타그램 릴스 30초~50초 · 나레이션 또는 자막 필수 · #직장인도시락 #점심도시락배달 #인천도시락배달",
+    "체험 시간 평일 : 09시 30분 ~ 12시 30분 · 주말 체험 불가 · 휴무 주말 및 공휴일 · 예약 필수",
+    "신청 12.31~2027.01.06 · 발표 1.7 · 후기 1.8~1.22"
+   ],
+   "channel": "릴스·배달형",
+   "condition": "추가금액 본인부담, 1인 기준 1팀 · 배달 체험이오니 문자 예약 시 주소 필히 기재해주세요! · 평일 : 09시 30분 ~ 12시 30분 · 주말 체험 불가 배달 가능한 체험입니다",
+   "deadline": "2027-01-06",
+   "applyStart": "2026-12-31",
+   "announceDate": "2027-01-07",
+   "competition": {
+    "capacity": 7,
+    "applicants": 0
+   },
+   "url": "https://dinnerqueen.net/taste/1728363",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-31",
+   "checkedAt": "2026-12-31",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능",
+   "alsoSee": [
+    {
+     "name": "클립 회차",
+     "url": "https://dinnerqueen.net/taste/1728362"
+    },
+    {
+     "name": "블로그 회차",
+     "url": "https://dinnerqueen.net/taste/1728364"
+    }
+   ]
+  },
+  {
+   "id": "exp-dinnerqueen-dosirak-15-blog",
+   "title": "[인천 계양][배달] 도시락특공대 15차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "계양구 임학동 69-1",
+   "summary": "3만2천원 상당의 식사권 (도시락 2인분 & 샐러드 2인분)",
+   "highlights": [
+    "블로그 모집 7명 · 신청 2명 (0.3:1)",
+    "블로그 1,000자↑ · 사진 15장 이상 · 네이버 지도 필수",
+    "체험 시간 평일 : 09시 30분 ~ 12시 30분 · 주말 체험 불가 · 휴무 주말 및 공휴일 · 예약 필수",
+    "신청 12.31~2027.01.06 · 발표 1.7 · 후기 1.8~1.22"
+   ],
+   "channel": "블로그·배달형",
+   "condition": "추가금액 본인부담, 1인 기준 1팀 · 배달 체험이오니 문자 예약 시 주소 필히 기재해주세요! · 평일 : 09시 30분 ~ 12시 30분 · 주말 체험 불가 배달 가능한 체험입니다",
+   "deadline": "2027-01-06",
+   "applyStart": "2026-12-31",
+   "announceDate": "2027-01-07",
+   "competition": {
+    "capacity": 7,
+    "applicants": 2
+   },
+   "url": "https://dinnerqueen.net/taste/1728364",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-31",
+   "checkedAt": "2026-12-31",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능",
+   "alsoSee": [
+    {
+     "name": "클립 회차",
+     "url": "https://dinnerqueen.net/taste/1728362"
+    },
+    {
+     "name": "릴스 회차",
+     "url": "https://dinnerqueen.net/taste/1728363"
+    }
+   ]
+  },
+  {
+   "id": "exp-dinnerqueen-thecrab-2-rls",
+   "title": "[인천 미추홀][릴스] 더크랩마켓 킹크랩 보일링씨푸드 2차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "미추홀구 주안동 1418-49",
+   "summary": "랍스터 보일링씨푸드 커플세트 (8만원 상당 체험권)",
+   "highlights": [
+    "릴스 모집 1명 · 신청 5명 (5:1)",
+    "인스타그램 릴스 30초~50초 · 나레이션 또는 자막 필수 · #주안역맛집 #인천랍스터 #인천보일링씨푸드",
+    "체험 시간 매일 15:00~22:00 · 휴무 연중무휴 · 예약 필수",
+    "신청 12.31~2027.01.06 · 발표 1.7 · 후기 1.8~1.22"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "추가금액 본인부담 · 픽업 체험입니다 · 매일 15:00~22:00 가능한 체험입니다",
+   "deadline": "2027-01-06",
+   "applyStart": "2026-12-31",
+   "announceDate": "2027-01-07",
+   "competition": {
+    "capacity": 1,
+    "applicants": 5
+   },
+   "url": "https://dinnerqueen.net/taste/1728393",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-31",
+   "checkedAt": "2026-12-31",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능",
+   "alsoSee": [
+    {
+     "name": "블로그 회차",
+     "url": "https://dinnerqueen.net/taste/1728404"
+    }
+   ]
+  },
+  {
+   "id": "exp-dinnerqueen-thecrab-2-blog",
+   "title": "[인천 미추홀] 더크랩마켓 킹크랩 보일링씨푸드 2차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "미추홀구 주안동 1418-49",
+   "summary": "랍스터 보일링씨푸드 커플세트 (8만원 상당 체험권)",
+   "highlights": [
+    "블로그 모집 1명 · 신청 27명 (27:1)",
+    "블로그 1,000자↑ · 사진 15장 이상 · 네이버 지도 필수",
+    "체험 시간 매일 15:00~22:00 · 휴무 연중무휴 · 예약 필수",
+    "신청 12.31~2027.01.06 · 발표 1.7 · 후기 1.8~1.22"
+   ],
+   "channel": "블로그·방문형",
+   "condition": "추가금액 본인부담 · 픽업 체험입니다 · 매일 15:00~22:00 가능한 체험입니다",
+   "deadline": "2027-01-06",
+   "applyStart": "2026-12-31",
+   "announceDate": "2027-01-07",
+   "competition": {
+    "capacity": 1,
+    "applicants": 27
+   },
+   "url": "https://dinnerqueen.net/taste/1728404",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-31",
+   "checkedAt": "2026-12-31",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능",
+   "alsoSee": [
+    {
+     "name": "릴스 회차",
+     "url": "https://dinnerqueen.net/taste/1728393"
+    }
+   ]
+  },
+  {
+   "id": "exp-dinnerqueen-satto-jokbal-68-blog",
+   "title": "[인천 계양] 족이맛있는사또족발 68차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "계양구 계산동 1081-4 유연프라자",
+   "summary": "(5만 6천원 상당) 반반스페셜(小) 제공",
+   "highlights": [
+    "블로그 모집 1명 · 신청 6명 (6:1)",
+    "블로그 1,000자↑ · 사진 15장 이상 · 네이버 지도 필수",
+    "체험 시간 월~토 16:30~21:00 · 휴무 일요일 · 예약 필수",
+    "신청 12.31~2027.01.06 · 발표 1.7 · 후기 1.8~1.22"
+   ],
+   "channel": "블로그·방문형",
+   "condition": "추가금액 본인부담, 2인 기준 1팀 · 월~토 16:30~21:00 가능한 체험입니다",
+   "deadline": "2027-01-06",
+   "applyStart": "2026-12-31",
+   "announceDate": "2027-01-07",
+   "competition": {
+    "capacity": 1,
+    "applicants": 6
+   },
+   "url": "https://dinnerqueen.net/taste/1728592",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-31",
+   "checkedAt": "2026-12-31",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능"
+  },
+  {
+   "id": "exp-dinnerqueen-sudaum-hair-46-blog",
+   "title": "[인천 미추홀] 수다움헤어 46차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "미추홀구 용현동 690",
+   "summary": "여자 커트 or 남자 커트 (남자 다운펌 +1만원)",
+   "highlights": [
+    "블로그 모집 6명 · 신청 0명 (0:1)",
+    "블로그 1,000자↑ · 사진 15장 이상 · 네이버 지도 필수 · #인천용현동미용실 #숭의역미용실 #용현동미용실",
+    "체험 시간 평일 11:00~18:00 · 휴무 주말, 공휴일 체험불가 · 예약 필수",
+    "신청 12.31~2027.01.06 · 발표 1.7 · 후기 1.8~1.22"
+   ],
+   "channel": "블로그·방문형",
+   "condition": "여자 샴푸 추가금 발생합니다 · 네이버 예약 시, 예약금 만원 있으며, 방문 시 환불해드립니다 · 평일 11:00~18:00 가능한 체험입니다",
+   "deadline": "2027-01-06",
+   "applyStart": "2026-12-31",
+   "announceDate": "2027-01-07",
+   "competition": {
+    "capacity": 6,
+    "applicants": 0
+   },
+   "url": "https://dinnerqueen.net/taste/1728665",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-31",
+   "checkedAt": "2026-12-31",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능"
+  },
+  {
+   "id": "exp-dinnerqueen-pureunnongjang-14-clip",
+   "title": "[인천 부평][클립] 푸른농장 정육식당 14차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "부평구 부평동 115-20",
+   "summary": "5만원 식사권",
+   "highlights": [
+    "클립 모집 1명 · 신청 4명 (4:1)",
+    "네이버 클립 20초 이상 · 장소(플레이스) 버튼 필수 · 나레이션 또는 자막 필수 · #부평한우 #부흥오거리맛집 #부평시장역맛집",
+    "체험 시간 매일 12:00~22:00 · 휴무 연중무휴 · 예약 필수",
+    "신청 12.31~2027.01.06 · 발표 1.7 · 후기 1.8~1.22"
+   ],
+   "channel": "클립·방문형",
+   "condition": "추가금액 본인부담, 2인 기준 1팀 · 매일 12:00~22:00 가능한 체험입니다",
+   "deadline": "2027-01-06",
+   "applyStart": "2026-12-31",
+   "announceDate": "2027-01-07",
+   "competition": {
+    "capacity": 1,
+    "applicants": 4
+   },
+   "url": "https://dinnerqueen.net/taste/1728796",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-31",
+   "checkedAt": "2026-12-31",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능",
+   "alsoSee": [
+    {
+     "name": "릴스 회차",
+     "url": "https://dinnerqueen.net/taste/1728802"
+    }
+   ]
+  },
+  {
+   "id": "exp-dinnerqueen-pureunnongjang-14-rls",
+   "title": "[인천 부평][릴스] 푸른농장 정육식당 14차",
+   "provider": "디너의여왕",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "부평구 부평동 115-20",
+   "summary": "5만원 식사권",
+   "highlights": [
+    "릴스 모집 1명 · 신청 2명 (2:1)",
+    "인스타그램 릴스 · 사진 5장 이상 · 영상 1개 필수",
+    "체험 시간 매일 12:00~22:00 · 휴무 연중무휴 · 예약 필수",
+    "신청 12.31~2027.01.06 · 발표 1.7 · 후기 1.8~1.22"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "추가금액 본인부담, 2인 기준 1팀 · 매일 12:00~22:00 가능한 체험입니다",
+   "deadline": "2027-01-06",
+   "applyStart": "2026-12-31",
+   "announceDate": "2027-01-07",
+   "competition": {
+    "capacity": 1,
+    "applicants": 2
+   },
+   "url": "https://dinnerqueen.net/taste/1728802",
+   "linkType": "origin",
+   "sourceName": "디너의여왕 캠페인",
+   "listedAt": "2026-12-31",
+   "checkedAt": "2026-12-31",
+   "note": "디너의여왕 로그인 후 신청 · 동일 매장은 다른 SNS 채널에 중복 선정돼도 체험 1회만 가능",
+   "alsoSee": [
+    {
+     "name": "클립 회차",
+     "url": "https://dinnerqueen.net/taste/1728796"
+    }
+   ]
+  },
+  {
+   "id": "exp-reviewnote-private1174-namdong",
+   "title": "[인천 남동] 프라이빗1174-2",
+   "provider": "리뷰노트",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "남동구",
+   "summary": "1인) 칵테일 2잔 · 2인 이상) 칵테일 4잔",
+   "highlights": [
+    "모집 5명 · 신청 0명 (0:1)",
+    "블로그 후기 · 방문형",
+    "신청 2027.01.10까지 · 인천 남동구"
+   ],
+   "channel": "블로그·방문형",
+   "condition": "리뷰노트 로그인 후 신청 · 블로그 후기 · 방문형",
+   "deadline": "2027-01-10",
+   "competition": {
+    "capacity": 5,
+    "applicants": 0
+   },
+   "url": "https://www.reviewnote.co.kr/campaigns/1629143",
+   "linkType": "origin",
+   "sourceName": "리뷰노트 캠페인",
+   "listedAt": "2026-12-31",
+   "checkedAt": "2026-12-31",
+   "image": "https://firebasestorage.googleapis.com/v0/b/reviewnote-e92d9.appspot.com/o/reGenerateImage%2Fae151fd8-dac5-44d1-9c76-44d09aa586e9?alt=media",
+   "imageCredit": "리뷰노트"
+  },
+  {
+   "id": "exp-reviewnote-ttoi-yeonsu",
+   "title": "[인천 연수] 또이",
+   "provider": "리뷰노트",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "연수구",
+   "summary": "5만원 이용권",
+   "highlights": [
+    "모집 1명 · 신청 102명 (102:1)",
+    "릴스 후기 · 방문형",
+    "신청 2027.01.09까지 · 인천 연수구"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "리뷰노트 로그인 후 신청 · 릴스 후기 · 방문형",
+   "deadline": "2027-01-09",
+   "competition": {
+    "capacity": 1,
+    "applicants": 102
+   },
+   "url": "https://www.reviewnote.co.kr/campaigns/1621472",
+   "linkType": "origin",
+   "sourceName": "리뷰노트 캠페인",
+   "listedAt": "2026-12-31",
+   "checkedAt": "2026-12-31",
+   "image": "https://firebasestorage.googleapis.com/v0/b/reviewnote-e92d9.appspot.com/o/campaigns%2Fa824e53d-1ac3-44b5-ab61-b8fe71a2bf9d?alt=media",
+   "imageCredit": "리뷰노트"
+  },
+  {
+   "id": "exp-reviewnote-megaton-pizza-bupyeong",
+   "title": "[인천 부평] 메가톤피자펍 부평점",
+   "provider": "리뷰노트",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "부평구",
+   "summary": "4만 5천원 식사권 + 50,000포인트",
+   "highlights": [
+    "모집 3명 · 신청 15명 (5:1)",
+    "릴스 후기 · 방문형",
+    "신청 2027.01.09까지 · 인천 부평구"
+   ],
+   "channel": "릴스·방문형",
+   "condition": "리뷰노트 로그인 후 신청 · 릴스 후기 · 방문형",
+   "deadline": "2027-01-09",
+   "competition": {
+    "capacity": 3,
+    "applicants": 15
+   },
+   "url": "https://www.reviewnote.co.kr/campaigns/1622012",
+   "linkType": "origin",
+   "sourceName": "리뷰노트 캠페인",
+   "listedAt": "2026-12-31",
+   "checkedAt": "2026-12-31",
+   "image": "https://firebasestorage.googleapis.com/v0/b/reviewnote-e92d9.appspot.com/o/campaigns%2F92ac2a67-f015-48b5-9079-7c321cbd9995?alt=media",
+   "imageCredit": "리뷰노트"
+  },
+  {
+   "id": "exp-reviewnote-gyeonsaengnyang-geomdan",
+   "title": "[인천 검단] 견생냥품 24시 무인펫샵 인천 아라역점",
+   "provider": "리뷰노트",
+   "category": "체험단",
+   "region": "인천",
+   "regionDetail": "검단구",
+   "summary": "매장 이용권 3만원 + 포인트 5만 지급",
+   "highlights": [
+    "모집 1명 · 신청 6명 (6:1)",
+    "숏폼 후기 · 방문형",
+    "신청 2027.01.09까지 · 인천 검단구"
+   ],
+   "channel": "숏폼·방문형",
+   "condition": "리뷰노트 로그인 후 신청 · 숏폼 후기 · 방문형",
+   "deadline": "2027-01-09",
+   "competition": {
+    "capacity": 1,
+    "applicants": 6
+   },
+   "url": "https://www.reviewnote.co.kr/campaigns/1622752",
+   "linkType": "origin",
+   "sourceName": "리뷰노트 캠페인",
+   "listedAt": "2026-12-31",
+   "checkedAt": "2026-12-31",
+   "image": "https://firebasestorage.googleapis.com/v0/b/reviewnote-e92d9.appspot.com/o/campaigns%2F7acf4dce-d255-481d-805e-5bcbba65fa07?alt=media",
+   "imageCredit": "리뷰노트"
+  },
   {
    "id": "exp-revu-brownbear",
    "title": "[인천 검단구] 크로스핏 브라운베어",
@@ -180,35 +940,6 @@
    "checkedAt": "2026-12-21",
    "image": "https://image.oliveyoung.co.kr/uploads/images//event/4155421711676562638.jpg",
    "imageCredit": "올리브영"
-  },
-  {
-   "id": "exp-cloudreview-gopchang-kim",
-   "title": "곱창김 SET 체험단",
-   "provider": "클라우드리뷰",
-   "category": "체험단",
-   "region": "전국",
-   "regionDetail": "온라인 배송형",
-   "summary": "곱창김 50장 (24,000원 상당)",
-   "highlights": [
-    "모집 5명 · 신청 2명 (0.4:1)",
-    "인스타그램 사진 7장 + 영상 1개",
-    "가이드에 '구매평 무통장' 문구 있음 — 신청 전 확인 필요"
-   ],
-   "channel": "인스타",
-   "condition": "사진 7장 + 영상 1개",
-   "deadline": "2026-12-30",
-   "competition": {
-    "capacity": 5,
-    "applicants": 2
-   },
-   "url": "https://www.cloudreview.co.kr/campaign/detail/264484",
-   "linkType": "origin",
-   "sourceName": "클라우드리뷰 캠페인",
-   "listedAt": "2026-12-21",
-   "checkedAt": "2026-12-21",
-   "note": "가이드에 '구매평 무통장' 문구가 있어 자부담 여부를 확인한 뒤 신청하세요.",
-   "image": "https://api.cloudreview.co.kr/campaign/70659/main_image/4d4343edb9aa5028749898144340df7a.jpg",
-   "imageCredit": "클라우드리뷰"
   },
   {
    "id": "exp-cashnote-soonjung",
@@ -724,64 +1455,6 @@
    "note": "한국은행·KIST 등은 이전 시기와 범위를 관계부처와 추가 협의해 결정합니다. 이전 기관 종사자와 가족 포함 약 7.5만 명의 인구 분산 효과가 예상됩니다."
   },
   {
-   "id": "sub-apt-geomdan-seohae",
-   "title": "검단 서해그랑블 라비에 (인천 검단구 620세대)",
-   "provider": "㈜더시온 · ㈜서해종합건설",
-   "category": "지원금·청약",
-   "region": "인천",
-   "regionDetail": "검단구 왕길동 산136번지 일원",
-   "summary": "전용 84㎡ A·B·C 620세대(일반 289·특별 331) · 5억 9,180만~5억 9,980만 원 · 2030년 10월 입주",
-   "highlights": [
-    "특별공급 12.28 · 1순위 12.29 · 2순위 12.30 (청약홈)",
-    "당첨자 발표 2027.1.7 · 서류 1.8~12 · 계약 1.18~20",
-    "특별공급: 신혼부부 92 · 다자녀 60 · 신생아 60 · 생애최초 42 · 기관추천 60세대",
-    "전용 84㎡ 3개 타입 · 분양 문의 1844-0620"
-   ],
-   "channel": "청약홈 (인터넷)",
-   "condition": "인천광역시 거주자 우선 (기타지역 접수 12.29~30 · 청약통장 요건은 공고문 확인)",
-   "deadline": "2026-12-30",
-   "deadlineNote": "일반공급 2순위 접수 마감 (1순위 12.29)",
-   "announceDate": "2027-01-07",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000616&pblancNo=2026000616",
-   "linkType": "origin",
-   "sourceName": "청약홈 공고 (주택관리번호 2026000616)",
-   "listedAt": "2026-12-23",
-   "checkedAt": "2026-12-23",
-   "note": "84.4859A 최고 5억 9,980만·84.9966B 5억 9,180만·84.8261C 5억 9,940만 원(층·호별 차이 있음). 발코니 확장비 등은 별도입니다."
-  },
-  {
-   "id": "sub-apt-suwon-dangsu-b3",
-   "title": "수원당수지구 B-3블록 공공분양 (394세대)",
-   "provider": "LH 한국토지주택공사",
-   "category": "지원금·청약",
-   "region": "경기",
-   "regionDetail": "수원시 권선구 금곡동·당수동 일원 (수원당수 공공주택지구 B-3블록)",
-   "summary": "전용 59·74·84㎡ 394세대(일반 99·특별 295) · 5억 801만~7억 2,515만 원 · 2029년 7월 입주",
-   "highlights": [
-    "특별공급 12.28 · 일반 1순위 12.28~29 · 2순위 12.30 (청약홈·LH)",
-    "당첨자 발표 2027.1.14 · 서류 1.21~26 · 계약 2027.4.6~9",
-    "59㎡ 146·74㎡ 150·84㎡ 98세대 · 분양가상한제",
-    "정정공고 있음 · 분양 문의 031-297-5229"
-   ],
-   "channel": "청약홈 · LH 청약플러스 (인터넷)",
-   "condition": "경기도 수원시 거주자 우선 (청약홈·LH 공고문 확인)",
-   "deadline": "2026-12-30",
-   "deadlineNote": "일반공급 2순위 접수 마감 (1순위 12.28~29)",
-   "announceDate": "2027-01-14",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000648&pblancNo=2026000648",
-   "linkType": "origin",
-   "alsoSee": [
-    {
-     "name": "LH 청약플러스 정정 공고문",
-     "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?aisTpCd=05&ccrCnntSysDsCd=02&mi=1027&panId=0000061239&uppAisTpCd=05"
-    }
-   ],
-   "sourceName": "청약홈 공고 (주택관리번호 2026000648)",
-   "listedAt": "2026-12-23",
-   "checkedAt": "2026-12-23",
-   "note": "59㎡ 5억 801만·74㎡ 6억 1,976만·84㎡ 7억 2,515만 원(최고가 기준). 정정공고가 있으니 세부 분양가·일정은 LH 공고문 원문을 확인하세요."
-  },
-  {
    "id": "sub-agrifood-voucher-2027",
    "title": "2027년 농식품 바우처 신청 — 12.21~2027.12.10 (인천 검단구 신규 시행)",
    "provider": "농림축산식품부",
@@ -1175,30 +1848,6 @@
    "checkedAt": "2026-12-23",
    "statusLabel": "상시 신청",
    "note": "문의: 부산시청 출산보육과/051-888-1568"
-  },
-  {
-   "id": "gov24-626000000622",
-   "title": "부산형 산후조리비 지원 (최대 100만 원)",
-   "provider": "부산광역시",
-   "category": "지원금·청약",
-   "region": "부산",
-   "regionDetail": "부산광역시 전역",
-   "summary": "출생아 1인당 최대 100만 원 — 산모신생아 건강관리·산후조리원·병의원 진료비 지원",
-   "highlights": [
-    "출생아 1인당 최대 100만 원 (쌍둥이 200만·삼태아 300만 원)",
-    "산모신생아 건강관리·산후조리원·병의원 진료비에 사용",
-    "출생일로부터 1년 이내 신청 · 사용기한 6개월"
-   ],
-   "channel": "온라인·방문 신청",
-   "condition": "2026.1.1. 이후 부산 출생신고아 (부·모 부산 거주)",
-   "deadline": "2026-12-30",
-   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2130824&bnefType=all&svcId=626000000622",
-   "linkType": "official",
-   "sourceName": "행안부 대한민국 공공서비스(혜택) 정보 (gov24)",
-   "listedAt": "2026-12-23",
-   "checkedAt": "2026-12-23",
-   "deadlineNote": "2026년 사업 신청기한 (출생일부터 1년 이내)",
-   "note": "2026.1.1. 이후 출생아 대상이며 2025년 하반기 출생아 중 미신청자는 신청할 수 있습니다. 산후조리원 이용은 최대 50만 원입니다."
   },
   {
    "id": "gov24-626000000638",
@@ -6166,58 +6815,6 @@
    "imageCredit": "한국관광공사"
   },
   {
-   "id": "sub-jwell-ellum-yangju-2",
-   "title": "지웰 엘리움 양주 덕계역(2회차) (전용 49㎡ 240세대)",
-   "provider": "신영피에프브이제3호 · 대방산업개발",
-   "category": "지원금·청약",
-   "region": "경기",
-   "regionDetail": "양주시 덕계동 152번지 일원 (양주 덕계공업지구 복합용지2BL)",
-   "summary": "전용 49㎡ 240세대(특별공급 132·일반 108) · 최고 3억 5,100만 원 · 2029년 4월 입주 예정",
-   "highlights": [
-    "특별공급 12.28 · 1순위 12.29 · 2순위 12.30 (청약홈 09:00~17:30)",
-    "당첨자 발표 2027.1.6 · 서류 1.15~16 · 계약 1.18~20",
-    "양주시 거주자 우선 · 수도권 거주 만 19세 이상 신청 가능",
-    "재당첨 제한 없음 · 전매 6개월 · 거주의무 없음 · 비규제지역"
-   ],
-   "channel": "청약홈 (인터넷)",
-   "condition": "공고일(2026.12.18) 현재 양주시 거주자 우선, 수도권(서울·인천·경기) 거주 만 19세 이상",
-   "deadline": "2026-12-30",
-   "deadlineNote": "일반공급 2순위 접수 마감 (특별공급 12.28 · 1순위 12.29)",
-   "announceDate": "2027-01-06",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000642&pblancNo=2026000642",
-   "linkType": "origin",
-   "sourceName": "청약홈 공고 (주택관리번호 2026000642)",
-   "listedAt": "2026-12-24",
-   "checkedAt": "2026-12-24",
-   "note": "특별공급은 132세대(다자녀 24·신혼부부 36·생애최초 17·노부모부양 7·신생아 24·기관추천 24). 전용 60㎡ 이하라 일반공급은 1순위 물량의 40%를 가점으로, 60%를 추첨으로 뽑습니다. 1회차 1,355세대와 함께 총 1,595세대 단지입니다."
-  },
-  {
-   "id": "sub-yeongjong-aether-jai",
-   "title": "영종에테르자이르네 (인천 영종구 438세대)",
-   "provider": "신영부동산신탁 · 자이에스앤디",
-   "category": "지원금·청약",
-   "region": "인천",
-   "regionDetail": "영종구 운남동 1695-1번지 (영종하늘도시 A18BL)",
-   "summary": "전용 84·107㎡ 438세대(특별공급 280·일반 158) · 5억 8,670만~7억 8,078만 원 · 2029년 9월 입주 예정",
-   "highlights": [
-    "특별공급 12.28 · 1순위 12.29 · 2순위 12.30 (청약홈 09:00~17:30)",
-    "당첨자 발표 2027.1.7 · 서류 1.9~13 · 계약 1.18~20",
-    "인천 거주자 우선(같은 순위에서 물량 절반) · 서울·경기 거주도 신청 가능",
-    "재당첨 10년 · 전매 3년 · 분양가상한제 적용"
-   ],
-   "channel": "청약홈 (인터넷)",
-   "condition": "공고일(2026.12.18) 현재 인천·서울·경기 거주 만 19세 이상 (1순위 청약통장 12개월 이상)",
-   "deadline": "2026-12-30",
-   "deadlineNote": "일반공급 2순위 접수 마감 (특별공급 12.28 · 1순위 12.29)",
-   "announceDate": "2027-01-07",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000628&pblancNo=2026000628",
-   "linkType": "origin",
-   "sourceName": "청약홈 공고 (주택관리번호 2026000628)",
-   "listedAt": "2026-12-24",
-   "checkedAt": "2026-12-24",
-   "note": "전용 84㎡ A~D와 107㎡A로 구성. 특별공급은 신혼부부 53·생애최초 60·다자녀 42·신생아 35·노부모부양 13·기관추천 등 280세대입니다."
-  },
-  {
    "id": "sub-jangan-solensia",
    "title": "장안 솔렌시아 아파트 (서울 동대문구 39세대)",
    "provider": "아모로워터 · 솔렌시아종합건설",
@@ -6410,34 +7007,6 @@
    "imageCredit": "리뷰노트"
   },
   {
-   "id": "sub-dongjak-boramae-prescent",
-   "title": "동작 보라매역 프리센트 불법행위 재공급 (서울 동작 2세대)",
-   "provider": "대신자산신탁 · 에이스디엔시",
-   "category": "지원금·청약",
-   "region": "서울",
-   "regionDetail": "동작구 신대방동 377-1",
-   "summary": "전용 42·43㎡ 2세대(일반 1·생애최초 1) · 6억 6,100만~6억 8,700만 원 · 2027년 1월 입주 예정",
-   "highlights": [
-    "생애최초 특별공급 12.29 · 일반공급 12.30 (청약홈 09:00~17:30)",
-    "당첨자 발표 2027.1.5 · 서류 1.12~14 · 계약 1.19~21",
-    "공고일(12.24) 현재 서울 거주 만 19세 이상 · 청약통장 무관 · 일반은 무주택세대주",
-    "재당첨 10년 · 전매 3년(최초 당첨자발표일 2024.7.3부터) · 거주의무 없음",
-    "계약금 10% · 잔금 90%(계약일부터 30일 이내) · 중도금 없음 · 발코니 확장 무상"
-   ],
-   "channel": "청약홈 (인터넷·모바일)",
-   "condition": "공고일(2026.12.24) 현재 서울 거주 만 19세 이상 · 일반은 무주택세대주, 생애최초는 무주택세대구성원(소득·자산 요건)",
-   "deadline": "2026-12-30",
-   "deadlineNote": "일반공급 접수 마감 (생애최초 특별공급 12.29)",
-   "applyStart": "2026-12-29",
-   "announceDate": "2027-01-05",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026930054&pblancNo=2026930054",
-   "linkType": "origin",
-   "sourceName": "청약홈 공고 (주택관리번호 2026930054)",
-   "listedAt": "2026-12-25",
-   "checkedAt": "2026-12-25",
-   "note": "지하 4층~지상 20층 1개동 124세대 중 최초 계약자의 공급규칙 위반으로 취소된 2세대를 다시 공급합니다. 사용승인이 끝난 단지라 잔금을 내면 바로 입주할 수 있고, 유상옵션은 42C 480만 원·43D 596만 원 별도입니다. 투기과열지구·청약과열지역으로 당첨자와 세대원은 5년간 이 지역 1순위 청약이 제한됩니다."
-  },
-  {
    "id": "sub-dih-banpo124",
    "title": "디에이치 반포124 (서울 서초 1,801세대)",
    "provider": "반포주공1단지주택재건축정비사업조합 · 현대건설",
@@ -6492,35 +7061,6 @@
    "listedAt": "2026-12-25",
    "checkedAt": "2026-12-25",
    "note": "홍은동 322-1 일원 가로주택정비사업 단지로, 전용 36~84㎡ 11개 주택형을 공급합니다. 주택형별 최고가는 36㎡G 5억 3,900만 원부터 84㎡P 15억 6,200만 원까지 차이가 큽니다. 투기과열지구·청약과열지역으로 재당첨·전매 조건은 공고문에서 확인하세요."
-  },
-  {
-   "id": "exp-dinnerqueen-hoots-steak",
-   "title": "[인천 검단] 훗스테이크 검단점 (릴스 체험단)",
-   "provider": "디너의여왕",
-   "category": "체험단",
-   "region": "인천",
-   "regionDetail": "검단구 왕길동 378-2",
-   "summary": "4만 원 식사권 (2인 기준 1팀)",
-   "highlights": [
-    "모집 2명 · 신청 8명 (4:1)",
-    "인스타그램 릴스 30~50초 · 자막 또는 나레이션 필수",
-    "신청 12.24~12.30 · 발표 12.31 · 후기 2027.01.01~01.15",
-    "평일 11:00~20:00 운영 · 주말 체험 불가 · 2~3일 전 예약 필수"
-   ],
-   "channel": "릴스·방문형",
-   "condition": "추가금액 본인 부담 · 2인 기준 1팀 · 예약 필수 · 디너의여왕에서 신청",
-   "deadline": "2026-12-30",
-   "applyStart": "2026-12-24",
-   "announceDate": "2026-12-31",
-   "competition": {
-    "capacity": 2,
-    "applicants": 8
-   },
-   "url": "https://dinnerqueen.net/taste/1717406",
-   "linkType": "origin",
-   "sourceName": "디너의여왕 캠페인",
-   "listedAt": "2026-12-25",
-   "checkedAt": "2026-12-25"
   },
   {
    "id": "exp-reviewnote-chaksak-insta",
@@ -6663,34 +7203,6 @@
    "listedAt": "2026-12-27",
    "checkedAt": "2026-12-27",
    "note": "청약홈 입주자모집공고 주요정보(2026.12.18. 공고) 기준입니다. 분양가·계약금·중도금·잔금 조건과 거주·청약 제한은 모집공고문에서 확인하세요."
-  },
-  {
-   "id": "sub-daejeon-doan-raon",
-   "title": "대전도안 라온프라이빗 (대전 서구 264세대)",
-   "provider": "한국자산신탁(주) · 라온건설주식회사",
-   "category": "지원금·청약",
-   "region": "대전",
-   "regionDetail": "서구 도안동 1573번지 일원",
-   "summary": "전용 84㎡ 264세대(특별 142·일반 122) · 6억 9,440만~7억 60만 원 · 2029년 12월 입주 예정",
-   "highlights": [
-    "특별공급 12.28 · 1순위 12.29 · 2순위 12.30 (청약홈 인터넷 접수)",
-    "당첨자 발표 1.6 · 계약 1.18~1.20",
-    "모집공고일 2026.12.17 · 전용 84.2492~84.7671㎡ 3개 주택형",
-    "특별공급 142세대(다자녀·신혼부부·생애최초·노부모부양·신생아·기관추천)",
-    "시행 한국자산신탁(주) · 시공 라온건설주식회사"
-   ],
-   "channel": "청약홈 (인터넷)",
-   "condition": "해당지역(대전)·기타지역 구분 접수 · 청약통장·순위 요건은 공고문 확인",
-   "deadline": "2026-12-30",
-   "deadlineNote": "일반공급 2순위 접수 마감 (특별공급 12.28 · 1순위 12.29)",
-   "applyStart": "2026-12-28",
-   "announceDate": "2027-01-06",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000623&pblancNo=2026000623",
-   "linkType": "origin",
-   "sourceName": "청약홈 공고 (주택관리번호 2026000623)",
-   "listedAt": "2026-12-27",
-   "checkedAt": "2026-12-27",
-   "note": "청약홈 입주자모집공고 주요정보(2026.12.17. 공고) 기준입니다. 분양가·계약금·중도금·잔금 조건과 거주·청약 제한은 모집공고문에서 확인하세요."
   },
   {
    "id": "sub-incheon-marriage-grant-2027",
